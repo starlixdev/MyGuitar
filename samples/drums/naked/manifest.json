@@ -1,0 +1,435 @@
+{
+  "kit": "rock",
+  "version": "8c315a0c08a9",
+  "sampleRate": 48000,
+  "codecs": {
+    "opus": {
+      "ext": ".ogg",
+      "primingSamples": 0
+    },
+    "aac": {
+      "ext": ".m4a",
+      "primingSamples": 1024
+    }
+  },
+  "voices": {
+    "kick": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.21653543307086615,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "kick-l1-1.253402",
+            "kick-l1-2.3ae632",
+            "kick-l1-3.4c378c",
+            "kick-l1-4.b6f3e9"
+          ]
+        },
+        {
+          "velLo": 0.21653543307086615,
+          "velHi": 0.41338582677165353,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "kick-l2-1.9b7fdb",
+            "kick-l2-2.aed715",
+            "kick-l2-3.8d6c3b",
+            "kick-l2-4.8f17b6"
+          ]
+        },
+        {
+          "velLo": 0.41338582677165353,
+          "velHi": 0.610236220472441,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "kick-l3-1.fba48a",
+            "kick-l3-2.83d049",
+            "kick-l3-3.deec3a",
+            "kick-l3-4.e95e27"
+          ]
+        },
+        {
+          "velLo": 0.610236220472441,
+          "velHi": 0.8070866141732284,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "kick-l4-1.f3587f",
+            "kick-l4-2.87676a",
+            "kick-l4-3.7bb8e9",
+            "kick-l4-4.841b47"
+          ]
+        },
+        {
+          "velLo": 0.8070866141732284,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 1,
+          "files": [
+            "kick-l5-1.248382",
+            "kick-l5-2.5de614",
+            "kick-l5-3.38d610",
+            "kick-l5-4.291894"
+          ]
+        }
+      ],
+      "tier": 1
+    },
+    "snare": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.21653543307086615,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "snare-l1-1.200530",
+            "snare-l1-2.698872",
+            "snare-l1-3.03ac3e",
+            "snare-l1-4.5fcb7e"
+          ]
+        },
+        {
+          "velLo": 0.21653543307086615,
+          "velHi": 0.41338582677165353,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "snare-l2-1.5b0e92",
+            "snare-l2-2.a300d4",
+            "snare-l2-3.c7cdad",
+            "snare-l2-4.7160bc"
+          ]
+        },
+        {
+          "velLo": 0.41338582677165353,
+          "velHi": 0.610236220472441,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "snare-l3-1.85c762",
+            "snare-l3-2.8d4164",
+            "snare-l3-3.807823",
+            "snare-l3-4.746cac"
+          ]
+        },
+        {
+          "velLo": 0.610236220472441,
+          "velHi": 0.8070866141732284,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "snare-l4-1.b775d0",
+            "snare-l4-2.22faf9",
+            "snare-l4-3.992cc8",
+            "snare-l4-4.f25798"
+          ]
+        },
+        {
+          "velLo": 0.8070866141732284,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 1,
+          "files": [
+            "snare-l5-1.483d18",
+            "snare-l5-2.3bd07d",
+            "snare-l5-3.f7cf0f",
+            "snare-l5-4.86bd56"
+          ]
+        }
+      ],
+      "tier": 1
+    },
+    "rim": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "rim-l1-1.f3bcc8",
+            "rim-l1-2.2e115f",
+            "rim-l1-3.cf7155",
+            "rim-l1-4.308819"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "hatClosed": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatClosed-l1-1.d0ea28",
+            "hatClosed-l1-2.9c606b",
+            "hatClosed-l1-3.bdb84d",
+            "hatClosed-l1-4.5cd6d9"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatClosed-l2-1.ea731f",
+            "hatClosed-l2-2.c6b705",
+            "hatClosed-l2-3.cb6905",
+            "hatClosed-l2-4.ed6c9c"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 1,
+          "files": [
+            "hatClosed-l3-1.2633f5",
+            "hatClosed-l3-2.5a9132",
+            "hatClosed-l3-3.928134",
+            "hatClosed-l3-4.f2e7cb"
+          ]
+        }
+      ],
+      "tier": 1
+    },
+    "hatOpen": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatOpen-l1-1.7afda2",
+            "hatOpen-l1-2.54fda0",
+            "hatOpen-l1-3.4ca770",
+            "hatOpen-l1-4.cfe8ed"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatOpen-l2-1.e44820",
+            "hatOpen-l2-2.80201b",
+            "hatOpen-l2-3.11c0f7",
+            "hatOpen-l2-4.bc8bc8"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatOpen-l3-1.798650",
+            "hatOpen-l3-2.4a5341",
+            "hatOpen-l3-3.b6a087",
+            "hatOpen-l3-4.4f7fea"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "hatPedal": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "hatPedal-l1-1.78ddcb",
+            "hatPedal-l1-2.d94823",
+            "hatPedal-l1-3.3894c2",
+            "hatPedal-l1-4.8abb92"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "ride": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "ride-l1-1.754ed1",
+            "ride-l1-2.d5b1e1",
+            "ride-l1-3.b2cfb3",
+            "ride-l1-4.062ca2"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "ride-l2-1.3044f0",
+            "ride-l2-2.d10e5b",
+            "ride-l2-3.db7201",
+            "ride-l2-4.d94209"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "ride-l3-1.2831f6",
+            "ride-l3-2.68b5ca",
+            "ride-l3-3.773ab8",
+            "ride-l3-4.0328b5"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "crash": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "crash-l1-1.2a1ee6",
+            "crash-l1-2.691fd7",
+            "crash-l1-3.ddb066",
+            "crash-l1-4.415ad5"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "crash-l2-1.8fb1f5",
+            "crash-l2-2.0011ef",
+            "crash-l2-3.df55bd",
+            "crash-l2-4.af2453"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "crash-l3-1.60cfa1",
+            "crash-l3-2.45700d",
+            "crash-l3-3.cd0931",
+            "crash-l3-4.672328"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "tomHigh": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomHigh-l1-1.be516a",
+            "tomHigh-l1-2.32a1e9",
+            "tomHigh-l1-3.e8fec3",
+            "tomHigh-l1-4.c57f90"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomHigh-l2-1.1c5af2",
+            "tomHigh-l2-2.ae3b69",
+            "tomHigh-l2-3.e88cdb",
+            "tomHigh-l2-4.a71a4d"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomHigh-l3-1.823723",
+            "tomHigh-l3-2.f6e032",
+            "tomHigh-l3-3.60c646",
+            "tomHigh-l3-4.5fd666"
+          ]
+        }
+      ],
+      "tier": 2
+    },
+    "tomLow": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.3425196850393701,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomLow-l1-1.8c5684",
+            "tomLow-l1-2.d42112",
+            "tomLow-l1-3.25f60c",
+            "tomLow-l1-4.f3e1d7"
+          ]
+        },
+        {
+          "velLo": 0.3425196850393701,
+          "velHi": 0.6732283464566929,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomLow-l2-1.cacdbf",
+            "tomLow-l2-2.9a567c",
+            "tomLow-l2-3.68e4c5",
+            "tomLow-l2-4.bf0fc5"
+          ]
+        },
+        {
+          "velLo": 0.6732283464566929,
+          "velHi": 1,
+          "gainDb": 0,
+          "tier": 2,
+          "files": [
+            "tomLow-l3-1.94220a",
+            "tomLow-l3-2.cf745f",
+            "tomLow-l3-3.b6abdd",
+            "tomLow-l3-4.77d9b9"
+          ]
+        }
+      ],
+      "tier": 2
+    }
+  },
+  "credits": [
+    {
+      "source": "Wilkinson Audio Naked Drums",
+      "author": "Wilkinson Audio. SFZ adaptation and FLAC conversion by kinwie.",
+      "url": "https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums/tree/407732a548606ac715ad8f3fbac63d9f4df77c0d",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

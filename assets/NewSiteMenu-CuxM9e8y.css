@@ -1,0 +1,117 @@
+.new-site-trigger {
+  min-height: calc(var(--new-logo-height) + 8px);
+  color: var(--new-ivory);
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+}
+.new-site-brand {
+  direction: ltr;
+  align-items: center;
+  gap: 5px;
+  display: flex;
+}
+.new-site-brand > svg {
+  filter: drop-shadow(0 0 1px #000e) drop-shadow(0 1px 1px #000c) drop-shadow(0 2px 2px #0007);
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 1px;
+  transition: rotate 0.15s;
+}
+.new-site-trigger[aria-expanded='true'] .new-site-brand > svg {
+  rotate: 180deg;
+}
+.short-logo img {
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #000c) drop-shadow(0 2px 2px #0007);
+  flex: none;
+  display: block;
+}
+.short-logo-mark {
+  width: calc(var(--new-logo-height) * 0.875);
+  height: var(--new-logo-height);
+}
+.short-logo-wordmark {
+  width: calc(var(--new-logo-height) * 3.3);
+  height: auto;
+}
+.new-site-menu {
+  box-sizing: border-box;
+  pointer-events: auto;
+  width: min(290px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  font: 13px/1.35 var(--font-ui);
+  text-align: start;
+  margin: 0;
+  padding: 8px;
+  position: fixed;
+  inset: auto;
+  overflow: auto;
+}
+.new-site-menu .mm-head {
+  margin: 5px 10px 7px;
+}
+.new-site-menu .mm-group:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.new-site-menu :is(a, .mm-group--account button) {
+  min-height: 44px;
+  color: var(--ink);
+  border-radius: 9px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  text-decoration: none;
+  display: flex;
+}
+.new-site-menu .mm-group--account button {
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+}
+.new-site-menu :is(a, .mm-group--account button):is(:hover, :focus-visible) {
+  background: #ffbc5c18;
+}
+.new-site-menu .mm-ico {
+  width: 26px;
+  height: 26px;
+}
+.new-site-explore .mm-ico {
+  --mm: #ffbc5c;
+}
+.new-site-menu .mm-lang {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.new-site-menu .mm-lang .mm-ico {
+  --mm: #93b8e6;
+}
+.new-site-menu .mm-lang .sel {
+  max-width: 160px;
+  height: 36px;
+}
+.new-site-menu .new-site-explore {
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  border-radius: 0 0 9px 9px;
+  margin-top: 6px;
+  padding-top: 12px;
+}
+.new-site-explore > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+}

@@ -1,0 +1,138 @@
+.feedback-intro {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.feedback-form fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.feedback-form legend {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.feedback-kinds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 22px;
+  display: grid;
+}
+.feedback-kinds label {
+  border: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  cursor: pointer;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  display: flex;
+  position: relative;
+}
+.feedback-kinds label:hover {
+  background: var(--raised);
+}
+.feedback-kinds label:has(:checked) {
+  border-color: var(--accent);
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.feedback-kinds input {
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+.feedback-field {
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+}
+.feedback-field input,
+.feedback-field textarea {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  font: inherit;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.feedback-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.feedback-field :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.feedback-note {
+  color: var(--muted);
+  margin: 8px 0 20px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.feedback-trap {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+.feedback-form > .btn {
+  width: 100%;
+  min-height: 44px;
+}
+.feedback-human:empty {
+  display: none;
+}
+.feedback-human {
+  margin-block: 4px;
+}
+.feedback-error {
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.feedback-success h3 {
+  margin-top: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.feedback-success p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.feedback-success .btn {
+  min-height: 44px;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  #ui-layer > #panel-feedback {
+    left: auto;
+    right: var(--pad-r);
+    width: 400px;
+    height: auto;
+    max-height: calc(100svh - var(--topbar-h) - 36px);
+    bottom: 24px;
+    transform: none;
+  }
+}

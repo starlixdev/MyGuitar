@@ -1,0 +1,142 @@
+{
+  "format": "myguitar-score",
+  "version": 1,
+  "title": "Três tempos",
+  "artist": "MyGuitar · composição de demonstração",
+  "ticksPerQuarter": 480,
+  "duration": 5760,
+  "tuning": [
+    40,
+    45,
+    50,
+    55,
+    59,
+    64
+  ],
+  "capo": 0,
+  "meter": [
+    3,
+    4
+  ],
+  "tempos": [
+    {
+      "tick": 0,
+      "bpm": 72
+    },
+    {
+      "tick": 2880,
+      "bpm": 96
+    }
+  ],
+  "chords": [],
+  "sections": [
+    {
+      "name": "Calmo · 72 BPM",
+      "start": 0,
+      "end": 2880
+    },
+    {
+      "name": "Movido · 96 BPM",
+      "start": 2880,
+      "end": 5760
+    }
+  ],
+  "events": [
+    {
+      "type": "note",
+      "tick": 0,
+      "duration": 400,
+      "string": 1,
+      "fret": 0,
+      "velocity": 0.8
+    },
+    {
+      "type": "note",
+      "tick": 480,
+      "duration": 400,
+      "string": 1,
+      "fret": 2,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 960,
+      "duration": 400,
+      "string": 1,
+      "fret": 4,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 1440,
+      "duration": 400,
+      "string": 1,
+      "fret": 5,
+      "velocity": 0.8
+    },
+    {
+      "type": "note",
+      "tick": 1920,
+      "duration": 400,
+      "string": 1,
+      "fret": 4,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 2400,
+      "duration": 400,
+      "string": 1,
+      "fret": 2,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 2880,
+      "duration": 400,
+      "string": 1,
+      "fret": 0,
+      "velocity": 0.8
+    },
+    {
+      "type": "note",
+      "tick": 3360,
+      "duration": 400,
+      "string": 1,
+      "fret": 4,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 3840,
+      "duration": 400,
+      "string": 1,
+      "fret": 7,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 4320,
+      "duration": 400,
+      "string": 1,
+      "fret": 5,
+      "velocity": 0.8
+    },
+    {
+      "type": "note",
+      "tick": 4800,
+      "duration": 400,
+      "string": 1,
+      "fret": 2,
+      "velocity": 0.6
+    },
+    {
+      "type": "note",
+      "tick": 5280,
+      "duration": 400,
+      "string": 1,
+      "fret": 0,
+      "velocity": 0.6
+    }
+  ]
+}

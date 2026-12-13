@@ -1,0 +1,207 @@
+{
+  "format": "myguitar-score",
+  "version": 1,
+  "title": "Batidas e pausas",
+  "artist": "MyGuitar · composição de demonstração",
+  "ticksPerQuarter": 480,
+  "duration": 7680,
+  "tuning": [
+    40,
+    45,
+    50,
+    55,
+    59,
+    64
+  ],
+  "capo": 0,
+  "meter": [
+    4,
+    4
+  ],
+  "tempos": [
+    {
+      "tick": 0,
+      "bpm": 92
+    }
+  ],
+  "chords": [
+    {
+      "id": "C",
+      "name": "C",
+      "frets": [
+        null,
+        3,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "Am",
+      "name": "Am",
+      "frets": [
+        null,
+        0,
+        2,
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "C · batidas",
+      "start": 0,
+      "end": 3840
+    },
+    {
+      "name": "Am · pausa e acorde",
+      "start": 3840,
+      "end": 7680
+    }
+  ],
+  "events": [
+    {
+      "type": "strum",
+      "tick": 0,
+      "duration": 400,
+      "chord": "C",
+      "direction": "down",
+      "spread": 36,
+      "velocity": 0.8
+    },
+    {
+      "type": "rest",
+      "tick": 480,
+      "duration": 240
+    },
+    {
+      "type": "strum",
+      "tick": 720,
+      "duration": 240,
+      "chord": "C",
+      "direction": "up",
+      "spread": 24,
+      "velocity": 0.55
+    },
+    {
+      "type": "chord",
+      "tick": 960,
+      "duration": 800,
+      "chord": "C",
+      "velocity": 0.65
+    },
+    {
+      "type": "rest",
+      "tick": 1760,
+      "duration": 160
+    },
+    {
+      "type": "strum",
+      "tick": 1920,
+      "duration": 400,
+      "chord": "C",
+      "direction": "down",
+      "spread": 36,
+      "velocity": 0.8
+    },
+    {
+      "type": "rest",
+      "tick": 2400,
+      "duration": 240
+    },
+    {
+      "type": "strum",
+      "tick": 2640,
+      "duration": 240,
+      "chord": "C",
+      "direction": "up",
+      "spread": 24,
+      "velocity": 0.55
+    },
+    {
+      "type": "chord",
+      "tick": 2880,
+      "duration": 800,
+      "chord": "C",
+      "velocity": 0.65
+    },
+    {
+      "type": "rest",
+      "tick": 3680,
+      "duration": 160
+    },
+    {
+      "type": "strum",
+      "tick": 3840,
+      "duration": 400,
+      "chord": "Am",
+      "direction": "down",
+      "spread": 36,
+      "velocity": 0.8
+    },
+    {
+      "type": "rest",
+      "tick": 4320,
+      "duration": 240
+    },
+    {
+      "type": "strum",
+      "tick": 4560,
+      "duration": 240,
+      "chord": "Am",
+      "direction": "up",
+      "spread": 24,
+      "velocity": 0.55
+    },
+    {
+      "type": "chord",
+      "tick": 4800,
+      "duration": 800,
+      "chord": "Am",
+      "velocity": 0.65
+    },
+    {
+      "type": "rest",
+      "tick": 5600,
+      "duration": 160
+    },
+    {
+      "type": "strum",
+      "tick": 5760,
+      "duration": 400,
+      "chord": "Am",
+      "direction": "down",
+      "spread": 36,
+      "velocity": 0.8
+    },
+    {
+      "type": "rest",
+      "tick": 6240,
+      "duration": 240
+    },
+    {
+      "type": "strum",
+      "tick": 6480,
+      "duration": 240,
+      "chord": "Am",
+      "direction": "up",
+      "spread": 24,
+      "velocity": 0.55
+    },
+    {
+      "type": "chord",
+      "tick": 6720,
+      "duration": 800,
+      "chord": "Am",
+      "velocity": 0.65
+    },
+    {
+      "type": "rest",
+      "tick": 7520,
+      "duration": 160
+    }
+  ]
+}

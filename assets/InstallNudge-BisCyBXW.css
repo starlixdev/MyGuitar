@@ -1,0 +1,159 @@
+.install-modal {
+  box-sizing: border-box;
+  width: min(470px, 100vw - 32px);
+  max-height: calc(100vh - 32px);
+  color: var(--ink);
+  pointer-events: auto;
+  background: 0 0;
+  border: 0;
+  border-radius: 22px;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+}
+.install-modal[open] {
+  animation: 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) install-modal-in;
+}
+.install-modal::backdrop {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background: #070a09b8;
+  animation: 0.25s ease-out install-backdrop-in;
+}
+.install-modal-box {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background:
+    radial-gradient(
+      120% 70% at 50% 0,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  text-align: center;
+  font: 400 15px/1.45 var(--font-ui);
+  border-radius: 22px;
+  outline: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 34px 32px 26px;
+  display: flex;
+  box-shadow:
+    0 24px 70px #000a,
+    inset 0 1px #ffffff14;
+}
+.install-modal-icon {
+  width: 88px;
+  height: 88px;
+  box-shadow:
+    0 10px 30px #0008,
+    0 0 0 1px #ffffff1a,
+    0 0 46px color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 22px;
+}
+.install-modal h2 {
+  font: 700 24px/1.2 var(--font-ui);
+  letter-spacing: -0.01em;
+  margin: 20px 0 6px;
+}
+.install-modal-sub {
+  color: var(--muted);
+  margin: 0;
+}
+.install-modal-perks {
+  text-align: start;
+  background: #00000026;
+  border-radius: 14px;
+  gap: 10px;
+  width: 100%;
+  margin: 22px 0 26px;
+  padding: 16px 18px;
+  list-style: none;
+  display: grid;
+}
+.install-modal-perks li {
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+}
+.install-modal-perks svg {
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  stroke-width: 2.6px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 1px;
+  padding: 2px;
+}
+.install-modal-actions {
+  gap: 8px;
+  width: 100%;
+  display: grid;
+}
+.install-modal button {
+  min-height: 48px;
+  font: 650 16px/1.2 var(--font-ui);
+  cursor: pointer;
+  border-radius: 12px;
+}
+.install-modal-go {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  display: flex;
+}
+.install-modal-go svg {
+  stroke-width: 2.4px;
+  width: 20px;
+  height: 20px;
+}
+.install-modal-go:hover {
+  filter: brightness(1.07);
+}
+.install-modal-later {
+  color: var(--muted);
+  background: 0 0;
+  border: 0;
+  font-weight: 500 !important;
+}
+.install-modal-later:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.install-modal button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@keyframes install-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes install-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-modal[open] {
+    animation: none;
+  }
+  .install-modal::backdrop {
+    animation: none;
+  }
+}

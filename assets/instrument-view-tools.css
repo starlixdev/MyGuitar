@@ -1,0 +1,265 @@
+/* Compact header controls. The native view component remains in its Preact root;
+   its visual position follows a slot immediately before the Options button. */
+:root[data-myguitar] .instrument-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  order: 3;
+  flex: none;
+}
+:root[data-myguitar] .instrument-view-tools {
+  position: static;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: none;
+  pointer-events: none;
+  font: 400 14px/1.25 var(--mg-font);
+  color: var(--mg-ink, #182c47);
+}
+:root[data-myguitar] .instrument-view-tools[hidden] {
+  display: none;
+}
+:root[data-myguitar-boot]:not([data-myguitar-boot='ready'])
+  :is(.instrument-view-tools, .instrument-view-selector),
+:root[data-instrument-surface='piano'] :is(.instrument-view-tools, .instrument-view-selector) {
+  display: none;
+}
+:root[data-myguitar] .instrument-view-slot {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  pointer-events: none;
+}
+:root[data-myguitar] .instrument-view-selector {
+  position: absolute;
+  inset: auto;
+  left: var(--instrument-view-x, 8px);
+  top: var(--instrument-view-y, 8px);
+  z-index: 9;
+  transform: none;
+  zoom: 1;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mg-ink, #182c47);
+  font: 400 14px/1.25 var(--mg-font);
+  pointer-events: none;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-heading {
+  position: static;
+  display: none;
+  transform: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--mg-secondary, #53657c);
+}
+:root[data-myguitar]
+  :is(.instrument-view-selector .guitar-view-toggle, .instrument-view-tools .gs-zoom-toggle) {
+  position: static;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+  zoom: 1;
+  font: inherit;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-toggle {
+  min-width: 40px;
+}
+:root[data-myguitar] .instrument-view-tools .gs-zoom-toggle {
+  min-width: 40px;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-toggle > span,
+:root[data-myguitar] .instrument-view-selector .guitar-view-caret,
+:root[data-myguitar] .instrument-view-tools .instrument-view-label {
+  display: none;
+}
+:root[data-myguitar]
+  :is(.instrument-view-selector .guitar-view-toggle, .instrument-view-tools .gs-zoom-toggle)
+  svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-toggle .guitar-view-caret {
+  width: 14px;
+}
+:root[data-myguitar]
+  :is(
+    .instrument-view-selector .guitar-view-toggle[aria-expanded='true'],
+    .instrument-view-tools .gs-zoom-toggle[aria-pressed='true']
+  ) {
+  color: var(--mg-blue, #185bc7);
+  background: var(--mg-blue-soft, #eaf1ff);
+  border-color: var(--mg-blue, #185bc7);
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-menu {
+  inset: calc(100% + 6px) 0 auto auto;
+  width: max-content;
+  min-width: 164px;
+  padding: 4px;
+  background: #fff;
+  color: #182c47;
+  border: 1px solid #becbdc;
+  border-radius: 4px;
+  box-shadow: none;
+  pointer-events: auto;
+}
+/* The selector keeps its native rendering root. Lift that existing layer only
+   while its menu is open so toolbar controls cannot cover the choices. */
+:root[data-myguitar]:has(.instrument-view-selector[data-open]) #stage-overlay-root {
+  z-index: 90;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-option {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 2px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-myguitar] .instrument-view-selector .guitar-view-option[aria-checked='true'] {
+  color: #185bc7;
+  background: #eaf1ff;
+}
+@media (hover: hover) {
+  :root[data-myguitar] .instrument-view-tools button:hover,
+  :root[data-myguitar] .instrument-view-selector button:hover,
+  :root[data-myguitar] .instrument-view-mobile button:not(:disabled):hover {
+    background: #e8eef6;
+    box-shadow: none;
+  }
+}
+/* Native mobile controls retain the original percentage, bounds, pinch gestures,
+   close handler and focus restoration. The centre button closes; it never resets. */
+:root[data-myguitar] .new-guitar-zoom.instrument-view-mobile {
+  position: absolute;
+  inset: 128px 4px auto auto;
+  width: 90px;
+  padding: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #becbdc;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #182c47;
+  pointer-events: none;
+  transform: none;
+}
+:root[data-myguitar] .instrument-view-mobile button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font: 400 14px/1.15 var(--mg-font);
+  pointer-events: auto;
+}
+:root[data-myguitar] .instrument-view-mobile button::after {
+  content: none;
+}
+:root[data-myguitar] .instrument-view-mobile button:disabled {
+  opacity: 0.4;
+}
+:root[data-myguitar] .instrument-view-mobile svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+:root[data-myguitar] .instrument-view-mobile .new-zoom-value {
+  border-block: 1px solid #becbdc;
+  border-radius: 0;
+  color: #185bc7;
+  flex-direction: column;
+  gap: 1px;
+}
+:root[data-myguitar] .instrument-view-mobile output {
+  font: 600 14px/1.1 var(--mg-numeric, var(--mg-font));
+  font-variant-numeric: tabular-nums;
+  color: #185bc7;
+}
+:root[data-myguitar] .instrument-view-mobile .new-zoom-value .instrument-view-label {
+  font-size: 12px;
+}
+:root[data-myguitar] .instrument-view-mobile[data-expanded='true'] {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr);
+  grid-template-rows: 44px 44px;
+}
+:root[data-myguitar] .instrument-view-mobile[data-expanded='true'] button:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+:root[data-myguitar] .instrument-view-mobile[data-expanded='true'] button:last-child {
+  grid-column: 1;
+  grid-row: 2;
+  border-top: 1px solid #becbdc;
+}
+:root[data-myguitar] .instrument-view-mobile .new-zoom-value {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  height: 88px;
+  border: 0;
+  border-left: 1px solid #becbdc;
+  padding-inline: 2px;
+}
+:root[data-myguitar] .instrument-view-mobile button:not(.new-zoom-value) {
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 2px;
+  font-size: 13px;
+}
+:root[data-myguitar] .instrument-view-mobile .new-zoom-toggle {
+  flex-direction: row;
+  gap: 6px;
+  font-size: 14px;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-myguitar] .instrument-view-tools {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  :root[data-myguitar] .new-guitar-zoom.instrument-view-mobile {
+    inset: 8px auto auto 132px;
+    width: 112px;
+  }
+}

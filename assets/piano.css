@@ -1,0 +1,1070 @@
+/* A neutral performance surface, with ivory/ebony keys and a shared roll. */
+#myguitar-piano {
+  --piano-case: #262828;
+  --piano-case-ink: #edf0ed;
+  --piano-case-muted: #b6beb9;
+  width: 100%;
+  padding: 8px 0 16px;
+  color: var(--mg-ink);
+  font: 400 var(--mg-text-body)/1.4 var(--mg-font);
+}
+#myguitar-piano[hidden],
+#myguitar-piano [hidden] {
+  display: none !important;
+}
+#myguitar-piano
+  :is(
+    .piano-session,
+    .piano-source-actions,
+    .piano-controls,
+    .piano-settings-actions,
+    .piano-reading-actions
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#myguitar-piano button:not([data-piano-note], .gui-select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 11px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: 500 14px/1.25 var(--mg-font);
+  cursor: pointer;
+  transition:
+    background 120ms,
+    color 120ms;
+}
+#myguitar-piano button:not([data-piano-note], .gui-select):hover {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+#myguitar-piano button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#myguitar-piano :is(button, input, select, summary):focus-visible {
+  outline: 1px solid var(--mg-focus);
+  outline-offset: 2px;
+}
+#myguitar-piano .piano-icon {
+  flex: none;
+  pointer-events: none;
+}
+#myguitar-piano .piano-session {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+#myguitar-piano :is(.piano-mode, .piano-parts) {
+  display: flex;
+  gap: 2px;
+  background: var(--mg-recess);
+  padding: 3px;
+  border-radius: 6px;
+}
+#myguitar-piano :is(.piano-mode, .piano-parts) button[aria-pressed='true'] {
+  background: var(--mg-surface);
+  color: var(--mg-blue);
+  font-weight: 600;
+}
+#myguitar-piano .piano-midi-practice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  font-size: var(--mg-text-control);
+}
+#myguitar-piano [data-piano-midi-device-name] {
+  color: var(--mg-secondary);
+  overflow-wrap: anywhere;
+}
+#myguitar-piano [data-piano-wait] {
+  border-color: var(--mg-rule);
+}
+#myguitar-piano [data-piano-wait][aria-pressed='true'] {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+  border-color: var(--mg-blue);
+}
+#myguitar-piano [data-piano-wait-status] {
+  flex: 1 1 160px;
+}
+#myguitar-piano .piano-source-actions {
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: auto;
+}
+#myguitar-piano input {
+  accent-color: var(--mg-blue);
+}
+#myguitar-piano select {
+  min-height: 38px;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  font: inherit;
+  max-width: 100%;
+}
+#myguitar-piano [data-piano-transport] {
+  margin-bottom: 10px;
+}
+#myguitar-piano .piano-pedal input[type='checkbox'] {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+/* Keyboard size stays within reach; occasional adjustments live in popovers. */
+#myguitar-piano .piano-controls {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 40px;
+  padding: 0;
+  margin: 0 0 8px;
+  color: var(--mg-ink);
+}
+#myguitar-piano .piano-controls button:not([data-piano-hand]) {
+  padding-inline: 8px;
+}
+#myguitar-piano .piano-controls button:hover,
+#myguitar-piano .piano-controls button[aria-expanded='true'] {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+.piano-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1.3 var(--mg-font);
+  color: var(--mg-secondary);
+}
+.piano-keyboard-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: 12px;
+  max-width: calc(100% - 20px);
+}
+.piano-keyboard-settings[hidden] {
+  display: none !important;
+}
+.piano-size select {
+  min-height: 40px;
+  padding: 7px 25px 7px 10px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  font: inherit;
+}
+:root[data-studio-ui][data-myguitar] .piano-size .gui-select {
+  width: 110px;
+}
+#myguitar-piano .piano-settings-actions {
+  gap: 4px;
+}
+#myguitar-piano[data-mode='song'] .piano-settings-actions {
+  margin-inline-start: auto;
+}
+#myguitar-piano .piano-pedal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--mg-text-small);
+  margin-right: 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+#myguitar-piano .piano-pedal input {
+  accent-color: var(--mg-blue);
+}
+#myguitar-piano .piano-reading-actions {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#myguitar-piano .piano-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--mg-secondary);
+  font-size: var(--mg-text-caption);
+}
+#myguitar-piano [data-piano-track-legend] {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#myguitar-piano [data-piano-track-legend] span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+#myguitar-piano [data-piano-track-legend] span::before,
+#myguitar-piano [data-piano-assignments] label > span::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--track-color);
+}
+#myguitar-piano .piano-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(364px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px #182c471f;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  font: 400 14px/1.4 var(--mg-font);
+  box-sizing: border-box;
+}
+#myguitar-piano .piano-options::backdrop {
+  background: transparent;
+}
+#myguitar-piano .piano-options > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -4px -4px 8px 4px;
+}
+#myguitar-piano .piano-options :is(h3, h4) {
+  margin: 0;
+  color: var(--mg-ink);
+  font: 600 var(--mg-text-small)/1.3 var(--mg-font);
+}
+#myguitar-piano .piano-options h3 {
+  font-size: 17px;
+}
+#myguitar-piano .piano-options .piano-close {
+  min-width: 36px;
+  padding: 0;
+  color: var(--mg-secondary);
+}
+#myguitar-piano .piano-fields {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 5px;
+  background: var(--mg-canvas);
+}
+#myguitar-piano .piano-fields + .piano-fields {
+  margin-top: 10px;
+}
+#myguitar-piano .piano-options label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56%;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  line-height: 1.3;
+}
+#myguitar-piano .piano-fields :is(button.gui-select, select:not(.gui-native-select)) {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  background: var(--mg-surface);
+  padding: 7px 10px;
+  gap: 6px;
+  font: 500 var(--mg-text-small)/1.3 var(--mg-font);
+  color: var(--mg-ink);
+  box-sizing: border-box;
+}
+#myguitar-piano .piano-fields button.gui-select:hover:not(:disabled) {
+  border-color: var(--mg-focus);
+  background: var(--mg-surface);
+}
+#myguitar-piano .piano-fields button.gui-select[aria-expanded='true'] {
+  border-color: var(--mg-blue);
+  color: var(--mg-blue);
+  background: var(--mg-blue-soft);
+}
+#myguitar-piano .piano-options .piano-check {
+  display: flex;
+  cursor: pointer;
+  min-height: 32px;
+}
+#myguitar-piano .piano-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+#myguitar-piano .piano-options p {
+  margin: 0;
+  font-size: var(--mg-text-caption);
+  color: var(--mg-secondary);
+}
+#myguitar-piano .piano-options > p {
+  margin: 10px 4px 2px;
+}
+#myguitar-piano .piano-options .piano-volume {
+  grid-template-columns: 1fr auto;
+  font-weight: 600;
+}
+#myguitar-piano [data-piano-volume-label] {
+  color: var(--mg-blue);
+  font-variant-numeric: tabular-nums;
+}
+#myguitar-piano [data-piano-volume] {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  height: 24px;
+}
+#myguitar-piano .piano-sustain-hint kbd {
+  font: 500 12px var(--mg-mono);
+  color: var(--mg-ink);
+}
+:root[data-instrument-surface='piano'] .gui-select-heading {
+  background: var(--mg-canvas);
+  border: 0;
+  color: var(--mg-ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 365px) {
+  #myguitar-piano .piano-fields label {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (min-width: 700px) and (max-height: 550px) {
+  #myguitar-piano .piano-options:popover-open:has(.piano-fields + .piano-fields:not([hidden])) {
+    display: grid;
+    width: min(712px, calc(100vw - 24px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+  }
+  #myguitar-piano .piano-options > :is(header, p) {
+    grid-column: 1/-1;
+  }
+  #myguitar-piano .piano-fields + .piano-fields {
+    margin-top: 0;
+  }
+}
+@media (pointer: coarse) {
+  #myguitar-piano .piano-fields :is(button.gui-select, .piano-check) {
+    min-height: 44px;
+  }
+}
+#myguitar-piano .piano-offscreen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mg-secondary);
+  font-size: 12px;
+}
+#myguitar-piano .piano-offscreen button {
+  padding: 3px 6px;
+  min-height: 26px;
+  font-size: 12px;
+  color: var(--mg-blue);
+}
+#myguitar-piano .piano-offscreen button:hover {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+#myguitar-piano [data-piano-right] {
+  margin-inline-start: auto;
+}
+/* Lanes and keys share one scrolling coordinate space. */
+#myguitar-piano .piano-rack {
+  overflow-x: auto;
+  padding: 6px 6px 8px;
+  background: var(--piano-case);
+  border-radius: 4px;
+  scrollbar-color: #707571 var(--piano-case);
+}
+#myguitar-piano .piano-roll {
+  height: clamp(220px, calc(100dvh - 620px), 540px);
+  min-width: calc(var(--white-keys) * 14px);
+}
+#myguitar-piano .piano-waterfall {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#myguitar-piano .piano-waterfall[data-dragging] {
+  cursor: grabbing;
+}
+#myguitar-piano .piano-keybed {
+  position: relative;
+  height: 158px;
+  min-width: calc(var(--white-keys) * 14px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-top: 3px solid #88493f;
+}
+#myguitar-piano[data-mode='free'] .piano-keybed {
+  height: 190px;
+}
+#myguitar-piano [data-piano-note] {
+  position: absolute;
+  top: 0;
+  left: calc(var(--key-position) * 100% / var(--white-keys));
+  width: calc(100% / var(--white-keys));
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #999c96;
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+  cursor: pointer;
+  touch-action: none;
+  font: 400 11px/1.2 var(--mg-font);
+  transition: background-color 70ms;
+}
+#myguitar-piano .piano-white {
+  background: linear-gradient(#eeeee6 0%, #fffef4 7%, #fffdf0 94%, #e4e1d5 94%);
+  color: #64685f;
+  box-shadow: inset 0 -2px 0 #bdbfb5;
+  z-index: 1;
+}
+#myguitar-piano .piano-black {
+  width: calc(0.62 * 100% / var(--white-keys));
+  height: 64%;
+  background: #1d1f1e linear-gradient(90deg, #161818, #303231 45%, #1d1f1e);
+  color: #d9ded8;
+  border: 1px solid #101211;
+  box-shadow:
+    inset 0 -6px 0 #111312,
+    0 2px 2px #0005;
+  z-index: 2;
+  border-radius: 0 0 2px 2px;
+}
+#myguitar-piano .piano-white:hover {
+  background: #e1e6e1;
+}
+#myguitar-piano .piano-black:hover {
+  background: #444b46;
+}
+#myguitar-piano [data-piano-note][aria-pressed='true'] {
+  background: #eac683;
+  color: #2c2a23;
+  box-shadow: inset 0 -3px 0 #bb9755;
+}
+#myguitar-piano [data-piano-note][data-automatic] {
+  background: var(--track-color, #88c4f0);
+  color: #1c292d;
+  box-shadow: inset 0 -3px 0 #0003;
+}
+#myguitar-piano [data-piano-note][data-pedal]:not([data-automatic]):not([data-manual]) {
+  box-shadow:
+    inset 0 0 0 2px #8eb7c4,
+    inset 0 -4px 0 #73a3b9;
+}
+#myguitar-piano [data-piano-note][data-manual] {
+  background: #eac683;
+  color: #30281b;
+  box-shadow: inset 0 -3px 0 #bb9755;
+}
+#myguitar-piano [data-piano-note]:focus-visible {
+  outline: 2px solid #dc9e47;
+  outline-offset: -3px;
+}
+#myguitar-piano .piano-pitch {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#myguitar-piano .piano-pitch small {
+  font-size: 10px;
+  margin-left: 1px;
+}
+#myguitar-piano .piano-black .piano-pitch {
+  bottom: 12px;
+  font-size: 10px;
+}
+#myguitar-piano[data-labels='octaves'] [data-piano-note]:not([data-octave-start]) .piano-pitch,
+#myguitar-piano[data-labels='none'] .piano-pitch {
+  display: none;
+}
+#myguitar-piano[data-labels='all'] :is(.piano-roll, .piano-keybed) {
+  min-width: calc(var(--white-keys) * 26px);
+}
+#myguitar-piano[data-extent='full'] .piano-white .piano-pitch {
+  font-size: 10px;
+}
+#myguitar-piano .piano-black .piano-pitch {
+  writing-mode: vertical-rl;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  font-size: 10px;
+}
+#myguitar-piano[data-extent='full'] .piano-pitch small {
+  font-size: 8px;
+}
+.piano-type-chooser {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 0;
+  color: var(--mg-secondary);
+  font: 400 13px/1.3 var(--mg-font);
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 220px;
+}
+:root[data-studio-ui][data-myguitar] .piano-type-chooser {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: fit-content;
+}
+:root[data-studio-ui][data-myguitar] .piano-type-chooser .gui-select {
+  width: 170px;
+}
+.piano-type-chooser[hidden] {
+  display: none !important;
+}
+.piano-type-chooser select {
+  min-height: 40px;
+  max-width: 175px;
+  padding: 7px 25px 7px 10px;
+  color: var(--mg-ink);
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  background: var(--mg-surface);
+  font: inherit;
+}
+#myguitar-piano [data-piano-assignments] {
+  display: grid;
+  gap: 8px;
+}
+#myguitar-piano [data-piano-assignments] label > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  #myguitar-piano[data-labels='all'] :is(.piano-roll, .piano-keybed) {
+    min-width: calc(var(--white-keys) * 44px);
+  }
+  :root[data-instrument-surface='piano'] .myguitar-instruments[data-piano-mobile-selector] {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: calc(50% - 20px);
+  }
+  .piano-keyboard-settings {
+    vertical-align: middle;
+    margin: 10px 10px 0;
+    gap: 8px;
+  }
+  .piano-type-chooser {
+    margin: 0;
+    max-width: none;
+  }
+  :root[data-studio-ui][data-myguitar] .piano-size .gui-select {
+    width: 110px;
+  }
+  :root[data-studio-ui][data-myguitar] .piano-type-chooser .gui-select {
+    width: 145px;
+  }
+  .piano-size > span {
+    display: none;
+  }
+  .piano-type-chooser > span {
+    display: none;
+  }
+  .piano-type-chooser select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+#myguitar-piano [data-piano-note] > kbd {
+  display: none;
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 400 11px/1.2 var(--mg-mono);
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+#myguitar-piano[data-shortcuts] [data-piano-note] > kbd {
+  display: block;
+}
+#myguitar-piano[data-shortcuts] .piano-pitch {
+  bottom: 28px;
+}
+#myguitar-piano .piano-feedback {
+  min-height: 32px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 var(--mg-text-body)/1.3 var(--mg-font);
+  color: var(--mg-blue);
+}
+#myguitar-piano .piano-feedback output {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+#myguitar-piano [data-piano-summary] {
+  color: var(--mg-secondary);
+  font-size: var(--mg-text-small);
+  font-weight: 500;
+}
+#myguitar-piano .piano-feedback output:empty,
+#myguitar-piano[data-mode='free'] [data-piano-summary],
+#myguitar-piano [data-piano-notes]:not(:empty) + [data-piano-summary] {
+  display: none;
+}
+#myguitar-piano .piano-notices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+#myguitar-piano .piano-notices:has([data-piano-status]:not(:empty), button:not([hidden])) {
+  margin-top: 6px;
+}
+#myguitar-piano [data-piano-status] {
+  color: var(--mg-secondary);
+}
+#myguitar-piano .piano-help {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--mg-secondary);
+}
+#myguitar-piano .piano-help summary {
+  cursor: pointer;
+  width: fit-content;
+}
+#myguitar-piano .piano-help p {
+  max-width: 90ch;
+  margin-block: 10px;
+}
+#myguitar-piano .piano-help kbd {
+  font: 400 12px var(--mg-mono);
+}
+#myguitar-piano a {
+  color: var(--mg-blue);
+}
+/* Preserve the captured guitar and the existing mobile rail. */
+:root[data-instrument-surface='piano']
+  :is(
+    #stage-overlay-root,
+    .instrument-view-tools,
+    .pads-col,
+    .workspace-summary,
+    .session-bar,
+    .strum-bar,
+    .new-toolbar,
+    .new-guitar-zoom,
+    .new-chord-types,
+    .short-guitar,
+    .short-header,
+    #practice-mobile-entry,
+    .gs-touch-zoom
+  ) {
+  display: none !important;
+}
+:root[data-studio-ui][data-myguitar][data-instrument-surface='piano'] .play .stage-card #stage {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+}
+:root[data-instrument-surface='piano'] main.play {
+  display: block;
+}
+:root[data-instrument-surface='piano'] .stage-card {
+  display: block !important;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+:root[data-instrument-surface='piano'] .guitar-toolbar .guitar-tools {
+  display: none;
+}
+:root[data-instrument-surface='piano'] .guitar-toolbar {
+  min-height: 0;
+}
+:root[data-instrument-surface='piano']
+  .guitar-toolbar
+  > :not(.myguitar-instruments, .piano-keyboard-settings, #music-playback-dock) {
+  display: none !important;
+}
+.myguitar-instrument-options [data-piano-select] {
+  min-height: 44px;
+}
+/* Reuse the score's tabs and tools directly below the piano. */
+:root[data-instrument-surface='piano'][data-score-loaded] #myguitar-piano {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+:root[data-instrument-surface='piano'] #music-player[data-score-kind='piano']:not([hidden]) {
+  display: block;
+  position: static;
+  width: 100%;
+  margin: 12px 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+#music-player[data-score-kind='piano']
+  :is(.score-sheet, .panel-note, .score-file-label, .score-mobile-return) {
+  display: none;
+}
+#music-player[data-score-kind='piano'] [data-score] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--mg-rule);
+  background: var(--mg-surface);
+}
+#music-player[data-score-kind='piano'] .score-heading {
+  padding: 0;
+  flex-wrap: nowrap;
+  justify-content: start;
+  gap: 12px;
+}
+#music-player[data-score-kind='piano'] .score-heading > div:first-child {
+  flex: 0 1 auto;
+}
+#music-player[data-score-kind='piano'] .score-heading h2 {
+  font: 600 17px/1.25 var(--mg-font);
+  letter-spacing: normal;
+}
+#music-player[data-score-kind='piano'] .score-heading p {
+  font-size: var(--mg-text-caption);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+#music-player[data-score-kind='piano'] .score-heading > .score-song-buttons {
+  display: none;
+}
+#music-player[data-score-kind='piano'] .piano-icon {
+  pointer-events: none;
+  flex: none;
+}
+#music-player[data-score-kind='piano'] [data-extended] {
+  display: none;
+}
+#music-player[data-score-kind='piano'] :is(.score-reading-layout, .score-workspace) {
+  display: contents;
+}
+#music-player[data-score-kind='piano'] .score-workspace .score-workspace-nav {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  gap: 8px;
+  scroll-margin-top: 12px;
+}
+#music-player[data-score-kind='piano'] .score-workspace [role='tablist'] {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 2px;
+  background: var(--mg-canvas);
+  padding: 3px;
+  border-radius: 6px;
+  overflow: visible;
+}
+#music-player[data-score-kind='piano'] .score-workspace [role='tab'] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 6px 10px;
+  min-height: 36px;
+  border-radius: 4px;
+  font: 500 var(--mg-text-small)/1.25 var(--mg-font);
+  color: var(--mg-ink);
+}
+#music-player[data-score-kind='piano'] .score-workspace [role='tab']:hover {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+#music-player[data-score-kind='piano'] .score-workspace [role='tab'][aria-selected='true'] {
+  color: var(--mg-blue);
+  background: var(--mg-surface);
+  box-shadow: inset 0 0 0 1px var(--mg-rule);
+}
+#music-player[data-score-kind='piano'] .score-workspace .score-tool-surface {
+  grid-column: 1/-1;
+  grid-row: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 12px 16px;
+  margin: 0;
+  border-radius: 5px;
+  background: var(--mg-canvas);
+}
+#music-player[data-score-kind='piano'] .score-workspace .score-tool-heading {
+  padding: 0 0 8px;
+}
+#music-player[data-score-kind='piano'] .score-workspace .score-recording > label {
+  display: grid;
+  gap: 6px;
+}
+#music-player[data-score-kind='piano'] .score-workspace [data-back-to-score] {
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  #music-player[data-score-kind='piano'] [data-score] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #music-player[data-score-kind='piano'] .score-heading {
+    justify-content: space-between;
+  }
+  #music-player[data-score-kind='piano'] .score-workspace .score-workspace-nav {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-instrument-surface='piano'] #music-player[data-score-kind='piano']:not([hidden]) {
+    width: calc(100% - 20px);
+    margin: 10px auto 64px;
+  }
+  #music-player[data-score-kind='piano'] [data-score] {
+    padding: 10px;
+  }
+  #music-player[data-score-kind='piano'] .score-heading h2 {
+    font-size: var(--mg-text-body);
+  }
+  #music-player[data-score-kind='piano'] .score-workspace [role='tab'] {
+    min-height: 42px;
+  }
+}
+@media (max-width: 600px) {
+  #music-player[data-score-kind='piano'] .score-workspace .score-tool-surface {
+    padding: 10px 8px;
+  }
+  #music-player[data-score-kind='piano'] .score-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+  }
+  #music-player[data-score-kind='piano'] .score-heading > div:first-child {
+    display: contents;
+  }
+  #music-player[data-score-kind='piano'] .score-heading h2 {
+    grid-column: 1/-1;
+  }
+  #music-player[data-score-kind='piano'] .score-workspace [role='tablist'] {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #music-player[data-score-kind='piano'] .score-workspace [data-work-tab='playback'] {
+    grid-column: 1 / -1;
+  }
+  #music-player[data-score-kind='piano'] .score-workspace [role='tab'] {
+    padding-inline: 5px;
+    white-space: normal;
+    justify-content: start;
+  }
+}
+@media (max-width: 980px) {
+  #myguitar-piano :is(.piano-controls, .piano-reading-actions, .piano-settings-actions) {
+    gap: 3px;
+  }
+  #myguitar-piano .piano-controls button:not([data-piano-note]) {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  #myguitar-piano .piano-controls .piano-pedal {
+    margin-right: 2px;
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui][data-myguitar][data-instrument-surface='piano'] body {
+    position: static !important;
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+  :root[data-instrument-surface='piano'] {
+    position: static !important;
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  :root[data-instrument-surface='piano'] :is(body, main.play, .stage-card) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    position: static;
+  }
+  :root[data-instrument-surface='piano'] :is(main.play, .guitar-toolbar, #mobile-short-root) {
+    display: none !important;
+  }
+  :root[data-instrument-surface='piano'] :is(#music-mobile-entry, #music-mobile-play) {
+    display: none !important;
+  }
+  :root[data-instrument-surface='piano'] #myguitar-piano {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 10px auto 64px;
+    padding: 6px 0 12px;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-instruments[data-piano-mobile-selector] {
+    display: inline-block;
+    width: fit-content;
+    margin: 10px 10px 0;
+  }
+  #myguitar-piano button:not([data-piano-note], .gui-select) {
+    min-height: 40px;
+    padding: 8px;
+    font-size: 13px;
+  }
+  #myguitar-piano .piano-session {
+    gap: 3px 8px;
+    margin-bottom: 6px;
+  }
+  #myguitar-piano [data-piano-transport] {
+    margin-bottom: 6px;
+  }
+  #myguitar-piano .piano-rack {
+    padding: 4px 4px 6px;
+  }
+  #myguitar-piano .piano-roll {
+    height: 300px;
+  }
+  #myguitar-piano .piano-roll,
+  #myguitar-piano .piano-keybed {
+    min-width: calc(var(--white-keys) * 35px);
+  }
+  #myguitar-piano .piano-keybed,
+  #myguitar-piano[data-mode='free'] .piano-keybed {
+    height: 155px;
+  }
+  #myguitar-piano .piano-notices {
+    gap: 5px;
+    font-size: 12px;
+  }
+  #myguitar-piano .piano-offscreen {
+    padding-inline: 0;
+    font-size: 11px;
+  }
+  #myguitar-piano .piano-offscreen button {
+    font-size: 11px;
+    min-height: 32px;
+  }
+  #myguitar-piano .piano-options select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  #myguitar-piano .piano-settings-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #myguitar-piano .piano-guide {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  #myguitar-piano .piano-session {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #myguitar-piano .piano-session .piano-mode {
+    grid-column: 1/-1;
+  }
+  #myguitar-piano .piano-feedback {
+    justify-content: start;
+    font-size: var(--mg-text-small);
+  }
+  #myguitar-piano .piano-session .piano-source-actions {
+    max-width: 55vw;
+    justify-content: end;
+  }
+  #myguitar-piano :is(.piano-mode, .piano-source-actions, .piano-reading-actions, .piano-parts) {
+    width: 100%;
+  }
+  #myguitar-piano :is(.piano-mode, .piano-parts) button {
+    flex: 1;
+  }
+  #myguitar-piano :is(.piano-source-actions, .piano-reading-actions) {
+    justify-content: space-between;
+  }
+  #myguitar-piano .piano-guide {
+    justify-content: center;
+  }
+}
+@media (max-height: 550px) and (min-width: 551px) {
+  #myguitar-piano .piano-session {
+    margin-bottom: 8px;
+  }
+  #myguitar-piano .piano-roll {
+    height: 220px;
+  }
+  #myguitar-piano .piano-keybed,
+  #myguitar-piano[data-mode='free'] .piano-keybed {
+    height: 125px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #myguitar-piano button {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #myguitar-piano [data-piano-note] {
+    forced-color-adjust: none;
+  }
+  #myguitar-piano :is(button, input, select, summary):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

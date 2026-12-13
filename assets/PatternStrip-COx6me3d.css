@@ -1,0 +1,211 @@
+.new-pattern-strip {
+  contain: layout paint;
+  width: 100%;
+  height: var(--new-pattern-height, clamp(164px, 28dvh, 238px));
+  pointer-events: none;
+  position: relative;
+  overflow: hidden;
+}
+.new-pattern-strip svg {
+  display: block;
+  overflow: hidden;
+}
+.new-pattern-window {
+  position: absolute;
+  inset: 21px 0 0;
+  overflow: hidden;
+}
+.new-pattern-strip .new-pattern-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.new-pattern-track {
+  width: 100%;
+  position: absolute;
+  top: -21px;
+  left: 0;
+}
+.new-pattern-strip[data-axis='horizontal'] .new-pattern-window {
+  inset: 0 0 0 var(--new-pattern-gutter, 21px);
+}
+.new-pattern-strip[data-axis='horizontal'] .new-pattern-track {
+  top: 0;
+  left: calc(-1 * var(--new-pattern-gutter, 21px));
+  width: auto;
+}
+.new-pattern-strip[data-axis='horizontal'] .new-picking-note text {
+  stroke-width: 1.5px;
+  font-size: 10px;
+}
+.new-pattern-strip[data-axis='horizontal'] .new-picking-string-name {
+  font-size: 9px;
+}
+.new-picking-string {
+  stroke: #cad4db3d;
+}
+.new-picking-string-name {
+  fill: #c1c1b3;
+  font: 10px var(--font-mono);
+}
+.new-pattern-beat line {
+  stroke: #d6d7cf0e;
+  stroke-width: 1px;
+}
+.new-picking-note text {
+  fill: #f2ead7;
+  font: 600 11px var(--font-mono);
+  paint-order: stroke;
+  stroke: #0c1217;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.new-picking-note rect {
+  fill: #ffd084;
+  opacity: 0;
+}
+.new-pattern-event[data-current] .new-picking-note rect {
+  opacity: 0.22;
+}
+.new-pattern-strip[data-playing] .new-pattern-event[data-current] .new-picking-note rect {
+  fill: #8addb4;
+  opacity: 0.28;
+}
+.new-pattern-playhead {
+  stroke: #ffc36b;
+  stroke-width: 1px;
+  opacity: 0.75;
+}
+.new-strum-guide {
+  stroke: #c8cecd12;
+  stroke-width: 1px;
+}
+.new-strum-beat-heading {
+  fill: #b3b7b8;
+  font: 500 9px var(--font-ui);
+}
+.new-strum-beat-number {
+  fill: #b3b7b8;
+  font: 500 10px var(--font-mono);
+}
+.new-strum-mark {
+  color: #f3e4c7;
+}
+.new-strum-mark rect {
+  fill: #1a2228;
+  stroke: #cbd1cd24;
+  stroke-width: 1px;
+}
+.new-strum-symbol,
+.new-strum-accent {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.new-strum-mark[data-kind='up'] {
+  color: #d8d6ca;
+}
+.new-strum-mark[data-kind='mute'] {
+  color: #e7b9a2;
+}
+.new-strum-mark[data-soft] {
+  opacity: 0.55;
+}
+.new-strum-mark[data-accent] .new-strum-symbol {
+  stroke-width: 2.8px;
+}
+.new-strum-accent {
+  color: #ffc36b;
+  stroke-width: 1.5px;
+}
+.new-strum-mark--inline .new-strum-symbol {
+  stroke-width: 2px;
+}
+.new-pattern-strip[data-techniques]:not([data-axis='horizontal']) .new-picking-note text {
+  stroke-width: 3px;
+}
+.new-pattern-event[data-current] .new-strum-mark rect {
+  fill: #354034;
+  stroke: #ffd08488;
+}
+.new-pattern-strip[data-playing] .new-pattern-event[data-current] .new-strum-mark {
+  opacity: 1;
+}
+.new-pattern-strip[data-playing] .new-pattern-event[data-current] .new-strum-mark rect {
+  fill: #253d34;
+  stroke: #8addb480;
+}
+.new-pattern-event[data-current] .new-strum-beat-number {
+  fill: #ffd084;
+}
+.new-pattern-header {
+  pointer-events: auto;
+}
+.new-pattern-header .new-song-style {
+  border-bottom: 0;
+  margin: 0;
+}
+.new-pattern-header .new-song-style > span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.new-song-rhythm[data-timeline] {
+  pointer-events: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background:
+    radial-gradient(at 0 0, #6d84970a, #0000 65%),
+    linear-gradient(155deg, #1a2329 0%, #11191f 34%, #090e13 75%, #080c10 100%);
+  border-color: #080c0d;
+  padding: 0 3px 6px;
+  box-shadow:
+    inset 0 1px 1px #d5e5f016,
+    inset 0 -1px 2px #0008,
+    0 0 0 1px #ffffff0a,
+    0 2px 5px #0004;
+}
+.short-experiment[data-portrait='true'] .new-song-rhythm[data-timeline] {
+  width: calc(var(--new-pattern-room) - 8px);
+  margin-inline: 0;
+}
+.short-experiment[data-portrait='false'] .new-song-rhythm[data-timeline] .new-pattern-strip {
+  height: var(--new-pattern-height, clamp(48px, 18dvh, 100px));
+}
+.short-experiment[data-portrait='false'] .new-song-rhythm[data-timeline] {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: 6px;
+  padding: 4px;
+  display: grid;
+}
+.short-experiment[data-portrait='false'] .new-song-rhythm[data-timeline] .new-pattern-header {
+  border-right: 1px solid #e5e2d017;
+  min-width: 0;
+}
+.short-experiment[data-portrait='false']
+  .new-song-rhythm[data-timeline]
+  .new-pattern-header
+  .new-song-style {
+  box-sizing: border-box;
+  border-radius: 6px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  min-height: 0;
+  padding: 3px 2px;
+  font-size: clamp(10px, 1.4vw, 12px);
+}
+.short-experiment[data-portrait='false']
+  .new-song-rhythm[data-timeline]
+  .new-pattern-header
+  .new-song-style
+  > span {
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  max-width: 80px;
+}

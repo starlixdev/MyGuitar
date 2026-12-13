@@ -1,0 +1,569 @@
+/* Guitoro controls. Component geometry only; the workspace belongs to studio-ui.css. */
+:root[data-studio-ui][data-guitoro-controls] {
+  --control-bg: var(--gt-well);
+  --control-hover: color-mix(in srgb, var(--gt-ink) 9%, var(--gt-panel));
+  --control-menu: var(--gt-panel);
+  --control-edge: var(--gt-rule);
+  --control-muted: var(--gt-muted);
+  --control-accent: var(--gt-accent);
+  --control-radius: var(--gt-radius);
+}
+:root[data-studio-ui] select.gui-native-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+:root[data-studio-ui] button.gui-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--control-bg);
+  background-image: none;
+  border: 0;
+  border-bottom: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
+  color: var(--gt-ink);
+  min-height: 34px;
+  min-width: 64px;
+  max-width: 100%;
+  padding: 6px 10px;
+  font: 500 var(--mg-text-label)/1.35 var(--gt-body);
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+:root[data-studio-ui] .gui-select[hidden] {
+  display: none !important;
+}
+:root[data-studio-ui] button.gui-select:hover:not(:disabled) {
+  background: var(--control-hover);
+}
+:root[data-studio-ui] button.gui-select[aria-expanded='true'] {
+  background: var(--gt-accent-soft);
+  border-bottom-color: var(--control-accent);
+}
+:root[data-studio-ui] button.gui-select:focus-visible {
+  outline: 2px solid var(--gt-focus);
+  outline-offset: 3px;
+}
+:root[data-studio-ui] button.gui-select:disabled {
+  color: var(--gt-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.gui-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gui-select-caret {
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: var(--control-muted);
+}
+.gui-select-caret svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--gt-control-motion) ease;
+}
+[aria-expanded='true'] > .gui-select-caret svg {
+  transform: rotate(180deg);
+}
+:root[data-studio-ui] .gui-select-popup {
+  position: fixed !important;
+  inset: auto !important;
+  left: var(--gui-popup-x, 12px) !important;
+  top: var(--gui-popup-y, 12px) !important;
+  width: var(--gui-popup-width, 248px);
+  max-width: calc(100vw - 24px);
+  max-height: var(--gui-popup-height, 380px);
+  margin: 0 !important;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--control-menu);
+  color: var(--gt-ink);
+  border: 1px solid var(--control-edge);
+  border-radius: calc(var(--gt-radius) + 2px);
+  box-shadow: 0 8px 24px #33291e2b;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gt-muted) transparent;
+  font: 400 var(--mg-text-control)/1.35 var(--gt-body);
+  z-index: 150;
+  animation: gui-menu-in var(--gt-panel-motion) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.gui-select-popup::backdrop {
+  background: transparent;
+}
+.gui-select-heading {
+  padding: 11px 14px 9px;
+  color: var(--gt-muted);
+  font: 550 var(--mg-text-label)/1.35 var(--gt-font);
+  border-bottom: 1px solid var(--gt-rule);
+}
+.gui-select-options {
+  padding: 4px;
+}
+.gui-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.gui-option > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gui-option[data-active='true'] {
+  background: var(--control-hover);
+  outline: 2px solid var(--gt-focus);
+  outline-offset: -2px;
+}
+.gui-option[aria-selected='true'] {
+  color: var(--gt-accent);
+  font-weight: 650;
+  background: var(--gt-accent-soft);
+}
+.gui-option[aria-disabled='true'] {
+  color: var(--gt-muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.gui-option-current {
+  display: none;
+  flex: none;
+  font-size: var(--mg-text-caption);
+  color: var(--gt-accent);
+  font-weight: 500;
+}
+.gui-option[aria-selected='true'] .gui-option-current {
+  display: inline;
+}
+.gui-option-group {
+  color: var(--gt-muted);
+  font: 600 var(--mg-text-small)/1.35 var(--gt-font);
+  padding: 13px 10px 5px;
+}
+.gui-select-options > [role='group'] + [role='group'] {
+  margin-top: 4px;
+  border-top: 1px solid var(--gt-rule);
+}
+.gui-option-empty {
+  padding: 8px 10px;
+  color: var(--control-muted);
+}
+@keyframes gui-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+:root[data-studio-ui] .keyboard-key > .gui-select {
+  background: transparent;
+  border-bottom-color: transparent;
+  min-width: 80px;
+}
+:root[data-studio-ui] .keyboard-key > .gui-select:hover {
+  background: var(--control-bg);
+}
+:root[data-studio-ui] #panel-settings .set-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  gap: 0;
+  overflow: visible;
+}
+:root[data-studio-ui] #panel-settings .set-card > * {
+  background: transparent;
+}
+:root[data-studio-ui] #panel-settings .set-card > .set-row {
+  border-bottom: 1px solid var(--gt-rule);
+  padding: 10px 0;
+  min-height: 52px;
+}
+:root[data-studio-ui] #panel-settings .set-card > .switch {
+  border-bottom: 1px solid var(--gt-rule);
+  padding-inline: 0;
+}
+:root[data-studio-ui] #panel-settings .set-group h3 {
+  text-transform: none;
+  letter-spacing: 0;
+  font: 600 var(--mg-text-control)/1.35 var(--gt-font);
+  margin: 6px 0 2px;
+  color: var(--gt-ink);
+}
+:root[data-studio-ui] #panel-settings .set-row > .gui-select {
+  min-width: 128px;
+  max-width: min(240px, 70%);
+  height: auto;
+}
+:root[data-studio-ui] #panel-settings .set-tune .gui-select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  gap: 5px;
+  padding-inline: 7px;
+}
+:root[data-studio-ui] #panel-settings .set-account {
+  border-top: 1px solid var(--gt-rule);
+  background: transparent;
+  padding: 16px 0 0;
+}
+:root[data-studio-ui] .sheet :is(.seg, .sound-chips) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: 4px;
+}
+:root[data-studio-ui] .sheet .seg button {
+  border-radius: var(--gt-radius);
+  background: transparent;
+  color: var(--gt-muted);
+  padding-inline: 12px;
+}
+:root[data-studio-ui] .sheet .seg button:is([aria-checked='true'], [aria-selected='true']) {
+  background: var(--gt-accent-soft);
+  color: var(--gt-accent);
+  box-shadow: none;
+}
+:root[data-studio-ui] .sheet .sound-chip {
+  border: 0;
+  border-radius: var(--gt-radius);
+  background: transparent;
+  color: var(--gt-ink);
+}
+:root[data-studio-ui] .sheet .sound-chip[aria-pressed='true'] {
+  background: var(--gt-accent-soft);
+  color: var(--gt-accent);
+  box-shadow: none;
+}
+:root[data-studio-ui] .sheet .sound-chip:hover {
+  background: var(--control-hover);
+}
+:root[data-studio-ui] .sheet .sound-instruments button {
+  border: 0;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-studio-ui] .sheet .sound-instruments button[aria-selected='true'] {
+  border-bottom-color: var(--control-accent);
+  background: var(--gt-accent-soft);
+}
+:root[data-studio-ui] .sheet .switch-track {
+  border: 0;
+  background: var(--gt-rule);
+  box-shadow: none;
+}
+:root[data-studio-ui] .sheet [aria-checked='true'] .switch-track {
+  background: var(--control-accent);
+}
+:root[data-studio-ui] .sheet .switch-help {
+  color: var(--gt-muted);
+  line-height: 1.5;
+}
+:root[data-studio-ui] .sheet :is(.switch-label, .switch-text > b) {
+  font-weight: 500;
+}
+:root[data-studio-ui] .sheet .btn:not(.sheet-close):not(.rb-play):not(.song-play) {
+  border-radius: var(--gt-radius);
+  box-shadow: none;
+}
+:root[data-studio-ui]
+  :is(.metro-menu, .guitar-view-menu, .main-menu-list, .sp-popover, .style-pop) {
+  background: var(--control-menu);
+  backdrop-filter: none;
+  border: 1px solid var(--gt-rule);
+  border-radius: calc(var(--gt-radius) + 2px);
+  box-shadow: 0 8px 24px #33291e2b;
+  color: var(--gt-ink);
+}
+:root[data-studio-ui] .main-menu-list :is(button, a) {
+  border: 0;
+  border-radius: 2px;
+}
+:root[data-studio-ui] .main-menu-list :is(button, a):hover {
+  background: var(--control-hover);
+}
+:root[data-studio-ui] .metro-menu {
+  padding: 14px;
+}
+/* Native open/close, with the top layer retained only for the short exit.
+   Unsupported engines keep the existing immediate, fully functional popover. */
+@supports (transition-behavior: allow-discrete) and (overlay: auto) {
+  :root[data-studio-ui] .speed-menu[popover] {
+    --tempo-menu-shift: -4px;
+    opacity: 0;
+    translate: 0 var(--tempo-menu-shift);
+    transition:
+      opacity 140ms var(--mg-ease),
+      translate 140ms var(--mg-ease),
+      display 140ms allow-discrete,
+      overlay 140ms allow-discrete;
+  }
+  :root[data-studio-ui] .speed-menu[popover][data-side='above'] {
+    --tempo-menu-shift: 4px;
+  }
+  :root[data-studio-ui] .speed-menu[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: var(--mg-motion-menu);
+  }
+  :root[data-studio-ui] .speed-menu[popover]:not(:popover-open) {
+    pointer-events: none;
+  }
+  @starting-style {
+    :root[data-studio-ui] .speed-menu[popover]:popover-open {
+      opacity: 0;
+      translate: 0 var(--tempo-menu-shift);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-studio-ui] .speed-menu[popover] {
+      translate: none !important;
+      transition: none !important;
+    }
+  }
+}
+:root[data-studio-ui] .metro-menu .switch {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gt-rule);
+  border-radius: 0;
+}
+:root[data-studio-ui] .metro-menu .switch:last-child {
+  border-bottom: 0;
+}
+:root[data-studio-ui] :is(.sheet, .metro-menu) input[type='range'] {
+  accent-color: var(--control-accent);
+  cursor: pointer;
+}
+:root[data-studio-ui] .playback-dock .studio-rec > .rb-speed,
+:root[data-studio-ui] .playback-dock .studio-rec .rb-band {
+  border: 0;
+  background: var(--control-bg);
+  box-shadow: none;
+}
+:root[data-studio-ui] .playback-dock .studio-rec > .rb-play {
+  border: 0;
+  box-shadow: none;
+  font-weight: 650;
+}
+:root[data-studio-ui] .guitar-toolbar .guitar-tool {
+  border-color: transparent;
+  border-radius: var(--gt-radius);
+}
+:root[data-studio-ui] .guitar-toolbar .guitar-tool[aria-expanded='true'] {
+  border-color: transparent;
+  background: var(--gt-accent-soft);
+  color: var(--gt-accent);
+  box-shadow: inset 0 -2px var(--control-accent);
+}
+:root[data-studio-ui] .sp-section-heading h3 > span {
+  display: none;
+}
+:root[data-studio-ui] .sp-section-heading h3 {
+  font: 600 var(--mg-text-control)/1.35 var(--gt-font);
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root[data-studio-ui] .sp-pattern {
+  border-radius: var(--gt-radius);
+  box-shadow: none;
+}
+:root[data-studio-ui] .sp-tabs {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+:root[data-studio-ui] .sp-tabs [role='tab'] {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-studio-ui] .sp-tabs [aria-selected='true'] {
+  border-bottom-color: var(--control-accent);
+  color: var(--gt-accent);
+}
+@media (pointer: coarse), (max-width: 767px) {
+  :root[data-studio-ui] button.gui-select {
+    min-height: 44px;
+    font-size: var(--mg-text-control);
+  }
+  .gui-option {
+    min-height: 44px;
+    padding-block: 11px;
+  }
+  :root[data-studio-ui] .gui-select-popup {
+    font-size: var(--mg-text-control);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-studio-ui] .gui-select-popup {
+    animation: none;
+  }
+  .gui-select-caret svg {
+    transition: none;
+  }
+}
+:root[data-studio-ui][data-guitoro-controls] [popover][data-gui-anchored='true'] {
+  position: fixed !important;
+  inset: auto !important;
+  margin: 0 !important;
+  left: var(--gui-popup-x) !important;
+  top: var(--gui-popup-y) !important;
+  width: var(--gui-popup-width) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: var(--gui-popup-height) !important;
+  overflow: auto;
+  box-sizing: border-box;
+}
+:root[data-studio-ui] .gui-tempo-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gt-rule);
+  color: var(--gt-muted);
+  font: 400 var(--mg-text-label)/1.35 var(--gt-body);
+}
+:root[data-studio-ui] .gui-tempo-entry input {
+  width: 78px;
+  min-height: 36px;
+  padding: 7px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px solid var(--gt-ink);
+  border-radius: var(--gt-radius);
+  background: var(--gt-well);
+  color: var(--gt-ink);
+  font: 500 var(--mg-text-body)/1.2 var(--gt-numeric);
+}
+@media (pointer: coarse) {
+  :root[data-studio-ui] .gui-tempo-entry input {
+    min-height: 44px;
+  }
+}
+/* Keep captured mobile panel variables from reintroducing the former dark palette. */
+:root[data-studio-ui][data-guitoro-controls]
+  :is(
+    .sheet,
+    .mobile-sheet,
+    .metro-menu,
+    .song-more,
+    .new-more-menu,
+    .new-site-menu,
+    .sp-popover,
+    .style-pop,
+    .guitar-view-menu
+  ) {
+  --accent: var(--gt-accent);
+  --ink: var(--gt-ink);
+  --muted: var(--gt-muted);
+  --line: var(--gt-rule);
+  --bg: var(--gt-paper);
+  --surface: var(--gt-panel);
+  --raised: var(--gt-well);
+  color: var(--gt-ink);
+}
+:root[data-studio-ui][data-guitoro-controls]
+  #ui-layer
+  > :is(
+    #panel-sound,
+    #panel-settings,
+    #panel-songs,
+    #panel-rhythm,
+    #panel-help,
+    #panel-feedback,
+    #panel-library,
+    #panel-song-editor,
+    #panel-fx
+  ),
+:root[data-studio-ui][data-guitoro-controls] .mobile-sheet[open] {
+  background: var(--gt-panel);
+  border-color: var(--gt-rule);
+  border-radius: calc(var(--gt-radius) + 2px);
+  box-shadow: 0 8px 24px #33291e2b;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui][data-guitoro-controls]
+    #ui-layer
+    > :is(
+      #panel-sound,
+      #panel-settings,
+      #panel-songs,
+      #panel-rhythm,
+      #panel-help,
+      #panel-feedback,
+      #panel-library,
+      #panel-song-editor,
+      #panel-fx
+    ) {
+    z-index: 80;
+  }
+}
+:root[data-studio-ui] :is(.style-pop, .mobile-sheet) :is(.sp-section, .sp-expanded) {
+  --section-color: var(--gt-ink);
+}
+:root[data-studio-ui] :is(.style-pop, .mobile-sheet) .sp-patterns .sp-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gt-rule);
+  border-radius: var(--gt-radius);
+  padding: 10px;
+}
+:root[data-studio-ui] :is(.style-pop, .mobile-sheet) .sp-row:hover {
+  background: var(--control-hover);
+}
+:root[data-studio-ui] :is(.style-pop, .mobile-sheet) .sp-row[aria-pressed='true'] {
+  background: var(--gt-accent-soft);
+  color: var(--gt-accent);
+  box-shadow: inset 3px 0 var(--gt-accent);
+}
+:root[data-studio-ui] .sp-tab-check {
+  display: none;
+}
+:root[data-studio-ui] .sp-heading-actions button {
+  border: 0;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--gt-radius);
+}
+@media (pointer: coarse) {
+  :root[data-studio-ui]
+    :is(.style-pop, .mobile-sheet)
+    :is(.sp-heading-actions button, .sp-tabs button, .sp-more) {
+    min-height: 44px;
+  }
+}

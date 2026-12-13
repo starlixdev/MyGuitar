@@ -1,0 +1,375 @@
+/* One mounted set of controls travels with the selected instrument. */
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-playback {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 6px;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 6px;
+  color: var(--mg-ink);
+  font: 400 var(--mg-text-small)/1.4 var(--mg-font);
+  font-variant-numeric: tabular-nums;
+}
+.score-playback
+  :is(.score-transport, .score-navigation, .score-clock, .score-play-options, .score-seek) {
+  display: flex;
+  align-items: center;
+}
+.score-playback .score-transport {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.score-playback .score-song-settings {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.score-playback #music-current-title {
+  display: block;
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mg-ink);
+  font: 600 var(--mg-text-control)/1.35 var(--mg-font);
+}
+.score-playback #music-current-title[hidden] {
+  display: none;
+}
+.score-playback .score-song-settings .score-play-options {
+  flex: none;
+  margin-inline-start: 0;
+}
+.score-playback .score-navigation {
+  gap: 4px;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-playback .score-transport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  background: transparent;
+  color: var(--mg-ink);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: 500 var(--mg-text-small)/1.2 var(--mg-font);
+  cursor: pointer;
+}
+.score-transport button svg {
+  pointer-events: none;
+  flex: none;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano)
+  .score-playback
+  .score-transport
+  button:hover {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano)
+  .score-playback
+  .score-navigation
+  [data-play] {
+  background: var(--mg-blue);
+  color: #fff;
+  width: 120px;
+  font-weight: 600;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano)
+  .score-playback
+  .score-navigation
+  [data-play]:hover {
+  background: var(--mg-blue-hover);
+  color: #fff;
+}
+.score-navigation [data-play]::before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.score-navigation [data-play][data-status='playing']::before {
+  clip-path: inset(0);
+  background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+}
+.score-navigation [data-play][data-status='loading']::before {
+  display: none;
+}
+.score-playback .score-clock {
+  gap: 5px;
+  white-space: nowrap;
+}
+.score-clock output {
+  margin: 0;
+  font-size: var(--mg-text-body);
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano)
+  .score-playback
+  .score-clock
+  [data-restart]:not(:hover) {
+  color: var(--mg-secondary);
+}
+.score-playback .score-play-options {
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  gap: 4px 16px;
+}
+.score-play-options > label,
+.score-speed span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  white-space: nowrap;
+  min-height: 36px;
+  cursor: pointer;
+}
+.score-speed span {
+  gap: 4px;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano)
+  .score-play-options
+  input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  min-height: 15px;
+  margin: 0;
+  accent-color: var(--mg-blue);
+  cursor: pointer;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-speed input {
+  width: 58px;
+  min-height: 32px;
+  padding: 5px 6px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  background: var(--mg-surface);
+  color: inherit;
+  font: inherit;
+}
+.score-playback .score-seek {
+  margin-top: 4px;
+}
+.score-seek > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-seek [data-seek] {
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--mg-blue);
+  cursor: pointer;
+}
+.score-playback .score-location {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+  font-size: var(--mg-text-caption);
+  color: var(--mg-secondary);
+}
+.score-location > output {
+  min-height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.score-location [data-effective] {
+  text-align: end;
+}
+.score-location .score-note-monitor {
+  position: relative;
+  justify-self: end;
+  min-width: 0;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 7px;
+  border-radius: 5px;
+  list-style: none;
+  font: 500 var(--mg-text-small)/1.2 var(--mg-font);
+  color: var(--mg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.score-note-monitor summary::-webkit-details-marker {
+  display: none;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor[open] summary {
+  color: var(--mg-blue);
+  background: var(--mg-blue-soft);
+}
+@media (hover: hover) {
+  :is(#music-player, #music-playback-dock, #myguitar-piano)
+    .score-note-monitor:not([open])
+    summary:hover {
+    color: var(--mg-blue);
+    background: var(--mg-recess);
+  }
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor > div {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  width: min(340px, calc(100vw - 48px));
+  z-index: 40;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  padding: 14px;
+  border-radius: 5px;
+  box-shadow: 0 8px 20px #182c471a;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor:not([open]) > div {
+  display: none;
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor h4 {
+  margin: 0 0 8px;
+  font-size: var(--mg-text-control);
+  color: var(--mg-ink);
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor output {
+  display: block;
+  max-width: none;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: start;
+  line-height: 1.5;
+  color: var(--mg-ink);
+  font-family: var(--mg-font);
+}
+:is(#music-player, #music-playback-dock, #myguitar-piano) .score-note-monitor span {
+  display: block;
+  margin-top: 12px;
+  color: var(--mg-secondary);
+}
+@media (max-width: 980px) {
+  .score-playback .score-play-options {
+    gap: 4px 10px;
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :is(#music-player, #myguitar-piano) .score-playback {
+    padding: 6px 8px 0;
+  }
+  #music-player .score-playback {
+    margin-bottom: 10px;
+  }
+  .score-playback .score-song-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex-basis: 100%;
+    gap: 4px;
+  }
+  .score-playback #music-current-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .score-playback .score-song-settings .score-play-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .score-playback .score-transport {
+    gap: 2px 6px;
+  }
+  :is(#music-player, #myguitar-piano) .score-playback .score-transport button {
+    min-height: 44px;
+  }
+  :is(#music-player, #myguitar-piano) .score-playback .score-navigation [data-play] {
+    width: 104px;
+  }
+  .score-clock output {
+    font-size: var(--mg-text-small);
+  }
+  .score-playback .score-play-options {
+    gap: 2px 8px;
+    font-size: var(--mg-text-caption);
+  }
+  :is(#music-player, #myguitar-piano) .score-speed input {
+    width: 56px;
+    font-size: 16px;
+    padding: 4px;
+  }
+  .score-playback .score-seek {
+    margin-top: 0;
+  }
+  .score-playback .score-location {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 22px 22px;
+    gap: 0 4px;
+  }
+  .score-location [data-effective] {
+    text-align: start;
+  }
+  .score-location:has([data-effective]:empty) [data-position] {
+    grid-row: 1/3;
+  }
+  .score-location [data-effective]:empty {
+    display: none;
+  }
+  .score-location .score-note-monitor {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  :is(#music-player, #myguitar-piano) .score-note-monitor summary {
+    min-height: 44px;
+  }
+  :is(#music-player, #myguitar-piano) .score-note-monitor > div {
+    top: calc(100% + 4px);
+    max-width: calc(100vw - 60px);
+  }
+}
+@media (max-width: 760px) {
+  .score-playback .score-clock {
+    margin-inline-start: auto;
+  }
+  .score-playback .score-play-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 370px) {
+  .score-playback :is(.score-transport, .score-navigation, .score-clock) {
+    column-gap: 0;
+  }
+  :is(#music-player, #myguitar-piano) .score-playback .score-transport button {
+    min-width: 34px;
+  }
+  :is(#music-player, #myguitar-piano) .score-playback .score-navigation [data-play] {
+    width: 94px;
+  }
+  .score-playback .score-play-options,
+  .score-playback .score-play-options label {
+    gap: 3px;
+    font-size: 12px;
+  }
+  :is(#music-player, #myguitar-piano) .score-speed input {
+    width: 46px;
+    appearance: textfield;
+  }
+  .score-speed input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+}

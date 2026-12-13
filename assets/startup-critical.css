@@ -1,0 +1,177 @@
+/* Inlined by the page migration: identity and a usable loading state at first paint. */
+:root[data-myguitar-boot] {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --surface: #fff;
+  --raised: #e8eef6;
+  --ink: #182c47;
+  --muted: #53657c;
+  --accent: #185bc7;
+  --line: #becbdc;
+  --font-ui: 'Source Sans 3', 'Segoe UI', sans-serif;
+  background: #f3f6fb;
+}
+:root[data-myguitar-boot] body {
+  background: #f3f6fb;
+  color: #182c47;
+}
+:root[data-myguitar-boot] .myguitar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  color: #182c47;
+  text-decoration: none;
+}
+:root[data-myguitar-boot] .myguitar-brand img {
+  width: 56px;
+  height: 53px;
+  object-fit: contain;
+  flex: none;
+}
+:root[data-myguitar-boot] .myguitar-wordmark {
+  font:
+    400 25px/1.05 'IBM Plex Sans',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.8px;
+}
+:root[data-myguitar-boot] .myguitar-wordmark strong {
+  font-weight: 600;
+}
+:root[data-myguitar-boot] .brand-title {
+  display: none;
+}
+:root[data-myguitar-boot] .topbar {
+  min-height: 72px;
+  background: #fff;
+  border-bottom: 1px solid #becbdc;
+}
+:root[data-myguitar-boot] .app-loader {
+  display: none;
+}
+:root[data-myguitar-boot] #myguitar-boot-status {
+  position: absolute;
+  top: 76px;
+  left: max(24px, env(safe-area-inset-left));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 48px);
+  color: #53657c;
+  background: #f3f6fb;
+  font:
+    400 14px/1.4 'Source Sans 3',
+    'Segoe UI',
+    sans-serif;
+}
+:root[data-myguitar-boot] #myguitar-boot-status[hidden] {
+  display: none;
+}
+:root[data-myguitar-boot] #myguitar-boot-status button {
+  font: inherit;
+  color: #185bc7;
+  border: 1px solid #becbdc;
+  background: white;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+:root[data-myguitar-boot]:not([data-myguitar-boot='ready'])
+  :is(
+    .topbar-root,
+    #studio-root,
+    .identity-actions,
+    .guitar-toolbar,
+    .pads-col,
+    #mobile-short-root,
+    #stage-overlay-root,
+    .start,
+    .start-scrim,
+    #phone-start-root,
+    #music-mobile-entry,
+    #music-mobile-play,
+    #practice-mobile-entry,
+    .new-guitar-zoom,
+    .new-toolbar,
+    .new-site-trigger,
+    .gs-touch-zoom,
+    .gs-touch-zoom-panel,
+    .gs-zoom-toggle
+  ) {
+  visibility: hidden;
+  pointer-events: none;
+}
+:root[data-myguitar-boot='loading'] :is(main.play, #mobile-short-root) {
+  pointer-events: none;
+}
+:root[data-myguitar-boot='ready'] .app-loader {
+  display: none;
+}
+.myguitar-audio-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 24px;
+  margin: 0;
+  font: 400 var(--mg-text-caption)/1.4 var(--mg-font);
+  color: var(--mg-secondary);
+}
+.myguitar-audio-status[hidden] {
+  display: none;
+}
+.myguitar-audio-status button {
+  border: 0;
+  background: transparent;
+  color: var(--mg-blue);
+  text-decoration: underline;
+  padding: 3px;
+  font: inherit;
+}
+.is-audio-pending {
+  outline: 1px solid var(--mg-blue);
+  outline-offset: 2px;
+}
+/* The captured mobile controller writes visibility inline while measuring. */
+:root[data-myguitar-boot]:not([data-myguitar-boot='ready']) .new-guitar-zoom {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+dialog .myguitar-audio-status {
+  position: static;
+  inset: auto;
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-myguitar-boot]:not([data-myguitar-boot='ready']) :is(main.play, .topbar) {
+    visibility: hidden;
+  }
+  :root[data-myguitar-boot] .myguitar-brand img {
+    width: 33px;
+    height: 33px;
+  }
+  :root[data-myguitar-boot] .myguitar-wordmark {
+    font-size: 18px;
+  }
+  :root[data-myguitar-boot] .topbar {
+    min-height: 48px;
+  }
+  :root[data-myguitar-boot] #myguitar-boot-status {
+    top: 54px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+  .myguitar-audio-status {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--mg-rule);
+    border-radius: 4px;
+    background: var(--mg-surface);
+    z-index: 95;
+  }
+}

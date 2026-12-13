@@ -1,0 +1,633 @@
+/* Sound and instrument settings share a compact, task-oriented menu language. */
+:root[data-studio-ui][data-myguitar] #ui-layer > :is(#panel-sound, #panel-settings) {
+  --menu-rule: color-mix(in srgb, var(--mg-ink) 16%, var(--mg-surface));
+  --ink: var(--mg-ink);
+  --muted: var(--mg-secondary);
+  --accent: var(--mg-blue);
+  --line: var(--menu-rule);
+  --bg: var(--mg-canvas);
+  --surface: var(--mg-surface);
+  --raised: var(--mg-recess);
+  width: min(470px, calc(100vw - 24px));
+  max-width: min(470px, calc(100vw - 24px));
+  height: fit-content;
+  bottom: auto !important;
+  border: 1px solid var(--mg-rule);
+  border-radius: 6px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  box-shadow: 0 6px 24px #182c471f;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) .switch {
+  border: 0;
+  padding: 8px 0;
+  min-height: 48px;
+  gap: 14px;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) .switch-label {
+  font: 500 14px/1.4 var(--mg-font);
+  color: var(--mg-ink);
+}
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) .switch-help {
+  font: 400 13px/1.4 var(--mg-font);
+  color: var(--mg-secondary);
+  margin-top: 3px;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) .switch-track {
+  width: 38px;
+  height: 22px;
+  flex: 0 0 38px;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) .switch-track i {
+  width: 16px;
+  height: 16px;
+  top: 3px;
+  left: 3px;
+}
+:root[data-studio-ui][data-myguitar]
+  #ui-layer
+  :is(#panel-sound, #panel-settings)
+  .switch[aria-checked='true']
+  .switch-track
+  i {
+  transform: translateX(16px);
+}
+/* One slider appearance across desktop and the captured mobile layout. */
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound .vol input {
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  accent-color: var(--mg-blue);
+}
+:root[data-studio-ui][data-myguitar]
+  #ui-layer
+  #panel-sound
+  .vol
+  input::-webkit-slider-runnable-track {
+  background: var(--mg-rule);
+  height: 4px;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound .vol input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--mg-blue);
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound .vol input::-moz-range-track {
+  background: var(--mg-rule);
+  height: 4px;
+  border: 0;
+}
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound .vol input::-moz-range-thumb {
+  background: var(--mg-blue);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+}
+/* Shared spacing and states for the two instrument sheets. */
+:root[data-studio-ui][data-myguitar] #ui-layer :is(#panel-sound, #panel-settings) {
+  & .sheet-head {
+    margin: 0;
+    padding: 8px 10px 6px 16px;
+    min-height: 50px;
+    border: 0;
+    gap: 8px;
+  }
+  & .sheet-title {
+    font: 600 17px/1.3 var(--mg-font);
+    color: var(--mg-ink);
+    letter-spacing: 0;
+  }
+  & .sheet-close {
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
+    color: var(--mg-secondary);
+    background: transparent;
+    border: 0;
+    font: 400 21px/1 var(--mg-font);
+    border-radius: 4px;
+  }
+  & .sheet-close:hover {
+    color: var(--mg-blue);
+    background: var(--mg-blue-soft);
+  }
+  & .sheet-body {
+    padding: 2px 12px 12px;
+    scrollbar-width: thin;
+    gap: 10px;
+  }
+  & :is(.set-group, .sound-playing, .sound-library:not(:empty), .new-sound-quick, .pedal) {
+    margin: 0;
+    border: 0;
+    border-radius: 5px;
+    padding: 12px;
+    background: var(--mg-canvas);
+    box-shadow: none;
+  }
+  & :is(.set-group > h3, .sound-group, .pedal-name, .sound-library > h3) {
+    margin: 0;
+    font: 600 var(--mg-text-control)/1.3 var(--mg-font);
+    color: var(--mg-ink);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  & :is(.seg, .sound-chips) {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--mg-recess);
+    box-shadow: none;
+  }
+  & :is(.seg button, .sound-chip) {
+    flex: 1 1 auto;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    box-shadow: none;
+    background: transparent;
+    font: 500 var(--mg-text-small)/1.25 var(--mg-font);
+    color: var(--mg-ink);
+  }
+  & :is(.seg button, button.sound-chip):hover {
+    color: var(--mg-blue);
+    background: var(--mg-blue-soft);
+  }
+  &
+    :is(
+      .seg button[aria-selected='true'],
+      .seg button[aria-checked='true'],
+      .sound-chip[aria-pressed='true']
+    ) {
+    color: var(--mg-blue) !important;
+    background: var(--mg-surface) !important;
+    border-color: var(--mg-rule);
+    box-shadow: none;
+    font-weight: 600;
+  }
+}
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-settings {
+  & .set-body {
+    gap: 10px;
+    padding: 0;
+  }
+  & .set-card {
+    gap: 8px;
+    margin-top: 8px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  & .set-card > :is(.set-row, .switch, .set-cplx) {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    min-height: 38px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  & .set-row > :is(.gui-select, .btn, .seg) {
+    width: 56%;
+    flex: 0 0 56%;
+    min-width: 0;
+    max-width: none;
+    justify-content: center;
+  }
+  & .set-row :is(.gui-select, .btn) {
+    border: 1px solid var(--mg-rule);
+    border-radius: 4px;
+    padding: 7px 10px;
+    min-height: 38px;
+    color: var(--mg-ink);
+    background: var(--mg-surface);
+    font: 500 14px/1.3 var(--mg-font);
+  }
+  & .set-row .gui-select {
+    justify-content: space-between;
+  }
+  & .set-row :is(.gui-select, .btn):hover:not(:disabled) {
+    border-color: var(--mg-focus);
+  }
+  & .set-row .gui-select[aria-expanded='true'] {
+    background: var(--mg-blue-soft);
+    border-color: var(--mg-blue);
+    color: var(--mg-blue);
+  }
+  & .set-row.set-tune {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  & .set-tune label {
+    min-width: 0;
+  }
+  & .set-tune button.gui-select {
+    width: 100%;
+    min-width: 0;
+    gap: 2px;
+    padding-inline: 5px;
+  }
+}
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound {
+  & .sound-views {
+    flex: none;
+    gap: 4px;
+    background: var(--mg-recess);
+    padding: 3px;
+    border: 0;
+    border-radius: 5px;
+  }
+  & .sound-views button {
+    flex: 1;
+    min-height: 36px;
+  }
+  & :is(.sound-view, .new-sound-main, .sound-board, .sound-adv) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  & .sound-menu-tools {
+    padding: 0 6px;
+    border: 0;
+  }
+  & .vol {
+    align-items: center;
+    gap: 10px;
+  }
+  & .vol-value {
+    color: var(--mg-blue);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  & .sound-instruments {
+    gap: 4px;
+  }
+  & .sound-instruments button {
+    align-self: stretch;
+    height: auto;
+    border-radius: 5px;
+    min-height: 72px;
+    padding: 6px 2px;
+    gap: 3px;
+    box-shadow: none;
+    background: var(--mg-canvas);
+    border: 1px solid transparent;
+  }
+  & .sound-instruments button > span {
+    font: 500 12px/1.3 var(--mg-font);
+    color: var(--mg-ink);
+  }
+  & .sound-instruments small {
+    font: 400 11px/1.3 var(--mg-font);
+  }
+  & .sound-instruments button:hover {
+    border-color: var(--mg-rule);
+  }
+  & .sound-instruments button[aria-selected='true'] {
+    background: var(--mg-blue-soft);
+    border-color: var(--mg-blue);
+    box-shadow: none;
+  }
+  & .sound-instruments button[aria-selected='true'] > span {
+    color: var(--mg-blue);
+    font-weight: 600;
+  }
+  & .sound-library:empty {
+    display: none;
+  }
+  & .sound-library {
+    gap: 8px;
+  }
+  & .sound-library > .sound-library-title > :is(svg, span) {
+    display: none;
+  }
+  & .sound-chips {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  & .sound-chip::after {
+    display: none;
+  }
+  & .sound-playing {
+    gap: 8px;
+  }
+  & .sound-playing .switch {
+    min-height: 42px;
+    padding: 0;
+  }
+  & .sound-vibrato {
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  & .sound-vibrato > span {
+    flex: auto;
+  }
+  & .sound-vibrato b {
+    color: var(--mg-ink);
+    font: 500 14px/1.35 var(--mg-font);
+  }
+  & .sound-vibrato small {
+    font: 400 13px/1.4 var(--mg-font);
+    color: var(--mg-secondary);
+  }
+  & .sound-adv-head {
+    gap: 6px;
+    padding-inline: 3px;
+  }
+  & .sound-adv-now {
+    font-size: 13px;
+  }
+  & .sound-adv-reset {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+  & .sound-electric .sound-chip {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  & .sound-pickup .seg button {
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 13px;
+  }
+  & .pedal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 3px;
+    padding: 10px 12px 5px;
+  }
+  & .pedal::before,
+  & .pedal::after,
+  & .pedal-led {
+    display: none;
+  }
+  & .pedal-hint,
+  & .pedal-song {
+    display: block;
+    margin: 0;
+    font: 400 13px/1.3 var(--mg-font);
+    color: var(--mg-secondary);
+  }
+  & .pedal-knobs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 12px;
+    align-items: start;
+    margin: 4px 0 0;
+  }
+  & .pedal-small {
+    display: contents;
+  }
+  & .pedal-song {
+    grid-column: 1/-1;
+  }
+  & .pedal-seg {
+    grid-column: 2/-1;
+    margin: 19px 0 0;
+    align-self: start;
+  }
+  & .pedal-seg button {
+    min-height: 32px;
+  }
+}
+/* The original slider still owns keyboard steps and exposes its value. */
+:root[data-studio-ui][data-myguitar] #ui-layer #panel-sound .pedal [data-fx-field] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: center;
+  text-align: start;
+  opacity: 1;
+  & .knob-label {
+    grid-row: 1;
+    margin: 0 0 4px;
+    font: 500 13px/1.25 var(--mg-font);
+    color: var(--mg-ink);
+  }
+  & :is(.knob-pointer, .knob-value) {
+    display: none;
+  }
+  & .fx-entry {
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    background: var(--mg-surface);
+    border: 1px solid var(--mg-rule);
+    border-radius: 4px;
+    padding-inline: 8px;
+    color: var(--mg-secondary);
+    font: 400 13px/1 var(--mg-font);
+    cursor: text;
+  }
+  & .fx-entry:hover {
+    border-color: var(--mg-focus);
+  }
+  & .fx-entry:focus-within {
+    border-color: var(--mg-blue);
+    color: var(--mg-blue);
+  }
+  & input {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    font: 500 15px/1.2 var(--mg-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--mg-ink);
+    text-align: start;
+  }
+  & .knob-face {
+    grid-row: 3;
+    margin: 0;
+    padding: 0;
+    height: 21px;
+    width: 100%;
+    opacity: 1;
+    cursor: ew-resize;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: none;
+    touch-action: pan-y;
+  }
+  & .knob-face::before,
+  & .knob-face::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: none;
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      var(--mg-blue) var(--fx-fill),
+      var(--mg-rule) var(--fx-fill)
+    );
+  }
+  & .knob-face::after {
+    width: 5px;
+    height: 11px;
+    left: clamp(0px, calc(var(--fx-fill) - 2.5px), 100% - 5px);
+    background: var(--mg-blue);
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui][data-myguitar] #ui-layer > :is(#panel-sound, #panel-settings) {
+    width: min(470px, calc(100vw - 16px));
+    max-width: min(470px, calc(100vw - 16px));
+    position: fixed;
+    top: 12px !important;
+    max-height: calc(100dvh - 24px) !important;
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    & .sheet-body {
+      padding: 2px 10px 10px;
+    }
+    & .sheet-head {
+      padding: 7px 10px;
+    }
+    & :is(.seg button, .sound-chip, .gui-select, .switch, .sheet-close) {
+      min-height: 40px;
+    }
+    & .seg button {
+      padding-inline: 4px;
+      font-size: 13px;
+    }
+  }
+  :root[data-studio-ui][data-myguitar] #ui-layer #panel-sound {
+    & .sound-instruments {
+      gap: 2px;
+    }
+    & .sound-instruments picture {
+      width: 100%;
+      height: 32px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    & .sound-instruments img {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      height: 32px;
+      object-fit: contain;
+    }
+    & .sound-adv > .sound-electric {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .sound-adv > .sound-electric .sound-chip {
+      white-space: normal;
+      text-align: center;
+      padding-inline: 2px;
+    }
+    & .sound-adv > .sound-electric .sound-custom {
+      grid-column: 1/-1;
+    }
+    & .new-sound-main > * {
+      order: initial;
+    }
+    & :is(.new-sound-back, .new-sound-advanced-link) {
+      color: var(--mg-blue);
+      background: transparent;
+      box-shadow: none;
+      border: 0;
+      border-radius: 4px;
+    }
+    & .new-sound-advanced-link {
+      background: var(--mg-blue-soft);
+      min-height: 42px;
+      padding: 8px 12px;
+    }
+    & .new-sound-advanced-page .sound-adv .sound-board {
+      display: flex;
+    }
+    & .pedal [data-fx-field] input {
+      min-height: 38px;
+      font-size: 16px;
+    }
+    & .pedal [data-fx-field] .knob-face {
+      height: 26px;
+    }
+    & .pedal-knobs {
+      column-gap: 8px;
+    }
+    & .pedal-seg {
+      margin-top: 19px;
+    }
+    & .pedal-seg button {
+      min-height: 36px;
+      font-size: 14px;
+    }
+  }
+}
+@media (max-width: 450px) {
+  :root[data-studio-ui][data-myguitar] #ui-layer #panel-settings .set-row.set-tune {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container set-card (width <= 300px) {
+  :root[data-studio-ui][data-myguitar] #ui-layer #panel-settings .set-row > .gui-select {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  :root[data-studio-ui][data-myguitar] #ui-layer #panel-sound {
+    & .pedal [data-fx-field] .fx-entry {
+      padding-inline: 4px;
+    }
+    & .pedal,
+    & .sound-playing,
+    & .sound-library:not(:empty) {
+      padding-inline: 8px;
+    }
+    & .sound-instruments button > span {
+      font-size: 11px;
+    }
+    & .sound-instruments small {
+      font-size: 10px;
+    }
+    & .sound-chip,
+    & .sound-vibrato .seg button {
+      padding-inline: 2px;
+      font-size: 12px;
+    }
+  }
+  :root[data-studio-ui][data-myguitar] #ui-layer #panel-settings .set-row > .gui-select {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}

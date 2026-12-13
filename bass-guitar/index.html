@@ -1,0 +1,5048 @@
+<!doctype html>
+<html
+  data-myguitar-boot="loading"
+  data-studio-ui="pending"
+  data-myguitar="pending"
+  lang="pt-BR"
+  dir="ltr"
+  data-start-instrument="bass"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MyGuitar — violão e música</title>
+    <meta
+      name="description"
+      content="Toque o violão virtual e reproduza músicas com tablatura sincronizada, loops e velocidade ajustável." />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#185bc7" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <!-- Retire saved light-theme preferences before the first paint. -->
+    <script>
+      try {
+        localStorage.removeItem('vg-theme');
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --lightningcss-light: ;
+        --lightningcss-dark: initial;
+        --lightningcss-light: ;
+        --lightningcss-dark: initial;
+        color-scheme: dark;
+        --bg: #171b19;
+        --surface: #202623;
+        --raised: #2a312d;
+        --line: #46514a;
+        --ink: #f4f1e8;
+        --muted: #aeb8af;
+        --accent: #edb777;
+        --on-accent: #292015;
+        --ringing: #a9ceb6;
+        --ringing-surface: #2d4034;
+        --cue: #5fd08a;
+        --cue-surface: #213a2a;
+        --danger: #ff9790;
+        --scrim: #171b1999;
+        --shadow: 0 1px 2px #0006, 0 16px 40px #00000080;
+        --edge: var(--line);
+        --knob-hi: #58605a;
+        --knob-lo: #222824;
+        --knob-rim: #131a16;
+        --knob-edge: #69746b;
+        --knob-mark: #edb777;
+        --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: ui-monospace, Consolas, monospace;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --z-overlay: 10;
+        --z-sheet: 20;
+        --z-toast: 30;
+        --gutter: 24px;
+        --pad-l: max(var(--gutter), env(safe-area-inset-left));
+        --pad-r: max(var(--gutter), env(safe-area-inset-right));
+        --topbar-h: 72px;
+        --play-pt: 12px;
+        --stage-ar: 2.63;
+        --pads-mt: 14px;
+        --pads-h: 148px;
+        --pads-row: var(--pads-h);
+        --pads-max: 1040px;
+        --foot-mt: 10px;
+        --fixed-h: calc(
+          var(--topbar-h) + var(--play-pt) + 2px + var(--pads-mt) + var(--label-h) + var(--pads-h) +
+            var(--foot-mt) + var(--foot-h) + env(safe-area-inset-top) + env(safe-area-inset-bottom)
+        );
+      }
+      *,
+      :before,
+      :after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.4 var(--font-ui);
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      :focus,
+      :focus-visible {
+        outline: none !important;
+      }
+      kbd {
+        font: 11px var(--font-mono);
+        border: 1px solid var(--line);
+        background: var(--raised);
+        color: var(--ink);
+        border-radius: 4px;
+        margin: 0 3px;
+        padding: 2px 5px;
+      }
+      .sr-only {
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        position: absolute !important;
+      }
+      .topbar {
+        height: calc(var(--topbar-h) + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) var(--pad-r) 0 var(--pad-l);
+        border-bottom: 1px solid var(--line);
+        align-items: center;
+        display: flex;
+      }
+      .brand {
+        min-width: 0;
+        font-size: inherit;
+        font-weight: inherit;
+        align-items: center;
+        gap: 11px;
+        margin: 0 auto 0 0;
+        display: flex;
+      }
+      .brand-name {
+        letter-spacing: -1px;
+        text-transform: none;
+        width: -moz-fit-content;
+        width: fit-content;
+        font-size: 21px;
+        font-weight: 850;
+        line-height: 1;
+        display: block;
+        position: relative;
+      }
+      .brand-name:after {
+        content: '';
+        background: linear-gradient(#ffcb32, #ff7515);
+        border-radius: 0 0 100%;
+        width: 0.16em;
+        height: 0.24em;
+        position: absolute;
+        top: 0.22em;
+        right: 0;
+      }
+      .topbar-root {
+        display: contents;
+      }
+      .tb-group {
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        display: flex;
+      }
+      .seg {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        flex: none;
+        gap: 3px;
+        padding: 4px;
+        display: inline-flex;
+      }
+      .seg button {
+        border-radius: var(--radius-sm);
+        min-height: 36px;
+        color: var(--muted);
+        cursor: pointer;
+        white-space: nowrap;
+        background: 0 0;
+        border: 0;
+        padding: 8px 13px;
+      }
+      .seg button:hover {
+        color: var(--ink);
+      }
+      .seg button[aria-checked='true'],
+      .seg button[aria-selected='true'] {
+        background: var(--raised);
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .seg--invert button[aria-checked='true'],
+      .seg--invert button[aria-selected='true'] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .seg[data-off] {
+        visibility: hidden;
+      }
+      .btn {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        white-space: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 10px 16px;
+        display: inline-flex;
+      }
+      .btn:hover {
+        background: var(--raised);
+      }
+      .btn svg {
+        flex: none;
+        width: 19px;
+        height: 19px;
+      }
+      .btn--icon {
+        width: 44px;
+        padding: 10px;
+      }
+      .auto-strum {
+        gap: 8px;
+      }
+      .keyboard-tempo {
+        display: none;
+      }
+      .auto-strum-track {
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        flex: none;
+        width: 30px;
+        height: 18px;
+        position: relative;
+      }
+      .auto-strum-track i {
+        background: var(--muted);
+        border-radius: 50%;
+        width: 12px;
+        height: 12px;
+        transition: transform 0.15s;
+        position: absolute;
+        top: 2px;
+        left: 2px;
+      }
+      .auto-strum[aria-checked='true'] .auto-strum-track {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .auto-strum[aria-checked='true'] .auto-strum-track i {
+        background: var(--on-accent);
+        transform: translate(12px);
+      }
+      .btn[aria-expanded='true'] {
+        border-color: var(--accent);
+      }
+      .field {
+        color: var(--muted);
+        align-items: center;
+        gap: 8px;
+        display: inline-flex;
+      }
+      .sel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface) no-repeat right 10px center / 10px 6px;
+        height: 44px;
+        color: var(--ink);
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2388928A' stroke-width='1.6'/%3E%3C/svg%3E");
+        padding-block: 0;
+        padding-inline: 12px 30px;
+      }
+      .sel option,
+      .sel optgroup {
+        background-color: var(--surface);
+        color: var(--ink);
+      }
+      .play {
+        padding: var(--play-pt) var(--pad-r) env(safe-area-inset-bottom) var(--pad-l);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'stage' 'pads' 'foot';
+        display: grid;
+      }
+      .stage-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        grid-area: stage;
+        place-items: center;
+        display: grid;
+        position: relative;
+        overflow: hidden;
+      }
+      #quick-amp-root {
+        display: contents;
+      }
+      #stage {
+        width: min(100%, max(480px, calc((100svh - var(--fixed-h)) * var(--stage-ar))));
+        aspect-ratio: var(--stage-ar);
+        --gs-inset-x: 12px;
+        --gs-inset-y: 30px;
+        margin: 0;
+        display: block;
+        position: relative;
+        overflow: hidden;
+      }
+      #stage > picture {
+        display: contents;
+      }
+      .guitar-img {
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .stage-overlay {
+        pointer-events: none;
+        z-index: var(--z-overlay);
+        position: absolute;
+        inset: 0;
+      }
+      .pads-col {
+        width: min(100%, var(--pads-max));
+        margin-top: var(--pads-mt);
+        grid-area: pads;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--label-h) var(--pads-row);
+        justify-self: center;
+        min-width: 0;
+        display: grid;
+      }
+      .section-label {
+        height: var(--label-h);
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--muted);
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        display: flex;
+      }
+      .section-label b {
+        color: var(--ink);
+      }
+      .section-label .tip {
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 12px;
+      }
+      #pads,
+      .solo-legend {
+        height: var(--pads-row);
+        grid-area: 2/1;
+        min-width: 0;
+      }
+      #pads {
+        contain: layout paint;
+        position: relative;
+      }
+      .solo-legend:empty {
+        display: none;
+      }
+      .play:has(#stage.gs-solo) #pads {
+        pointer-events: none;
+      }
+      .solo {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        height: 100%;
+        display: flex;
+      }
+      .solo-row {
+        grid-template-columns: 28px repeat(10, minmax(0, 1fr));
+        align-items: center;
+        gap: 4px;
+        display: grid;
+      }
+      .solo-row kbd {
+        text-align: center;
+        cursor: pointer;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: none;
+        margin: 0;
+        padding: 3px 0;
+      }
+      .solo-row kbd[data-down] {
+        transform: translateY(1px);
+        border-color: var(--accent) !important;
+        color: var(--accent) !important;
+      }
+      .solo-row--head span,
+      .solo-str {
+        font: 11px var(--font-mono);
+        color: var(--muted);
+        text-align: center;
+      }
+      .solo-str {
+        color: var(--accent);
+        text-align: start;
+      }
+      .solo-touch {
+        color: var(--muted);
+        text-align: center;
+        margin: 0;
+      }
+      .only-touch {
+        display: none;
+      }
+      .drums-slot {
+        margin-top: var(--pads-mt);
+        grid-area: drums;
+      }
+      .drums-slot:empty {
+        display: none;
+      }
+      .play:has(> .drums-slot:not(:empty)) {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        grid-template-areas: 'stage stage' 'pads drums' 'foot foot';
+        column-gap: 20px;
+      }
+      .play:has(> .drums-slot:not(:empty)) .pads-col {
+        width: 100%;
+      }
+      .foot {
+        height: var(--foot-h);
+        margin-top: var(--foot-mt);
+        border-top: 1px solid var(--line);
+        grid-area: foot;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 0;
+        display: flex;
+      }
+      .noscript {
+        color: var(--muted);
+        margin: 12px 0;
+      }
+      .stage-head,
+      .stage-bottom {
+        font: 11px var(--font-mono);
+        letter-spacing: 0.6px;
+        color: var(--muted);
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        display: flex;
+        position: absolute;
+        left: 14px;
+        right: 14px;
+      }
+      .stage-head {
+        top: 8px;
+      }
+      .stage-bottom {
+        letter-spacing: 1px;
+        bottom: 8px;
+      }
+      .stage-head > *,
+      .stage-bottom > * {
+        background: var(--surface);
+        border-radius: 5px;
+        padding: 4px 7px;
+      }
+      .stage-bottom > :empty {
+        visibility: hidden;
+      }
+      .status {
+        align-items: center;
+        gap: 8px;
+        display: flex;
+      }
+      .current {
+        font: 12px var(--font-ui);
+        color: var(--muted);
+        align-items: center;
+        gap: 7px;
+        display: flex;
+      }
+      .current b {
+        color: var(--ink);
+        min-width: 1ch;
+        font-size: 19px;
+        line-height: 1;
+      }
+      .current i {
+        background: var(--ringing);
+        border-radius: 50%;
+        width: 5px;
+        height: 5px;
+      }
+      .current[data-idle] b {
+        color: var(--muted);
+      }
+      .current[data-idle] i {
+        background: var(--line);
+      }
+      .text-btn {
+        pointer-events: auto;
+        cursor: pointer;
+        min-height: 32px;
+        font: 11px var(--font-mono);
+        color: var(--muted);
+        border: 0;
+      }
+      .text-btn:hover {
+        color: var(--ink);
+      }
+      .start-scrim {
+        background: var(--scrim);
+        animation: 0.3s ease-out both vg-in;
+        position: absolute;
+        inset: 0;
+      }
+      .start {
+        text-align: center;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        width: min(420px, 100% - 32px);
+        box-shadow: var(--shadow);
+        pointer-events: auto;
+        cursor: pointer;
+        z-index: 3;
+        border-radius: 16px;
+        padding: 22px 24px;
+        animation: 0.3s ease-out both vg-in;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .start svg {
+        border-radius: 8px;
+        width: 48px;
+        height: 48px;
+      }
+      :root .start svg {
+        mix-blend-mode: lighten;
+      }
+      .start-title {
+        letter-spacing: -0.4px;
+        margin: 12px 0 6px;
+        font-size: 24px;
+        font-weight: 650;
+        line-height: 1.15;
+      }
+      .start-sub {
+        color: var(--muted);
+        margin: 0;
+      }
+      .start-load {
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 0;
+        font-size: 13px;
+        display: flex;
+      }
+      .start-song {
+        overflow-wrap: anywhere;
+      }
+      .start-artist {
+        letter-spacing: 0;
+        color: var(--muted);
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 500;
+        display: block;
+      }
+      .start-art {
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: var(--raised);
+        border-radius: 10px;
+        width: clamp(128px, 100vh - 610px, 160px);
+        height: auto;
+        margin: 0 auto 14px;
+        display: block;
+      }
+      .start-text .start-title {
+        margin-top: 0;
+      }
+      @media (min-width: 768px) and (max-height: 759px) {
+        .start[data-art] {
+          text-align: start;
+          align-items: center;
+          gap: 18px;
+          display: flex;
+        }
+        .start[data-art] .start-art {
+          flex: none;
+          width: clamp(96px, 100vh - 480px, 120px);
+          margin: 0;
+        }
+        .start-text {
+          flex: 1;
+          min-width: 0;
+        }
+        .start[data-art] .rb-play {
+          margin-top: 12px;
+        }
+        .start[data-art] .start-load {
+          justify-content: flex-start;
+        }
+      }
+      @media (min-width: 768px) {
+        .start[data-art][data-tight] {
+          text-align: start;
+          align-items: center;
+          gap: 18px;
+          display: flex;
+        }
+        .start[data-art][data-tight] .start-art {
+          flex: none;
+          width: clamp(96px, 100vh - 480px, 120px);
+          margin: 0;
+        }
+        .start[data-tight] .start-text {
+          flex: 1;
+          min-width: 0;
+        }
+        .start[data-art][data-tight] .rb-play {
+          margin-top: 12px;
+        }
+        .start[data-art][data-tight] .start-load {
+          justify-content: flex-start;
+        }
+      }
+      .start .rb-play {
+        background: var(--accent);
+        min-width: 128px;
+        min-height: 47px;
+        color: var(--on-accent);
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 0 22px;
+        font-size: 15px;
+        font-weight: 650;
+        display: inline-flex;
+      }
+      .start .rb-play:hover {
+        background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+      }
+      :root .start .rb-play svg {
+        mix-blend-mode: normal;
+        border-radius: 0;
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+      .start .rb-play-label {
+        display: inline;
+      }
+      @media (min-width: 768px) and (min-height: 551px) and (max-height: 650px) {
+        .start[data-song] {
+          padding-block: 16px;
+        }
+        .start[data-song] > svg {
+          display: none;
+        }
+        .start[data-song] > .start-title {
+          margin-top: 0;
+        }
+        .start[data-art] .start-title {
+          font-size: 20px;
+        }
+        .start[data-art] .rb-play {
+          margin-top: 10px;
+        }
+      }
+      .spinner {
+        border: 2px solid var(--line);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        flex: none;
+        width: 12px;
+        height: 12px;
+        animation: 0.9s linear infinite vg-spin;
+      }
+      .foot-note {
+        text-align: center;
+        min-width: 0;
+        color: var(--muted);
+        flex: 1;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 11px;
+        display: flex;
+      }
+      .foot-note .note-portrait {
+        display: none;
+      }
+      .foot-note[data-phase='error'],
+      .foot-note[data-phase='basic'] {
+        color: var(--ink);
+      }
+      .foot-note .btn {
+        min-height: 32px;
+        padding: 4px 12px;
+      }
+      .foot-note[data-phase='busy'] > span:nth-child(2) {
+        text-align: start;
+        font-variant-numeric: tabular-nums;
+        min-width: 24ch;
+      }
+      .load-bar {
+        background: var(--raised);
+        border-radius: 2px;
+        width: 64px;
+        height: 4px;
+        overflow: hidden;
+      }
+      .load-bar i {
+        background: var(--accent);
+        transform-origin: 0;
+        height: 100%;
+        transition: transform 0.3s;
+        display: block;
+      }
+      .toast {
+        z-index: var(--z-toast);
+        left: 50%;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        max-width: calc(100% - var(--pad-l) - var(--pad-r));
+        background: var(--raised);
+        border: 1px solid var(--accent);
+        border-radius: 9px;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 8px 6px 18px;
+        font-size: 12px;
+        animation: 0.3s ease-out both vg-in;
+        display: flex;
+        position: fixed;
+        transform: translate(-50%);
+      }
+      .toast--error {
+        border-color: var(--danger);
+        bottom: calc(66px + env(safe-area-inset-bottom));
+      }
+      .toast--top {
+        top: calc(80px + env(safe-area-inset-top));
+        bottom: auto;
+      }
+      @media (orientation: landscape) and (max-height: 550px),
+        (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .toast,
+        .toast--error {
+          top: calc(10px + env(safe-area-inset-top));
+          width: calc(100% - var(--pad-l) - var(--pad-r));
+          justify-content: space-between;
+          bottom: auto;
+        }
+      }
+      .toast button {
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        border-radius: 6px;
+        flex: none;
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .toast .toast-action {
+        border: 1px solid var(--line, currentColor);
+        width: auto;
+        padding: 4px 12px;
+        font-size: 12px;
+      }
+      @media (hover: none) and (pointer: coarse) {
+        .only-keys {
+          display: none !important;
+        }
+        .only-touch {
+          display: block;
+        }
+      }
+      @keyframes vg-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @keyframes vg-in {
+        0% {
+          opacity: 0;
+        }
+      }
+      @keyframes vg-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @media (max-width: 767px) {
+        :root {
+          --gutter: 16px;
+        }
+        .tb-cplx {
+          display: none;
+        }
+        .brand-name {
+          clip: rect(0 0 0 0);
+          width: 1px;
+          height: 1px;
+          position: absolute;
+          overflow: hidden;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        .brand-name {
+          font-size: 18px;
+        }
+        .tb-cplx {
+          display: none;
+        }
+        .tb-mode {
+          margin-inline-start: auto;
+        }
+        .seg {
+          padding: 3px;
+        }
+        .seg button {
+          min-height: 32px;
+          padding: 6px 10px;
+          font-size: 11px;
+        }
+        .field {
+          font-size: 11px;
+        }
+        .sel {
+          height: 38px;
+        }
+        .btn--icon {
+          width: 38px;
+          min-width: 38px;
+          min-height: 38px;
+          padding: 8px;
+        }
+        .play {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pads-col {
+          width: 100%;
+          margin: 0;
+          padding-right: 0;
+        }
+        .section-label .tip {
+          font-size: 10px;
+        }
+        .stage-card {
+          height: 100%;
+          min-height: 0;
+          display: block;
+        }
+        #stage {
+          aspect-ratio: auto;
+          width: 100%;
+          height: 100%;
+        }
+        .stage-head,
+        .stage-bottom,
+        .drums-slot {
+          display: none;
+        }
+        .foot {
+          margin: 0;
+          padding-right: 0;
+        }
+        .foot-note {
+          display: none;
+        }
+        .btn {
+          min-height: 38px;
+        }
+        .start svg,
+        .start-sub {
+          display: none;
+        }
+        .start-title {
+          margin-top: 0;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .start-scrim {
+          display: none;
+        }
+        .start {
+          text-align: start;
+          border-radius: 10px;
+          width: auto;
+          padding: 12px;
+          inset: auto 12px 12px;
+          transform: none;
+        }
+        .start svg {
+          display: none;
+        }
+        .start-title {
+          margin: 0;
+          font-size: 16px;
+          line-height: 1.25;
+        }
+        .start-sub {
+          margin-top: 2px;
+          font-size: 12px;
+        }
+        .start-load {
+          justify-content: flex-start;
+          margin-top: 4px;
+          font-size: 12px;
+        }
+        :root {
+          --gutter: 16px;
+          --topbar-h: 121px;
+          --play-pt: 20px;
+          --pads-h: 182px;
+          --pads-row: var(--pads-h);
+          --foot-mt: 17px;
+          --stage-mt: 22px;
+          --stage-h: clamp(
+            220px,
+            calc(
+              100svh - var(--topbar-h) - var(--play-pt) - var(--label-h) - var(--pads-h) -
+                var(--stage-mt) - var(--foot-mt) - var(--foot-h) - env(safe-area-inset-top) -
+                env(safe-area-inset-bottom)
+            ),
+            360px
+          );
+        }
+        .topbar {
+          padding-top: calc(13px + env(safe-area-inset-top));
+          align-content: center;
+          padding-bottom: 13px;
+          display: grid;
+        }
+        .brand {
+          grid-area: 1/1;
+        }
+        .tb-cplx {
+          display: none;
+        }
+        .tb-util {
+          grid-row: 1;
+        }
+        .tb-inst {
+          grid-area: 2/1;
+          justify-self: start;
+        }
+        .seg {
+          padding: 3px;
+        }
+        .seg button {
+          min-height: 34px;
+          padding: 7px 10px;
+          font-size: 12px;
+        }
+        .sel {
+          height: 38px;
+        }
+        .play {
+          grid-template-areas: 'pads' 'stage' 'foot';
+        }
+        .pads-col {
+          width: 100%;
+          margin-top: 0;
+        }
+        .section-label .tip {
+          font-size: 11px;
+        }
+        .stage-card {
+          margin-top: var(--stage-mt);
+          height: var(--stage-h);
+          display: block;
+        }
+        #stage {
+          aspect-ratio: auto;
+          --gs-view: strings;
+          width: 100%;
+          height: 100%;
+        }
+        .stage-head {
+          left: 10px;
+          right: 10px;
+        }
+        .stage-head .text-btn {
+          display: none;
+        }
+        .current b {
+          font-size: 16px;
+        }
+        .stage-bottom,
+        .drums-slot {
+          display: none;
+        }
+        .foot {
+          flex-wrap: wrap;
+        }
+        .foot-note {
+          flex: none;
+          order: 3;
+          width: 100%;
+        }
+        .foot-note .note-default {
+          display: none;
+        }
+        .foot-note .note-portrait {
+          display: inline;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px),
+        (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        #stage:not(.gs-stage) .guitar-img {
+          object-fit: cover;
+          object-position: 70% 50%;
+        }
+      }
+      @media (min-width: 768px) and (min-height: 551px) {
+        .play:not(:has(> .drums-slot:not(:empty))) {
+          --play-pt: 0px;
+          --foot-mt: 0px;
+          --workspace-h: calc(
+            100svh - var(--topbar-h) - var(--foot-h) - env(safe-area-inset-top) -
+              env(safe-area-inset-bottom)
+          );
+          padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom)
+            env(safe-area-inset-left);
+          --stage-h: var(--workspace-h);
+          grid-template-areas: 'stage' 'foot';
+        }
+        .play:not(:has(> .drums-slot:not(:empty))) .stage-card {
+          min-height: var(--workspace-h);
+          border: 0;
+          border-radius: 0;
+        }
+        .play:not(:has(> .drums-slot:not(:empty))) #stage {
+          width: 100%;
+          height: var(--stage-h);
+          aspect-ratio: auto;
+          --gs-view: full;
+          --gs-inset-x: 8px;
+          --gs-inset-y: 8px;
+          align-self: start;
+        }
+        .play:not(:has(> .drums-slot:not(:empty))) .pads-col {
+          width: min(46%, 820px);
+          margin: 0 0 22px calc(var(--keys-edge, 24px) / var(--keys, 1));
+          z-index: 11;
+          grid-area: stage;
+          place-self: end start;
+        }
+        .play:not(:has(> .drums-slot:not(:empty))) .gs-pad {
+          gap: 4px;
+          padding-inline: 8px;
+          font-size: clamp(16px, 1.2vw, 21px);
+        }
+        :root[data-neck='right'] .play:not(:has(> .drums-slot:not(:empty))) .pads-col {
+          margin: 0 calc(var(--keys-edge, 24px) / var(--keys, 1)) 22px 0;
+          justify-self: end;
+        }
+        :root[dir='rtl'] .play:not(:has(> .drums-slot:not(:empty))) .pads-col {
+          justify-self: end;
+        }
+        :root[dir='rtl'][data-neck='right'] .play:not(:has(> .drums-slot:not(:empty))) .pads-col {
+          justify-self: start;
+        }
+        .play:not(:has(> .drums-slot:not(:empty))) .stage-bottom {
+          left: auto;
+        }
+        :root[data-neck='right'] .play:not(:has(> .drums-slot:not(:empty))) .stage-bottom {
+          left: 14px;
+          right: auto;
+        }
+      }
+      :root[data-practice] .only-keys,
+      :root[data-practice] .rb-rec,
+      :root[data-practice] .rb-band {
+        display: none;
+      }
+      .topbar {
+        gap: 14px;
+      }
+      .brand {
+        flex-shrink: 0;
+      }
+      .tb-util {
+        border-inline-start: 1px solid var(--line);
+        padding-inline-start: 14px;
+      }
+      .tb-amp {
+        font-weight: 600;
+      }
+      .tb-amp > svg {
+        color: var(--accent);
+      }
+      .seg {
+        border-color: color-mix(in srgb, var(--line) 70%, transparent);
+      }
+      .seg button {
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        display: inline-flex;
+      }
+      .seg button svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+      }
+      .btn[aria-expanded='true'] {
+        background: var(--raised);
+        color: var(--accent);
+      }
+      @media (max-width: 1250px) {
+        .topbar {
+          gap: 10px;
+        }
+        .tb-util {
+          gap: 6px;
+          padding-inline-start: 10px;
+        }
+        .topbar .seg button {
+          padding-inline: 10px;
+        }
+      }
+      @media (max-width: 1100px) {
+        .topbar {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .brand-name {
+          clip: rect(0 0 0 0);
+          width: 1px;
+          height: 1px;
+          position: absolute;
+          overflow: hidden;
+        }
+        .tb-amp {
+          width: 44px;
+          min-width: 44px;
+          padding: 10px;
+        }
+        .tb-amp > span {
+          display: none;
+        }
+      }
+      @media (max-width: 767px) {
+        .topbar {
+          gap: 8px;
+        }
+        .topbar .seg button {
+          padding-inline: 8px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        .brand-name {
+          clip: rect(0 0 0 0);
+          width: 1px;
+          height: 1px;
+          position: absolute;
+          overflow: hidden;
+        }
+        .btn--icon,
+        .tb-amp {
+          width: 38px;
+          min-width: 38px;
+          min-height: 38px;
+          padding: 8px;
+        }
+        .tb-amp > span {
+          display: none;
+        }
+        .tb-util {
+          gap: 4px;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .topbar {
+          gap: 10px 8px;
+        }
+        .brand-name {
+          clip: auto;
+          width: auto;
+          height: auto;
+          font-size: 18px;
+          position: static;
+        }
+        .tb-util {
+          border-inline-start: 0;
+          gap: 4px;
+          padding-inline-start: 0;
+        }
+        .tb-util .btn {
+          width: 40px;
+          min-width: 40px;
+          min-height: 40px;
+          padding: 9px;
+        }
+        .tb-inst,
+        .tb-mode {
+          grid-column: 1/-1;
+        }
+        .topbar .seg button {
+          gap: 5px;
+          padding-inline: 8px;
+        }
+        .seg button svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+      @media (max-width: 360px) {
+        .topbar .seg button {
+          gap: 4px;
+          padding-inline: 6px;
+          font-size: 11px;
+        }
+        .topbar .seg button svg {
+          width: 14px;
+          height: 14px;
+        }
+        .brand {
+          gap: 7px;
+        }
+        .brand-name {
+          font-size: 16px;
+        }
+      }
+      :root {
+        --label-h: 52px;
+      }
+      .section-label {
+        padding-bottom: 8px;
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .topbar {
+          grid-template-columns: 1fr auto;
+        }
+        .tb-util {
+          grid-column: 2;
+        }
+      }
+      @media (max-width: 360px) {
+        .section-label .tip {
+          font-size: 10px;
+        }
+      }
+      .tb-inst-menu {
+        flex: none;
+        align-items: center;
+        display: none;
+        position: relative;
+      }
+      .tb-inst-icon {
+        pointer-events: none;
+        color: var(--ink);
+        display: flex;
+        position: absolute;
+        top: 50%;
+        left: 11px;
+        transform: translateY(-50%);
+      }
+      .tb-inst-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .tb-inst-menu .sel {
+        min-width: 128px;
+        padding-left: 36px;
+        font-weight: 650;
+      }
+      @media (max-width: 1100px) {
+        .tb-inst {
+          display: none;
+        }
+        .tb-inst-menu {
+          display: inline-flex;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        .tb-inst-menu .sel {
+          min-width: 116px;
+          height: 38px;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .tb-inst-menu {
+          grid-area: 2/1;
+          justify-self: start;
+        }
+        .tb-inst-menu .sel {
+          min-width: 120px;
+          height: 40px;
+        }
+        .tb-mode {
+          grid-area: 2/2;
+          justify-self: end;
+        }
+      }
+      #pads .gs-pads--bass .gs-pad {
+        grid-template-rows: auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        gap: 1px 6px;
+        padding-block: 4px;
+        display: grid;
+      }
+      #pads .gs-pads--bass .gs-pad-name {
+        grid-area: 1/1;
+        font-size: 20px;
+        line-height: 1.05;
+      }
+      #pads .gs-pads--bass .gs-pad-sub {
+        opacity: 1;
+        min-width: 0;
+        font: 600 11px/1.2 var(--font-ui);
+        color: var(--muted);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        grid-area: 2/1;
+        position: static;
+        overflow: hidden;
+      }
+      #pads .gs-pads--bass .gs-pad-key {
+        grid-area: 1/2 / span 2;
+        align-self: start;
+      }
+      #pads .gs-pads--bass .gs-pad.is-pressed .gs-pad-sub {
+        color: inherit;
+        opacity: 0.8;
+      }
+      @media (hover: none) and (pointer: coarse) {
+        #pads .gs-pads--bass .gs-pad {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 3px;
+          padding: 6px 8px;
+        }
+        #pads .gs-pads--bass .gs-pad-name {
+          font-size: clamp(15px, 4.6vw, 22px);
+        }
+        #pads .gs-pads--bass .gs-pad-sub {
+          font-size: 11px;
+        }
+      }
+      :root {
+        --foot-h: 52px;
+      }
+      .foot {
+        gap: 12px;
+      }
+      .rb {
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        display: flex;
+      }
+      .rb .btn {
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+      .rb-play {
+        background: var(--accent);
+        border-color: var(--accent);
+        width: 44px;
+        min-width: 44px;
+        color: var(--on-accent);
+        padding: 8px;
+      }
+      .rb-play:hover {
+        background: var(--accent);
+        filter: brightness(1.08);
+      }
+      .rb-play[aria-pressed='true'] {
+        background: var(--raised);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .rb-tempo {
+        align-items: center;
+        gap: 4px;
+        display: inline-flex;
+      }
+      .rb .rb-step {
+        width: 32px;
+        min-width: 32px;
+        padding: 0;
+        font-size: 16px;
+      }
+      .rb-bpm {
+        text-align: center;
+        width: 3.6em;
+        height: 38px;
+        font: 600 14px var(--font-mono);
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 0 6px;
+      }
+      .rb-unit {
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin-inline-end: 4px;
+        font-size: 11px;
+      }
+      @media (max-width: 1100px) {
+        .rb-unit {
+          display: none;
+        }
+      }
+      @media (max-width: 767px) {
+        .foot-note .note-default {
+          display: none;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        :root {
+          --foot-h: 46px;
+        }
+        .rb {
+          gap: 4px;
+        }
+        .rb .btn {
+          min-height: 36px;
+        }
+        .rb-play {
+          width: 38px;
+          min-width: 38px;
+        }
+        .rb-bpm {
+          height: 36px;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        :root {
+          --foot-h: 64px;
+        }
+        .foot {
+          align-content: center;
+          gap: 2px 8px;
+        }
+        .rb {
+          justify-content: space-between;
+          width: 100%;
+        }
+        .foot-note {
+          font-size: 11px;
+        }
+      }
+      .rb .rb-rec {
+        gap: 6px;
+        padding-inline: 12px;
+      }
+      .rec-dot {
+        background: var(--danger);
+        border-radius: 50%;
+        flex: none;
+        width: 12px;
+        height: 12px;
+      }
+      .rb-rec[data-live] {
+        border-color: var(--danger);
+      }
+      .rb-rec[data-live] .rec-dot {
+        animation: 1s ease-in-out infinite vg-pulse;
+      }
+      .rb-rec-text {
+        min-width: 4ch;
+        font: 600 12px var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .rb-rec-text:empty {
+        display: none;
+      }
+      .rb-rec[data-near] .rb-rec-text {
+        color: var(--danger);
+      }
+      .rb-rec[data-state='replaying'] {
+        border-color: var(--ringing);
+        color: var(--ringing);
+      }
+      .rb-rec:disabled {
+        opacity: 0.6;
+        cursor: progress;
+      }
+      .foot-note[data-phase='replay'] {
+        color: var(--ink);
+      }
+      @media (min-width: 768px) and (min-height: 551px) {
+        :root {
+          --foot-h: 0px;
+          --foot-mt: 12px;
+        }
+        .play {
+          padding-bottom: calc(var(--foot-mt) + env(safe-area-inset-bottom));
+        }
+        .foot {
+          z-index: var(--z-toast);
+          pointer-events: none;
+          border: 0;
+          height: auto;
+          margin: 0;
+          position: fixed;
+          bottom: 14px;
+          left: 50%;
+          transform: translate(-50%);
+        }
+        .foot-note:not([data-phase]) {
+          display: none;
+        }
+        .foot-note[data-phase] {
+          border: 1px solid var(--line);
+          background: var(--surface);
+          white-space: nowrap;
+          pointer-events: auto;
+          border-radius: 999px;
+          padding: 8px 14px;
+          box-shadow: 0 6px 20px #0006;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        .rb .rb-rec {
+          padding-inline: 10px;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .rb {
+          gap: 5px;
+        }
+        .rb .rb-rec {
+          padding-inline: 10px;
+        }
+      }
+      .gs-portrait-neck {
+        display: none;
+      }
+      @media (max-width: 700px) and (orientation: portrait) {
+        :root {
+          --gutter: 12px;
+          --pads-h: 144px;
+          --foot-mt: 6px;
+          --neck-h: 96px;
+          --stage-h: clamp(
+            130px,
+            calc(
+              100svh - var(--topbar-h) - var(--play-pt) - var(--label-h) - var(--pads-h) -
+                var(--neck-h) - 8px - var(--stage-mt) - var(--foot-mt) - var(--foot-h) -
+                env(safe-area-inset-top) - env(safe-area-inset-bottom)
+            ),
+            240px
+          );
+        }
+        .play:has(#stage.gs-solo) {
+          --pads-h: 0px;
+          --pads-row: 0px;
+        }
+        .play:has(#stage.gs-solo) .solo-legend {
+          display: none;
+        }
+        .play:has(#stage.gs-solo) #pads {
+          display: none;
+        }
+        #stage {
+          --gs-view: strings;
+          --gs-inset-x: 4px;
+          --gs-inset-y: 4px;
+        }
+        .gs-portrait-neck {
+          border: 1px solid var(--line);
+          background: var(--surface);
+          border-radius: 10px;
+          flex-direction: column;
+          grid-area: neck;
+          align-self: start;
+          height: auto;
+          margin-top: 8px;
+          display: flex;
+          overflow: hidden;
+        }
+        .gs-neck-header {
+          flex: none;
+          align-items: center;
+          display: flex;
+        }
+        .gs-neck-header span {
+          color: var(--muted);
+          flex: 1;
+        }
+        .gs-neck-header button {
+          border: 1px solid var(--line);
+          background: var(--raised);
+          cursor: pointer;
+          border-radius: 6px;
+          font-size: 24px;
+        }
+        .gs-neck-header button:disabled {
+          opacity: 0.35;
+        }
+        .gs-neck-board {
+          touch-action: none;
+          flex: none;
+          width: 100%;
+          min-height: 0;
+          margin-top: 16px;
+          position: relative;
+        }
+        .gs-neck-board svg {
+          pointer-events: none;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+        }
+        .gs-neck-number {
+          font: 11px var(--font-mono);
+          color: var(--muted);
+          position: absolute;
+          top: -16px;
+          transform: translate(-50%);
+        }
+        .gs-neck-note {
+          touch-action: none;
+          cursor: pointer;
+          background: 0 0;
+          border: 0;
+          padding: 0;
+          position: absolute;
+          transform: translate(-50%, -50%);
+        }
+        .gs-neck-note:disabled {
+          cursor: default;
+          opacity: 1;
+        }
+        .gs-neck-note.is-note:after {
+          content: '';
+          background: var(--accent);
+          border-radius: 50%;
+          width: 12px;
+          height: 12px;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          box-shadow: 0 0 0 2px #21180f;
+        }
+        .gs-neck-note.is-touch:after {
+          content: '';
+          border: 2px solid var(--accent);
+          opacity: 0.7;
+          border-radius: 50%;
+          width: 10px;
+          height: 10px;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .gs-neck-note:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: -2px;
+        }
+        #stage.gs-crop.gs-solo .gs-solo-hint,
+        .stage-head {
+          display: none;
+        }
+        .start {
+          padding: 6px 8px;
+        }
+        .start-title {
+          font-size: 12px;
+        }
+        .start-sub,
+        .start-load {
+          display: none;
+        }
+        #stage .gs-panel-btn {
+          min-height: 32px;
+          padding: 4px 8px;
+          top: 6px;
+          left: auto;
+          right: 6px;
+          transform: none !important;
+        }
+        .section-label {
+          padding-bottom: 4px;
+        }
+        #pads .gs-pads {
+          gap: 6px;
+        }
+        #pads .gs-pad {
+          align-items: center;
+          min-height: 44px;
+          padding: 5px 7px;
+        }
+        #pads .gs-pad-name,
+        #pads .gs-pads--bass .gs-pad-name {
+          font-size: clamp(12px, 28cqi, 16px);
+        }
+        #pads .gs-pad-key {
+          display: none;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        :root {
+          --gutter: 10px;
+          --topbar-h: 54px;
+          --play-pt: 4px;
+          --pads-row: 44px;
+        }
+        .play:has(#stage.gs-solo) .pads-col {
+          display: none;
+        }
+        .pads-col {
+          grid-template-rows: 44px;
+          align-items: center;
+          gap: 6px;
+        }
+        .section-label {
+          grid-area: 1/1;
+          height: 44px;
+          padding: 0;
+        }
+        .section-label > .tip {
+          display: none;
+        }
+        #pads,
+        .solo-legend {
+          grid-area: 1/2;
+          height: 44px;
+        }
+        #pads .gs-pads {
+          touch-action: pan-x;
+          scrollbar-width: none;
+          grid-template-rows: 44px;
+          grid-template-columns: none;
+          grid-auto-columns: minmax(52px, 1fr);
+          grid-auto-flow: column;
+          gap: 4px;
+          overflow: auto hidden;
+        }
+        #pads .gs-pads::-webkit-scrollbar {
+          display: none;
+        }
+        #pads .gs-pad {
+          touch-action: pan-x;
+          align-items: center;
+          min-height: 44px;
+          padding: 4px;
+        }
+        #pads .gs-pad-name,
+        #pads .gs-pads--bass .gs-pad-name {
+          font-size: 14px;
+        }
+        #pads .gs-pad-key {
+          display: none;
+        }
+        #stage:not(.gs-stage) .guitar-img {
+          object-fit: contain;
+          object-position: center;
+        }
+        #stage {
+          --gs-view: playable;
+          --gs-inset-x: 4px;
+          --gs-inset-y: 0px;
+        }
+        #stage.gs-solo {
+          --gs-view: neck;
+        }
+        .start-scrim {
+          display: none;
+        }
+        .start {
+          width: auto;
+          padding: 6px 10px;
+          inset: 8px auto auto 8px;
+          transform: none;
+        }
+        .start-title {
+          font-size: 12px;
+        }
+        .start-load {
+          display: none;
+        }
+        #stage .gs-panel-btn {
+          min-height: 36px;
+          padding: 6px 10px;
+          top: 8px;
+          left: auto;
+          right: 8px;
+          transform: none !important;
+        }
+        .solo-touch {
+          font-size: 11px;
+        }
+        .solo-row {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) and (orientation: portrait) {
+        .rb {
+          gap: 3px;
+        }
+        .rb .rb-rec {
+          padding-inline: 8px;
+        }
+      }
+      @media (max-width: 700px) and (min-height: 551px),
+        (max-width: 700px) and (orientation: portrait) {
+        .topbar {
+          grid-template-rows: minmax(40px, auto) minmax(42px, auto);
+        }
+      }
+      @media (hover: none) and (pointer: coarse) {
+        .seg button {
+          position: relative;
+        }
+        .seg button:before,
+        .gs-neck-header button:before,
+        #stage .gs-panel-btn:before {
+          content: '';
+          width: max(100%, 44px);
+          height: max(100%, 44px);
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .gs-neck-header button {
+          min-width: 44px;
+          position: relative;
+        }
+        .gs-neck-header button:before {
+          top: -2px;
+          transform: translate(-50%);
+        }
+        .btn {
+          min-height: 44px;
+        }
+        .sel,
+        .tb-inst-menu .sel {
+          height: 44px;
+        }
+        .btn--icon,
+        .tb-amp,
+        .tb-util .btn {
+          width: 44px;
+          min-width: 44px;
+          min-height: 44px;
+        }
+        .rb .btn {
+          min-height: 44px;
+        }
+        .rb-play,
+        .rb .rb-step {
+          width: 44px;
+          min-width: 44px;
+        }
+        .rb-bpm,
+        .toast button {
+          width: 44px;
+          height: 44px;
+        }
+        .toast .toast-action {
+          width: auto;
+          min-height: 44px;
+        }
+      }
+      @media (hover: none) and (pointer: coarse) and (max-width: 700px) and (orientation: portrait) {
+        .topbar {
+          grid-template-rows: 44px 44px;
+          row-gap: 6px;
+        }
+        .rb {
+          gap: 4px;
+        }
+        .rb .rb-rec {
+          gap: 4px;
+          padding-inline: 8px;
+        }
+        .gs-neck-number {
+          pointer-events: none;
+        }
+      }
+      @media (hover: none) and (pointer: coarse) and (max-width: 380px) and (orientation: portrait) {
+        .rb {
+          gap: 3px;
+        }
+        .rb .rb-step {
+          width: 38px;
+          min-width: 38px;
+        }
+        .rb .rb-rec {
+          padding-inline: 6px;
+        }
+        .rb-rec-text {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 700px) and (orientation: portrait),
+        (orientation: landscape) and (max-height: 550px) {
+        :root {
+          --mobile-dock-h: 64px;
+          --foot-h: var(--mobile-dock-h);
+        }
+        #stage .gs-panel-btn,
+        #stage .gs-panel,
+        #stage .gs-knob {
+          display: none;
+        }
+        .topbar .tb-util .tb-amp {
+          gap: 6px;
+          width: auto;
+          min-width: 44px;
+          padding: 0 10px;
+        }
+        html {
+          scroll-padding-bottom: calc(var(--mobile-dock-h) + env(safe-area-inset-bottom) + 12px);
+        }
+        .start {
+          display: none;
+        }
+        .foot {
+          z-index: 15;
+          height: calc(var(--mobile-dock-h) + env(safe-area-inset-bottom));
+          padding: 9px var(--pad-r) calc(10px + env(safe-area-inset-bottom)) var(--pad-l);
+          background: var(--bg);
+          border-top: 1px solid var(--line);
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          margin: 0;
+          display: flex;
+          position: fixed;
+          inset: auto 0 0;
+          box-shadow: 0 -6px 20px #0000001f;
+        }
+        .foot .rb {
+          justify-content: space-between;
+          gap: 6px;
+          width: 100%;
+          max-width: 420px;
+        }
+        .foot .rb .btn {
+          height: 44px;
+          min-height: 44px;
+          padding: 0;
+        }
+        .foot .rb-play,
+        .foot .rb-rec {
+          flex: none;
+          width: 44px;
+          min-width: 44px;
+        }
+        .foot .rb-tempo {
+          outline: 1px solid var(--line);
+          border-radius: 8px;
+          flex: none;
+          gap: 0;
+          height: 44px;
+          margin-inline: auto;
+          overflow: hidden;
+        }
+        .foot .rb-step {
+          background: var(--surface);
+          border: 0;
+          border-radius: 0;
+          width: 44px;
+          min-width: 44px;
+        }
+        .foot .rb-bpm {
+          background: var(--surface);
+          border: 0;
+          border-radius: 0;
+          width: 44px;
+          height: 44px;
+          font-size: 16px;
+        }
+        .foot .rb-rec {
+          position: relative;
+        }
+        .foot .rb-rec-text:not(:empty) {
+          border: 1px solid var(--line);
+          background: var(--surface);
+          border-radius: 6px;
+          padding: 4px 8px;
+          position: absolute;
+          bottom: calc(100% + 14px);
+          left: 0;
+        }
+        .foot .foot-note {
+          display: none;
+        }
+        .foot .foot-note[data-phase] {
+          bottom: 100%;
+          left: var(--pad-l);
+          right: var(--pad-r);
+          border: 1px solid var(--line);
+          background: var(--surface);
+          border-radius: 8px;
+          justify-content: center;
+          width: auto;
+          margin: 0 0 8px;
+          padding: 8px 12px;
+          display: flex;
+          position: absolute;
+        }
+      }
+      @media (max-width: 700px) and (orientation: portrait) {
+        :root {
+          --topbar-h: 104px;
+          --play-pt: 8px;
+          --label-h: 52px;
+          --stage-mt: 0px;
+        }
+        .topbar {
+          padding-top: calc(6px + env(safe-area-inset-top));
+          grid-template-rows: 44px 44px;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-content: start;
+          gap: 4px 8px;
+          padding-bottom: 6px;
+        }
+        .brand {
+          gap: 8px;
+          margin: 0;
+        }
+        .brand-name {
+          width: -moz-fit-content;
+          width: fit-content;
+          font-size: 18px;
+          position: relative;
+        }
+        .tb-util {
+          grid-area: 1/2;
+          justify-self: end;
+          gap: 6px;
+        }
+        .tb-util .btn {
+          width: 44px;
+          min-width: 44px;
+          height: 44px;
+          padding: 10px;
+        }
+        .tb-inst-menu {
+          grid-area: 2/1;
+          margin: 0;
+        }
+        .tb-inst-menu .sel {
+          min-width: 124px;
+          height: 44px;
+        }
+        .tb-mode {
+          grid-area: 2/2;
+          gap: 2px;
+          height: 44px;
+          margin: 0;
+          padding: 2px;
+        }
+        .tb-mode button {
+          height: 38px;
+          min-height: 38px;
+          padding-block: 0;
+        }
+        .play {
+          --stage-h: clamp(
+            180px,
+            calc(
+              100svh - var(--topbar-h) - var(--play-pt) - var(--label-h) - var(--pads-h) -
+                var(--neck-h) - 16px - var(--mobile-dock-h) - 12px - env(safe-area-inset-top) -
+                env(safe-area-inset-bottom)
+            ),
+            300px
+          );
+          --neck-ratio: 0.311213;
+          --neck-h: calc(62px + (100vw - var(--pad-l) - var(--pad-r) - 2px) * var(--neck-ratio));
+          grid-template-areas: 'pads' 'neck' 'stage';
+          grid-template-rows: calc(var(--label-h) + var(--pads-row)) var(--neck-h) var(--stage-h);
+          min-height: calc(100svh - var(--topbar-h) - env(safe-area-inset-top));
+          padding-bottom: calc(var(--mobile-dock-h) + env(safe-area-inset-bottom) + 12px);
+          align-content: start;
+          gap: 8px;
+        }
+        .play:has(#stage.gs-solo) {
+          --label-h: 28px;
+        }
+        .play:has(#stage.gs-solo) .pads-col {
+          grid-template-rows: 28px;
+        }
+        .pads-col {
+          grid-template-rows: var(--label-h) var(--pads-row);
+          margin: 0;
+        }
+        .section-label {
+          height: var(--label-h);
+          gap: 8px;
+          padding: 0 0 8px;
+        }
+        .section-label > .tip {
+          display: none;
+        }
+        .gs-portrait-neck {
+          margin: 0;
+        }
+        .gs-neck-board {
+          aspect-ratio: 600/186.728;
+        }
+        .gs-neck-header {
+          gap: 4px;
+          height: 44px;
+          padding: 0 8px;
+        }
+        .gs-neck-header span {
+          font-size: 12px;
+        }
+        .gs-neck-header button {
+          width: 44px;
+          min-width: 44px;
+          height: 36px;
+          padding: 0;
+          line-height: 1;
+        }
+        .gs-neck-header button:before {
+          top: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .gs-neck-header button:disabled {
+          background: 0 0;
+          border-color: #0000;
+        }
+        .stage-card {
+          height: var(--stage-h);
+          margin: 0;
+        }
+        .start {
+          max-width: calc(100% - 16px);
+          bottom: 8px;
+          left: 8px;
+          right: auto;
+        }
+      }
+      @media (max-width: 380px) and (orientation: portrait) {
+        .foot .rb {
+          gap: 4px;
+        }
+        .foot .rb-step {
+          display: none;
+        }
+        .foot .rb-bpm {
+          width: 56px;
+        }
+        .tb-inst-menu .sel {
+          min-width: 116px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        .play {
+          height: calc(100svh - var(--topbar-h) - env(safe-area-inset-top));
+          padding-bottom: calc(var(--mobile-dock-h) + env(safe-area-inset-bottom) + 8px);
+          grid-template-rows: minmax(100px, 1fr) 44px;
+          grid-template-areas: 'stage' 'pads';
+          gap: 8px;
+        }
+        .play:has(#stage.gs-solo) {
+          grid-template-rows: minmax(100px, 1fr);
+          grid-template-areas: 'stage';
+        }
+        .pads-col {
+          grid-template-columns: 108px minmax(0, 1fr);
+        }
+        .topbar {
+          gap: 8px;
+        }
+        .topbar .brand {
+          flex: none;
+          margin: 0;
+        }
+        .tb-util {
+          margin-inline-start: 4px;
+        }
+      }
+      :root:not([data-app-ready])
+        :is(#topbar-root > *, #studio-root, .play > *, #mobile-short-root) {
+        visibility: hidden;
+        animation: 0s 15s forwards app-failsafe;
+      }
+      :root[data-app-ready] :where(#topbar-root > *, #studio-root, .play > *, #mobile-short-root) {
+        animation: 0.25s ease-out app-in;
+      }
+      .app-loader {
+        z-index: var(--z-overlay);
+        inset: calc(var(--topbar-h) + env(safe-area-inset-top)) 0 0 0;
+        color: var(--muted);
+        letter-spacing: 0.4px;
+        pointer-events: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+        animation:
+          0.3s 0.25s both vg-in,
+          0.2s 15s forwards app-out;
+        display: flex;
+        position: fixed;
+      }
+      :root[data-app-ready] .app-loader {
+        animation: 0.2s ease-in forwards app-out;
+      }
+      .app-loader p {
+        margin: 0;
+      }
+      .app-loader-art {
+        object-fit: cover;
+        background: var(--raised);
+        border-radius: 10px;
+        width: 144px;
+        height: 144px;
+        display: block;
+      }
+      @media (max-height: 480px) {
+        .app-loader-art {
+          width: 124px;
+          height: 124px;
+        }
+      }
+      @media (max-width: 760px), (pointer: coarse) {
+        .app-loader[data-art] {
+          padding-top: calc(72px + env(safe-area-inset-top));
+          animation: 0.2s 15s forwards app-out;
+          inset: 0;
+        }
+      }
+      .app-loader-strings {
+        gap: 7px;
+        width: 132px;
+        display: grid;
+      }
+      .app-loader-strings i {
+        background: var(--muted);
+        opacity: 0.55;
+        border-radius: 1px;
+        height: 1px;
+        animation: 1.6s ease-out infinite app-pluck;
+        display: block;
+      }
+      .app-loader-strings i:first-child {
+        height: 2.6px;
+      }
+      .app-loader-strings i:nth-child(2) {
+        height: 2.2px;
+        animation-delay: 60ms;
+      }
+      .app-loader-strings i:nth-child(3) {
+        height: 1.8px;
+        animation-delay: 0.12s;
+      }
+      .app-loader-strings i:nth-child(4) {
+        height: 1.5px;
+        animation-delay: 0.18s;
+      }
+      .app-loader-strings i:nth-child(5) {
+        height: 1.2px;
+        animation-delay: 0.24s;
+      }
+      .app-loader-strings i:nth-child(6) {
+        animation-delay: 0.3s;
+      }
+      @keyframes app-pluck {
+        0% {
+          background: var(--accent);
+          opacity: 1;
+          transform: translateY(0);
+        }
+        6% {
+          transform: translateY(-1.5px);
+        }
+        12% {
+          transform: translateY(1.2px);
+        }
+        18% {
+          transform: translateY(-0.8px);
+        }
+        24% {
+          transform: translateY(0.5px);
+        }
+        30% {
+          transform: translateY(0);
+        }
+        60%,
+        to {
+          background: var(--muted);
+          opacity: 0.55;
+          transform: translateY(0);
+        }
+      }
+      @keyframes app-in {
+        0% {
+          opacity: 0;
+        }
+      }
+      @keyframes app-out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @keyframes app-failsafe {
+        to {
+          visibility: visible;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        :before,
+        :after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+    <!-- LCP: start the guitar image request before the module script. Same srcset and sizes as the
+         <picture> in #stage, so the browser picks the same file. Browsers without AVIF skip this. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/MyGuitar/guitar/bass-800.avif 800w, /MyGuitar/guitar/bass-1200.avif 1200w, /MyGuitar/guitar/bass-1600.avif 1600w, /MyGuitar/guitar/bass-2400.avif 2400w"
+      imagesizes="(max-width: 1024px) 2200px, (pointer: coarse) and (max-width: 1366px) 2200px, (max-height: 550px) 2200px, 119vw" />
+    <!-- The guitar's geometry, fetched by the play surface as soon as it runs. The app stays behind
+         its loader until the guitar is placed, so fetching it early shortens that wait. Same URL as
+         src/play/index.ts loadGeometry (a test checks the revision). -->
+    <link rel="preload" as="fetch" crossorigin href="/MyGuitar/guitar/bass.json?v=inline-headstock-v3" />
+    <noscript
+      ><style>
+        .app-loader {
+          display: none;
+        }
+        :is(#topbar-root > *, #studio-root, .play > *) {
+          visibility: visible !important;
+          animation: none !important;
+        }
+      </style></noscript
+    >
+
+    <!-- Layout for the keyboard, stage and chrome. Render-blocking on purpose: lazy, the keyboard
+         first drew at one size and then jumped to its final one when the chrome chunk arrived. -->
+
+    <!-- Home page structured data. Song pages drop it and add their own (src/songs/pages.ts). -->
+    <script type="module" crossorigin src="/MyGuitar/assets/main-BBPtJzU8.js"></script>
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/signals-CSqnLZAQ.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/msg-Dfvzj6n2.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/audio-CMaXBdLq.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/music-B3Lp4KF_.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/notes-BHX5YtbP.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/analytics-BOt-bZiq.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/rolldown-runtime-DK3Fl9T5.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/notes-B0u1JHH8.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/catalog-CrWjazFb.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/hold-CZC4kSUp.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/early-F-7VY4IS.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/preact-DQLwzdTU.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/register-BTPuKY8-.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/levels-D14XIcuv.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/keys-BmcoUeIG.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/headstock-orientation-DAqq-aBx.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/acoustic-art-BB5Lb9jE.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/brand-kbYwbHc1.js" />
+    <link rel="stylesheet" crossorigin href="/MyGuitar/assets/main-X2IgubV8.css" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/mountChrome-CZ_XTMdi.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/i18n-S-B_ADX3.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/icons-YXUXUp2S.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/instrumentTiles-CL1DGNNo.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/link-BcVYThMr.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/presets-DyRXxPv2.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/lazy-DAs_55i4.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/format-VBfQu45A.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/StrumReset-zhPJv5jz.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/timing-vFlwY-Gk.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/status-BTZgs2Pd.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/solo-COz9wXWL.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/nudge-DyMlV1YB.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/ChordLevel-CITiK7Nz.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/AutoStrum-9AmNF6iu.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/SessionBar-DlwPUaVf.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/KeySelect-CJven3N0.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/songPanelPosition-Dc5cOioR.js" />
+    <link rel="modulepreload" crossorigin href="/MyGuitar/assets/StudioBar-DmKU1B3E.js" />
+
+    <style data-myguitar-presentation>
+      /* Shared identity, scoped to the optional presentation layer. */
+      :root[data-studio-ui] {
+        --mg-blue: #185bc7;
+        --mg-blue-hover: #12489f;
+        --mg-blue-soft: #e5efff;
+        --mg-canvas: #f3f6fb;
+        --mg-surface: #ffffff;
+        --mg-recess: #e8eef6;
+        --mg-ink: #182c47;
+        --mg-secondary: #53657c;
+        --mg-rule: #becbdc;
+        --mg-success: #17614c;
+        --mg-focus: #607da7;
+        --mg-font: 'Source Sans 3', 'MyGuitar Music Symbols', 'Segoe UI', sans-serif;
+        --mg-mono: 'IBM Plex Mono', 'MyGuitar Music Symbols', Consolas, monospace;
+        --mg-numeric: var(--mg-font);
+        --mg-text-micro: 0.75rem;
+        --mg-text-caption: 0.8125rem;
+        --mg-text-small: 0.875rem;
+        --mg-text-label: 0.875rem;
+        --mg-text-control: 0.9375rem;
+        --mg-text-body: 1rem;
+        --mg-text-section: 1.25rem;
+        --mg-text-title: 1.625rem;
+        --mg-leading-body: 1.5;
+        --mg-leading-control: 1.25;
+        --mg-motion-press: 120ms;
+        --mg-motion-menu: 180ms;
+        --mg-motion-panel: 220ms;
+        --mg-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --gt-paper: var(--mg-canvas);
+        --gt-panel: var(--mg-surface);
+        --gt-well: var(--mg-recess);
+        --gt-ink: var(--mg-ink);
+        --gt-muted: var(--mg-secondary);
+        --gt-rule: var(--mg-rule);
+        --gt-accent: var(--mg-blue);
+        --gt-accent-hover: var(--mg-blue-hover);
+        --gt-accent-soft: var(--mg-blue-soft);
+        --gt-confirm: var(--mg-success);
+        --gt-focus: var(--mg-focus);
+        --gt-font: var(--mg-font);
+        --gt-body: var(--mg-font);
+        --gt-numeric: var(--mg-numeric);
+        --gt-radius: 5px;
+        --gt-control-motion: 120ms;
+        --gt-panel-motion: 180ms;
+      }
+
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/MyGuitar/fonts/ibm-plex-mono-400.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/MyGuitar/fonts/ibm-plex-mono-500.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: swap;
+        src: url(/MyGuitar/fonts/ibm-plex-sans-400.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 200 900;
+        font-display: swap;
+        src: url(/MyGuitar/fonts/source-sans-3-variable.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'MyGuitar Music Symbols';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/MyGuitar/fonts/myguitar-music-symbols.woff2) format('woff2');
+        unicode-range: U+266D-266F;
+      }
+
+      :root[data-studio-ui] {
+        --bg: var(--gt-paper);
+        --surface: var(--gt-panel);
+        --raised: var(--gt-well);
+        --ink: var(--gt-ink);
+        --muted: var(--gt-muted);
+        --line: var(--gt-rule);
+        --accent: var(--gt-accent);
+        --on-accent: #fff9ee;
+        --font-ui: var(--gt-font);
+        --studio-panel: var(--gt-panel);
+        --studio-raised: var(--gt-well);
+        --studio-ink: var(--gt-ink);
+        --studio-muted: var(--gt-muted);
+        --studio-line: var(--gt-rule);
+        --studio-accent: var(--gt-accent);
+        color-scheme: light;
+      }
+      :root[data-studio-ui] body {
+        background: var(--gt-paper);
+        color: var(--gt-ink);
+      }
+      :root[data-studio-ui] :is(button, a, input, select, summary, textarea):focus-visible {
+        outline: 2px solid var(--gt-focus);
+        outline-offset: 3px;
+      }
+      :root[data-studio-ui] :is(button, summary) {
+        transition:
+          background-color var(--gt-control-motion) ease,
+          color var(--gt-control-motion) ease,
+          border-color var(--gt-control-motion) ease;
+      }
+      .identity-actions,
+      .performance-caption,
+      .workspace-summary {
+        display: none;
+      }
+      :root[data-studio-ui] [hidden] {
+        display: none !important;
+      }
+      .workspace-menu-label {
+        font: 500 var(--mg-text-label)/1.2 var(--gt-font);
+      }
+
+      @media (min-width: 768px) and (min-height: 551px) {
+        :root[data-studio-ui] {
+          --topbar-h: 64px;
+        }
+        :root[data-studio-ui] .topbar {
+          height: 64px;
+          min-height: 64px;
+          padding: 0 24px;
+          gap: 28px;
+          background: var(--gt-panel);
+          border-bottom: 1px solid var(--gt-rule);
+          display: flex;
+          align-items: center;
+        }
+        :root[data-studio-ui] .topbar .brand {
+          zoom: 1;
+          flex: 0 0 148px;
+        }
+        :root[data-studio-ui] .topbar .brand-art {
+          --logo-w: 148px;
+          filter: brightness(0);
+          opacity: 0.85;
+        }
+        :root[data-studio-ui] .brand-title,
+        :root[data-studio-ui] #topbar-root {
+          display: none;
+        }
+        :root[data-studio-ui] #studio-root {
+          zoom: 1;
+          flex: 1;
+          min-width: 0;
+        }
+        :root[data-studio-ui] .studio-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+        }
+        :root[data-studio-ui] .studio-selectors {
+          display: flex;
+          justify-content: start;
+          max-width: 650px;
+          flex: 1;
+          min-width: 0;
+        }
+        :root[data-studio-ui] .studio-instruments {
+          background: none;
+          border: 0;
+          padding: 0;
+          width: 100%;
+          max-width: 620px;
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards {
+          background: none;
+          border: 0;
+          display: flex;
+          gap: 3px;
+          width: 100%;
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards button {
+          height: 58px;
+          min-height: 58px;
+          padding: 6px 9px;
+          flex: 1;
+          border: 0;
+          border-radius: 0;
+          background: none;
+          color: var(--gt-muted);
+          grid-template-rows: 20px 21px;
+          font: 500 var(--mg-text-label)/1.1 var(--gt-font);
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards picture {
+          width: 80px;
+          max-width: 100%;
+          height: 21px;
+          opacity: 0.8;
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards button:hover {
+          color: var(--gt-ink);
+          background: var(--gt-paper);
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards button[aria-checked='true'] {
+          color: var(--gt-accent);
+          background: var(--gt-accent-soft);
+        }
+        :root[data-studio-ui]
+          .studio-selectors
+          .instrument-cards
+          button[aria-checked='true']::after {
+          background: var(--gt-accent);
+          width: 100%;
+          left: 0;
+          height: 2px;
+          bottom: 0;
+        }
+        :root[data-studio-ui] .studio-selectors .studio-mode {
+          border: 0;
+          background: none;
+          padding: 0;
+        }
+        :root[data-studio-ui] #studio-root .main-menu > summary {
+          min-height: 40px;
+          width: auto;
+          padding: 8px 10px;
+          gap: 6px;
+          background: none;
+          color: var(--gt-ink);
+          border: 0;
+          border-radius: var(--gt-radius);
+        }
+        :root[data-studio-ui] .main-menu > summary svg {
+          width: 15px;
+        }
+        :root[data-studio-ui] .identity-actions {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          flex-shrink: 0;
+        }
+        :root[data-studio-ui] .identity-actions button,
+        :root[data-studio-ui] .identity-actions #codex-control-entry {
+          position: static;
+          inset: auto;
+          padding: 10px 12px;
+          min-height: 40px;
+          border: 0;
+          background: transparent;
+          color: var(--gt-ink);
+          border-radius: var(--gt-radius);
+          box-shadow: none;
+          font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+          cursor: pointer;
+        }
+        :root[data-studio-ui] .identity-actions button:hover {
+          background: var(--gt-well);
+        }
+        :root[data-studio-ui] .identity-actions [data-identity-learn] {
+          color: var(--gt-accent);
+        }
+        :root[data-studio-ui] .identity-actions #codex-control-entry[data-connected='true'] {
+          color: var(--gt-confirm);
+        }
+        :root[data-studio-ui] .play {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          padding: 0 24px 18px;
+          height: auto;
+          min-height: calc(100svh - 64px);
+          width: 100%;
+          max-width: none;
+          box-sizing: border-box;
+          background: var(--gt-paper);
+        }
+        :root[data-studio-ui] .play .stage-card {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: start;
+          width: 100%;
+          min-width: 0;
+          height: auto;
+          min-height: 0;
+          border: 0;
+          background: transparent;
+          overflow: visible;
+          border-radius: 0;
+          position: relative;
+        }
+        :root[data-studio-ui] .play .stage-card #stage {
+          position: relative !important;
+          inset: auto !important;
+          aspect-ratio: var(--stage-ar) !important;
+          width: 100% !important;
+          height: auto !important;
+          max-width: 100%;
+          min-width: 0;
+          min-height: 0;
+          max-height: none;
+          margin: 5px 0 0;
+          flex: none;
+          transform: none;
+          background: transparent;
+          border-radius: 0;
+        }
+        :root[data-studio-ui] .play .guitar-toolbar {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          height: 54px;
+          min-height: 54px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+          border-bottom: 0;
+          padding: 0;
+        }
+        :root[data-studio-ui] .play .guitar-toolbar .playback-dock {
+          position: static;
+          inset: auto;
+          order: 0;
+          transform: none;
+          width: auto;
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: none;
+          zoom: 1;
+        }
+        :root[data-studio-ui] .playback-dock .studio-rec {
+          gap: 7px;
+        }
+        :root[data-studio-ui] .playback-dock .studio-rec > .btn {
+          height: 36px;
+          min-height: 36px;
+          border-radius: var(--gt-radius);
+          padding: 7px 12px;
+          border: 1px solid var(--gt-rule);
+          background: var(--gt-panel);
+          color: var(--gt-ink);
+          font-size: var(--mg-text-label);
+        }
+        :root[data-studio-ui] .playback-dock .studio-rec > .rb-play {
+          width: 80px;
+          background: var(--gt-accent);
+          border-color: var(--gt-accent);
+          color: #fff9ee;
+        }
+        :root[data-studio-ui] .playback-dock .studio-rec > .rb-play:hover {
+          background: var(--gt-accent-hover);
+        }
+        :root[data-studio-ui] .playback-dock :is(.rb-speed-word, .rb-band-label) {
+          display: inline;
+        }
+        :root[data-studio-ui] .playback-dock .rb-speed {
+          box-shadow: none;
+          font-variant-numeric: tabular-nums;
+        }
+        :root[data-studio-ui] .playback-dock .rb-speed b {
+          font-family: var(--gt-numeric);
+        }
+        :root[data-studio-ui] .playback-dock .rb-band {
+          display: none !important;
+        }
+        :root[data-studio-ui] .play .guitar-toolbar .session-bar {
+          position: static;
+          inset: auto;
+          order: 1;
+          width: min(290px, 25vw);
+          max-width: none;
+          transform: none;
+          margin-left: auto;
+          display: flex;
+        }
+        :root[data-studio-ui] .guitar-toolbar .session-card {
+          width: 100%;
+          height: 36px;
+          min-height: 36px;
+          border: 0;
+          border-radius: 0;
+          background: none;
+        }
+        :root[data-studio-ui] .session-picker .session-pick {
+          padding: 4px 8px;
+          min-height: 36px;
+          gap: 9px;
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui] .session-pick .session-art {
+          --art-size: 24px;
+          background: none;
+        }
+        :root[data-studio-ui] .session-pick-copy strong {
+          font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+        }
+        :root[data-studio-ui] .play .guitar-toolbar .guitar-tools {
+          position: static;
+          inset: auto;
+          order: 2;
+          transform: none;
+          width: auto;
+          display: flex;
+          flex-direction: row;
+          gap: 3px;
+        }
+        :root[data-studio-ui] .guitar-toolbar .guitar-tool {
+          height: 36px;
+          min-height: 36px;
+          min-width: 36px;
+          width: auto;
+          padding: 7px 9px;
+          border: 0;
+          border-radius: var(--gt-radius);
+          display: flex;
+          gap: 6px;
+          background: none;
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui] .guitar-toolbar .guitar-tool > span {
+          display: inline;
+          position: static;
+          clip: auto;
+          clip-path: none;
+          width: auto;
+          height: auto;
+          margin: 0;
+          overflow: visible;
+          font: 500 var(--mg-text-label)/1.2 var(--gt-font);
+        }
+        :root[data-studio-ui] .guitar-toolbar .guitar-tool:hover {
+          background: var(--gt-well);
+        }
+        :root[data-studio-ui] .guitar-toolbar .guitar-tool[aria-expanded='true'] {
+          background: var(--gt-accent-soft);
+          color: var(--gt-accent);
+        }
+        :root[data-studio-ui] .play .pads-col {
+          position: relative;
+          inset: auto;
+          transform: none !important;
+          translate: none !important;
+          width: 100% !important;
+          max-width: 1400px !important;
+          height: auto !important;
+          margin: 0 auto !important;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          --keys: 1;
+          --key-height: 40px;
+          --key-gap: 4px;
+          border-top: 1px solid var(--gt-rule);
+        }
+        :root[data-studio-ui] .song-box-grip {
+          display: none;
+        }
+        :root[data-studio-ui] .performance-caption {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          min-height: 28px;
+          height: 28px;
+          min-width: 0;
+          font: 400 var(--mg-text-small)/1.3 var(--gt-font);
+          color: var(--gt-muted);
+        }
+        :root[data-studio-ui] .performance-caption output {
+          font: 600 22px/1 var(--gt-font);
+          color: var(--gt-accent);
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        :root[data-studio-ui] .performance-caption p {
+          margin: 0;
+        }
+        :root[data-studio-ui] .performance-caption kbd {
+          background: none;
+          border: 0;
+          padding: 0 3px;
+          font: 600 var(--mg-text-caption)/1 var(--gt-numeric);
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui] .workspace-summary {
+          display: contents;
+        }
+        :root[data-studio-ui] .pads-col .performance-strum-help {
+          display: none;
+        }
+        :root[data-studio-ui] #practice-tools {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: start;
+          gap: 0 12px;
+          padding: 4px 0 0;
+        }
+        :root[data-studio-ui] #practice-tools .practice-view {
+          gap: 4px 10px;
+        }
+        :root[data-studio-ui] #practice-tools [data-mode-title] {
+          display: none;
+        }
+        :root[data-studio-ui] #practice-tools .practice-view > button {
+          min-height: 30px;
+          padding: 4px 8px;
+          background: none;
+          border: 0;
+          border-radius: 0;
+          font-size: var(--mg-text-small);
+        }
+        :root[data-studio-ui] #practice-tools .practice-view > button:hover {
+          background: var(--gt-well);
+        }
+        :root[data-studio-ui] #practice-tools [data-context] {
+          grid-row: 2;
+          grid-column: 1/-1;
+          margin: 2px 0;
+          font-size: var(--mg-text-small);
+        }
+        :root[data-studio-ui] #practice-tools > details {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        :root[data-studio-ui] #practice-tools > details > summary {
+          min-height: 30px;
+          padding-block: 5px;
+          font-size: var(--mg-text-small);
+        }
+        :root[data-studio-ui] #practice-tools > details[open] {
+          grid-column: 1/-1;
+          grid-row: 3;
+        }
+        :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads {
+          grid-template-columns: repeat(11, minmax(0, 1fr));
+          padding: 0;
+          gap: 5px;
+        }
+        :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads::before,
+        :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads::after {
+          content: none;
+        }
+        :root[data-studio-ui]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role] {
+          min-height: 68px;
+          padding: 8px 4px;
+          gap: 5px;
+        }
+        :root[data-studio-ui]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role='chord']
+          .gs-pad-name {
+          font-size: 24px;
+        }
+        :root[data-studio-ui]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role='action']::before {
+          font-size: var(--mg-text-small);
+        }
+        :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pad::after {
+          color: var(--gt-muted);
+          font: 400 var(--mg-text-micro)/1.3 var(--gt-numeric);
+        }
+        :root[data-studio-ui] .gs-fret-number {
+          background: var(--gt-paper);
+          color: var(--gt-ink);
+          text-shadow: none;
+          box-shadow: none;
+          opacity: 1;
+          font-family: var(--gt-numeric);
+        }
+        :root[data-studio-ui] .pads-col .section-label {
+          height: auto;
+          min-height: 32px;
+          width: 100%;
+          padding: 0;
+        }
+        :root[data-studio-ui] .pads-col .keyboard-modes {
+          justify-content: start;
+          min-height: 32px;
+          gap: 8px 14px;
+          flex-wrap: wrap;
+        }
+        :root[data-studio-ui] .pads-col .keyboard-modes > .seg {
+          display: inline-flex;
+          background: none;
+          border: 0;
+          border-radius: 0;
+        }
+        :root[data-studio-ui] .pads-col .keyboard-modes > .seg button {
+          min-height: 30px;
+          border-radius: 0;
+          padding: 6px 12px;
+          color: var(--gt-muted);
+          font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+        }
+        :root[data-studio-ui] .pads-col .keyboard-modes > .seg button[aria-checked='true'] {
+          background: var(--gt-accent);
+          color: #fff9ee;
+        }
+        :root[data-studio-ui] .pads-col .strum-controls {
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+        :root[data-studio-ui] .pads-col .strum-controls > button {
+          height: 30px;
+          min-height: 30px;
+          font-size: var(--mg-text-small);
+          background: none;
+          border: 0;
+          box-shadow: none;
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui] .pads-col .keyboard-style b {
+          max-width: 145px;
+        }
+        :root[data-studio-ui] .pads-col .keyboard-key {
+          margin-left: auto;
+        }
+        :root[data-studio-ui] .pads-col #pads {
+          height: auto !important;
+          max-height: none;
+          overflow: visible;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pads {
+          height: auto;
+          min-height: 0;
+          max-height: none;
+          padding: 0;
+          background: none;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          gap: 4px;
+          grid-auto-rows: minmax(40px, auto);
+          grid-template-rows: none;
+          overflow: visible;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad {
+          min-height: 40px;
+          border-radius: 2px;
+          border: 1px solid #bbb4a5;
+          border-bottom: 2px solid #a39b8c;
+          background: var(--gt-panel);
+          color: var(--gt-ink);
+          box-shadow: none;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad:hover {
+          background: #fffdf7;
+          border-color: var(--gt-accent);
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad--action {
+          background: #d8d2c5;
+          border-color: #beb6a6;
+          color: #494c47;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad--mod {
+          background: #e4dece;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad.is-pressed,
+        :root[data-studio-ui] .pads-col #pads .gs-pad[aria-pressed='true'] {
+          background: var(--gt-accent);
+          border-color: var(--gt-accent-hover);
+          color: #fff9ee;
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad .gs-pad-name {
+          font: 500 17px/1.1 var(--gt-font);
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad--action .gs-pad-name {
+          font: 500 var(--mg-text-caption)/1.1 var(--gt-font);
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad .gs-pad-key {
+          font: 400 var(--mg-text-micro)/1 var(--gt-numeric);
+          color: var(--gt-muted);
+        }
+        :root[data-studio-ui] .pads-col #pads .gs-pad.is-pressed .gs-pad-key {
+          color: #fff9ee;
+        }
+        :root[data-studio-ui] #ui-layer > :is(#panel-sound, #panel-settings) {
+          position: fixed;
+          inset: 126px 20px 16px auto !important;
+          width: min(440px, calc(100vw - 40px));
+          height: auto !important;
+          max-height: calc(100dvh - 142px) !important;
+          max-width: calc(100vw - 40px);
+        }
+        :root[data-studio-ui]
+          #ui-layer
+          > :is(#panel-songs, #panel-library, #panel-song-editor, #panel-rhythm) {
+          position: fixed;
+          inset: 126px 20px 16px auto !important;
+          transform: none !important;
+          translate: none !important;
+          margin: 0 !important;
+          width: min(1040px, calc(100vw - 40px));
+          height: auto !important;
+          max-width: calc(100vw - 40px);
+          max-height: calc(100dvh - 142px) !important;
+        }
+        :root[data-studio-ui] :is(.guitar-tools, .playback-dock) .metro-menu {
+          top: 118px !important;
+        }
+        :root[data-studio-ui] #codex-chat {
+          top: 126px;
+          right: 20px;
+          bottom: 16px;
+          max-height: calc(100dvh - 142px);
+          border-radius: 4px;
+        }
+      }
+      :root[data-studio-ui]
+        :is(.sheet, .main-menu-list, .metro-menu, #codex-control-dialog, #codex-chat) {
+        background: var(--gt-panel);
+        color: var(--gt-ink);
+        border: 1px solid var(--gt-rule);
+        border-radius: 4px;
+        box-shadow: 0 8px 25px #272a2820;
+        backdrop-filter: none;
+      }
+      :root[data-studio-ui] .sheet {
+        contain: layout style;
+      }
+      :root[data-studio-ui] #ui-layer > #panel-songs {
+        background: var(--gt-panel);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      :root[data-studio-ui] .sheet-head {
+        padding-block: 12px;
+        margin-inline: 20px;
+        border-color: var(--gt-rule);
+      }
+      :root[data-studio-ui] .sheet-title {
+        font: 600 var(--mg-text-title)/1.2 var(--gt-font);
+      }
+      :root[data-studio-ui] .sheet-close {
+        min-height: 40px;
+        width: 40px;
+      }
+      :root[data-studio-ui] .sheet :is(.set-desc, .switch-help) {
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] .app-tip-heading {
+        color: var(--gt-confirm);
+      }
+      :root[data-studio-ui] .sheet :is(button, select) {
+        min-height: 36px;
+      }
+      :root[data-studio-ui] .sheet input[type='range'] {
+        accent-color: var(--gt-accent);
+        min-height: 28px;
+      }
+      :root[data-studio-ui] .sheet .sound-group {
+        color: var(--gt-ink);
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: var(--mg-text-control);
+      }
+      :root[data-studio-ui]
+        :is(
+          .sound-chip,
+          .sound-instruments button,
+          .rp-tabs button,
+          .main-menu-list button,
+          .main-menu-list a
+        ) {
+        border-radius: var(--gt-radius);
+      }
+      :root[data-studio-ui] .main-menu-list :is(button, a) {
+        min-height: 40px;
+      }
+      :root[data-studio-ui] .main-menu-list .mm-ico {
+        background: none;
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] .main-menu-list .mm-head {
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] #panel-songs .song-item {
+        border-radius: 4px;
+        background: var(--gt-paper);
+        box-shadow: none;
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-header {
+        background: var(--gt-well);
+        border-color: var(--gt-rule);
+      }
+      :root[data-studio-ui]
+        #codex-chat
+        :is([data-chat-status], .codex-chat-welcome, .codex-chat-message small) {
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] #codex-chat :is(.codex-chat-welcome strong, .codex-chat-text) {
+        color: var(--gt-ink);
+      }
+      :root[data-studio-ui] #codex-chat :is(button, textarea) {
+        background: var(--gt-panel);
+        color: var(--gt-ink);
+        border-color: var(--gt-rule);
+        border-radius: 3px;
+      }
+      :root[data-studio-ui] #codex-chat textarea::placeholder {
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-header button {
+        min-height: 36px;
+        min-width: 36px;
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-header [data-chat-close] {
+        width: auto;
+        padding-inline: 10px;
+        font-size: var(--mg-text-small);
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-header svg {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+      }
+      :root[data-studio-ui] #codex-chat :is([data-chat-send], [data-chat-login]) {
+        color: #fff9ee;
+        background: var(--gt-accent);
+        border-color: var(--gt-accent);
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-message {
+        background: var(--gt-paper);
+        border-color: var(--gt-rule);
+      }
+      :root[data-studio-ui] #codex-chat .codex-chat-message[data-role='user'] {
+        background: var(--gt-accent-soft);
+      }
+      :root[data-studio-ui] #codex-control-dialog button {
+        color: var(--gt-ink);
+        background: var(--gt-paper);
+        border-color: var(--gt-rule);
+        border-radius: 3px;
+      }
+      :root[data-studio-ui] #codex-control-dialog [data-status] {
+        color: var(--gt-confirm);
+      }
+      :root[data-studio-ui] #codex-control-dialog [data-connect] {
+        background: var(--gt-accent);
+        color: #fff9ee;
+        border-color: var(--gt-accent);
+      }
+      :root[data-studio-ui] #guitoro-learning {
+        background: var(--gt-panel);
+        color: var(--gt-ink);
+        border-color: var(--gt-accent);
+        font-family: var(--gt-body);
+      }
+      :root[data-studio-ui] #guitoro-learning :is(button, input, select, textarea) {
+        background: var(--gt-paper);
+        color: var(--gt-ink);
+        border-color: var(--gt-rule);
+        border-radius: 3px;
+      }
+      :root[data-studio-ui] #guitoro-learning button:hover {
+        background: var(--gt-well);
+      }
+      :root[data-studio-ui] #guitoro-learning [data-arm] {
+        background: var(--gt-accent);
+        color: #fff9ee;
+        border-color: var(--gt-accent);
+      }
+      :root[data-studio-ui] #guitoro-learning :is(h2, h3) {
+        font-family: var(--gt-font);
+      }
+      :root[data-studio-ui] #guitoro-learning .learning-limit {
+        color: var(--gt-muted);
+      }
+      :root[data-studio-ui] #guitoro-learning details {
+        border-color: var(--gt-rule);
+      }
+      @media (min-width: 768px) and (max-width: 1099px) and (min-height: 551px) {
+        :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+        :root[data-studio-ui]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role='action'] {
+          grid-column: span 2;
+          min-height: 44px;
+        }
+        :root[data-studio-ui] {
+          --topbar-h: 106px;
+        }
+        :root[data-studio-ui] .topbar {
+          flex-wrap: wrap;
+          height: 106px;
+          min-height: 106px;
+          gap: 0 12px;
+          padding: 0 16px;
+        }
+        :root[data-studio-ui] .topbar .brand {
+          flex-basis: 130px;
+        }
+        :root[data-studio-ui] .topbar .brand-art {
+          --logo-w: 130px;
+        }
+        :root[data-studio-ui] #studio-root {
+          order: 3;
+          flex-basis: 100%;
+        }
+        :root[data-studio-ui] .studio-selectors .instrument-cards button {
+          min-height: 50px;
+          height: 50px;
+        }
+        :root[data-studio-ui] .identity-actions {
+          margin-left: auto;
+        }
+        :root[data-studio-ui] .play {
+          padding-inline: 16px;
+          min-height: calc(100svh - 106px);
+        }
+        :root[data-studio-ui] .play .guitar-toolbar {
+          flex-wrap: wrap;
+          height: 94px;
+          min-height: 94px;
+          justify-content: start;
+          gap: 0 10px;
+        }
+        :root[data-studio-ui] .play .guitar-toolbar .guitar-tools {
+          order: 3;
+          width: 100%;
+        }
+        :root[data-studio-ui] .play .guitar-toolbar .session-bar {
+          width: 230px;
+        }
+        :root[data-studio-ui] .pads-col .keyboard-key {
+          margin-left: 0;
+        }
+        :root[data-studio-ui]
+          #ui-layer
+          > :is(
+            #panel-sound,
+            #panel-settings,
+            #panel-songs,
+            #panel-library,
+            #panel-song-editor,
+            #panel-rhythm
+          ) {
+          top: 208px !important;
+          max-height: calc(100dvh - 224px) !important;
+        }
+        :root[data-studio-ui] #codex-chat {
+          top: 208px;
+          max-height: calc(100dvh - 224px);
+        }
+      }
+      @media (max-width: 767px), (max-height: 550px) {
+        :root[data-studio-ui] .new-toolbar {
+          --new-ivory: var(--gt-ink);
+          --new-amber: var(--gt-accent);
+          background: var(--gt-panel);
+          border-radius: 3px;
+          box-shadow: none;
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui]
+          :is(.new-key-row > button, .new-more-trigger, .new-toolbar .rb-speed) {
+          background: var(--gt-panel);
+          color: var(--gt-ink);
+          border: 1px solid var(--gt-rule);
+          border-radius: 3px;
+          box-shadow: none;
+        }
+        :root[data-studio-ui] .new-key-row > button {
+          min-height: 52px;
+        }
+        :root[data-studio-ui] .new-toolbar-meta > button {
+          min-height: 40px;
+        }
+        :root[data-studio-ui] .new-toolbar button span {
+          font-size: var(--mg-text-caption);
+          line-height: 1.2;
+          color: inherit;
+          text-shadow: none;
+        }
+        :root[data-studio-ui] .new-toolbar svg {
+          color: inherit;
+        }
+        :root[data-studio-ui] .new-toolbar .new-key-row {
+          background: var(--gt-panel);
+          border: 0;
+          box-shadow: none;
+          border-radius: 3px;
+        }
+        :root[data-studio-ui] .new-toolbar .rb-play {
+          --new-ivory: #fff9ee;
+          background: var(--gt-accent);
+          color: #fff9ee;
+          border-color: var(--gt-accent);
+        }
+        :root[data-studio-ui] .new-toolbar button[aria-expanded='true'] {
+          background: var(--gt-accent-soft);
+          color: var(--gt-accent);
+        }
+        :root[data-studio-ui] .new-more-menu {
+          background: var(--gt-panel);
+          border-color: var(--gt-rule);
+          border-radius: 4px;
+          color: var(--gt-ink);
+        }
+        :root[data-studio-ui] .new-more-menu .new-more-group > button {
+          color: var(--gt-ink);
+          min-height: 44px;
+          font-size: var(--mg-text-control);
+        }
+        :root[data-studio-ui] .new-more-label {
+          color: var(--gt-muted);
+          text-transform: none;
+          letter-spacing: 0;
+        }
+        :root[data-studio-ui] #codex-control-entry {
+          color: var(--gt-ink);
+          background: var(--gt-panel);
+          border-color: var(--gt-rule);
+          border-radius: 3px;
+          min-height: 40px;
+        }
+        :root[data-studio-ui] .new-chord-types button {
+          background: var(--gt-panel);
+          color: var(--gt-ink);
+          border: 1px solid var(--gt-rule);
+          border-radius: 3px;
+          box-shadow: none;
+        }
+        :root[data-studio-ui] .new-chord-types button[aria-pressed='true'] {
+          background: var(--gt-accent);
+          color: #fff9ee;
+          border-color: var(--gt-accent);
+          box-shadow: none;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']
+          #pads
+          .short-pad-list
+          .gs-pad:not(.is-pressed):not(.is-sticky):not(.is-ringing):not(.is-cue):not(
+            [aria-pressed='true']
+          ):not(.short-pad-current):not(.is-cue-soon) {
+          background: var(--gt-panel) !important;
+          color: var(--gt-ink);
+          border: 1px solid var(--gt-rule);
+          border-radius: 3px;
+          box-shadow: none;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']
+          #pads
+          .short-pad-list
+          .gs-pad.short-pad-current:not(.is-pressed):not(.is-sticky):not(.is-ringing):not(
+            .is-cue
+          ):not([aria-pressed='true']) {
+          background: var(--gt-accent) !important;
+          color: #fff9ee;
+          border-radius: 3px;
+          box-shadow: none;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']
+          #pads
+          .short-pad-list
+          .gs-pad
+          :is(.gs-pad-name, .gs-pad-key) {
+          color: inherit;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']
+          #pads
+          .short-pad-list
+          :is(.mobile-chord-edit, .short-chords-toggle) {
+          background: var(--gt-well) !important;
+          color: var(--gt-ink);
+          border: 1px solid var(--gt-rule) !important;
+          border-radius: 3px;
+          box-shadow: none;
+        }
+        :root[data-studio-ui] .sheet {
+          border-radius: 6px 6px 0 0;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']:has(#pads:not([data-short-chords-hidden]))
+          #practice-mobile-entry {
+          visibility: hidden;
+          pointer-events: none;
+        }
+        :root[data-studio-ui][data-mobile-layout='new']:has(#pads:not([data-short-chords-hidden]))
+          #codex-control-entry {
+          top: auto;
+          bottom: 58px;
+        }
+      }
+      :root[data-studio-ui] :is(#pads .gs-pad, .solo-cap) {
+        transition: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root[data-studio-ui] {
+          --gt-control-motion: 0ms;
+          --gt-panel-motion: 0ms;
+        }
+        :root[data-studio-ui]
+          :is(.sheet, .main-menu-list, .metro-menu, #codex-chat, .guitar-view-menu) {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto;
+        }
+      }
+
+      :root[data-studio-ui][data-myguitar] {
+        font-family: var(--mg-font);
+        --on-accent: #fff;
+      }
+      :root[data-studio-ui][data-myguitar] body {
+        font-family: var(--mg-font);
+        font-size: var(--mg-text-body);
+        line-height: var(--mg-leading-body);
+        font-synthesis: none;
+      }
+      /* Roles shared with the captured sound/settings panels, without changing their mechanics. */
+      :root[data-studio-ui][data-myguitar] :is(#panel-sound, #panel-settings, #panel-rhythm) {
+        font-family: var(--mg-font);
+        font-size: var(--mg-text-body);
+        line-height: var(--mg-leading-body);
+      }
+      :root[data-studio-ui][data-myguitar]
+        :is(#panel-sound, #panel-settings, #panel-rhythm)
+        :is(button, select, input, .vol-label, .vol-value, .seg-btn > span) {
+        font-family: var(--mg-font);
+        font-size: var(--mg-text-small);
+      }
+      :root[data-studio-ui][data-myguitar]
+        :is(#panel-sound, #panel-settings, #panel-rhythm)
+        :is(.switch-help, small, .muted) {
+        font-size: var(--mg-text-caption);
+        line-height: var(--mg-leading-body);
+      }
+      :root[data-studio-ui][data-myguitar] #panel-sound .sound-instruments button > span {
+        font: 500 var(--mg-text-small)/1.3 var(--mg-font);
+      }
+      :root[data-studio-ui][data-myguitar] #panel-sound .sound-instruments small {
+        font: 400 var(--mg-text-caption)/1.3 var(--mg-font);
+      }
+      :root[data-studio-ui][data-myguitar] #panel-sound .sound-library-title {
+        font: 600 var(--mg-text-small)/1.4 var(--mg-font);
+      }
+      :root[data-studio-ui][data-myguitar] #panel-sound .sound-library-title > span {
+        font: 400 var(--mg-text-caption)/1.4 var(--mg-font);
+      }
+      :root[data-studio-ui][data-myguitar] .neck-chord-save {
+        font: 600 var(--mg-text-caption)/1.3 var(--mg-font);
+        min-height: 32px;
+        height: auto;
+        padding: 5px 12px;
+      }
+      :root[data-studio-ui][data-myguitar] :is(.rb-play-label, .rb-speed-word) {
+        font-size: var(--mg-text-small);
+      }
+      :root[data-studio-ui][data-myguitar] .rb-speed :is(b, strong) {
+        font-family: var(--mg-numeric);
+        font-size: var(--mg-text-body);
+        font-variant-numeric: tabular-nums;
+      }
+      :root[data-studio-ui][data-myguitar] .rb-speed small {
+        font-size: var(--mg-text-caption);
+      }
+      :root[data-studio-ui][data-myguitar] .guitar-view-heading {
+        font: 500 var(--mg-text-caption)/1.3 var(--mg-font);
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .myguitar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .myguitar-brand img {
+        width: 56px;
+        height: 53px;
+        object-fit: contain;
+        flex: none;
+      }
+      .myguitar-wordmark {
+        font:
+          400 25px/1 'IBM Plex Sans',
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: -0.8px;
+        color: #182c47;
+      }
+      .myguitar-wordmark strong {
+        font-weight: 600;
+      }
+      .myguitar-mobile-learn {
+        display: none;
+      }
+      :root[data-studio-ui][data-myguitar] :is(.feedback-hint, .install-modal, .consent-bar) {
+        display: none !important;
+      }
+      .myguitar-options-entry {
+        display: none;
+      }
+      :root[data-studio-ui][data-myguitar] :is(button, summary, input, textarea, select) {
+        font-family: var(--mg-font);
+      }
+      /* Expandable settings keep their native keyboard and accessibility semantics.
+   Menus with their own icon (instrument, navigation, note monitor) stay intact. */
+      :root[data-myguitar]
+        :where(
+          #music-player,
+          #music-import,
+          #music-editor,
+          #guitoro-learning,
+          #codex-control-dialog,
+          .help-topics,
+          .practice-tools
+        )
+        details:not(.score-note-monitor)
+        > summary,
+      :root[data-myguitar] .practice-chord-guide > summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        max-width: 100%;
+        min-height: 40px;
+        box-sizing: border-box;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      :root[data-myguitar] summary::-webkit-details-marker {
+        display: none;
+      }
+      :root[data-myguitar]
+        :is(
+          #music-player,
+          #music-import,
+          #music-editor,
+          #guitoro-learning,
+          #codex-control-dialog,
+          .help-topics,
+          .practice-tools
+        )
+        details:not(.score-note-monitor)
+        > summary,
+      :root[data-myguitar] .practice-chord-guide > summary {
+        color: var(--mg-blue);
+        font-weight: 550;
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
+        text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      }
+      :root[data-myguitar]
+        :is(
+          #music-player,
+          #music-import,
+          #music-editor,
+          #guitoro-learning,
+          #codex-control-dialog,
+          .help-topics,
+          .practice-tools
+        )
+        details[open]:not(.score-note-monitor, .score-tab-size),
+      :root[data-myguitar] .practice-chord-guide[open] {
+        padding: 8px 16px 16px;
+        background: var(--mg-canvas);
+        border-radius: 6px;
+        box-sizing: border-box;
+      }
+      :root[data-myguitar]
+        :is(
+          #music-player,
+          #music-import,
+          #music-editor,
+          #guitoro-learning,
+          #codex-control-dialog,
+          .help-topics,
+          .practice-tools
+        )
+        details[open]:not(.score-note-monitor, .score-tab-size)
+        > summary,
+      :root[data-myguitar] .practice-chord-guide[open] > summary {
+        width: 100%;
+        text-decoration: none;
+        color: var(--mg-ink);
+        font-weight: 600;
+      }
+      :root[data-myguitar]
+        :is(
+          #music-player,
+          #music-import,
+          #music-editor,
+          #guitoro-learning,
+          #codex-control-dialog,
+          .help-topics,
+          .practice-tools
+        )
+        details[open]:not(.score-note-monitor, .score-tab-size)
+        > summary::after,
+      :root[data-myguitar] .practice-chord-guide[open] > summary::after {
+        content: 'Recolher' / '';
+        color: var(--mg-blue);
+        margin-inline-start: auto;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      :root[data-myguitar] .help-topics details {
+        border: 0;
+        padding: 0;
+      }
+      :root[data-studio-ui][data-myguitar] :is(button, summary):active {
+        transition-duration: 0ms;
+      }
+      :root[data-studio-ui][data-myguitar] :is(button, summary):focus-visible {
+        outline: 3px solid var(--mg-focus);
+        outline-offset: 3px;
+      }
+      :root[data-studio-ui][data-myguitar] [hidden] {
+        display: none !important;
+      }
+      :root[data-studio-ui][data-myguitar]
+        :is(.mm-group--account, .mm-group--pages, .mm-group--lang, .mm-group--play, .new-feedback) {
+        display: none !important;
+      }
+      :root[data-studio-ui][data-myguitar] :is(.songs-request-link, .song-new) {
+        display: none !important;
+      }
+      :root[data-studio-ui][data-myguitar]
+        :is(.set-group:has(.set-account), .library-save, .account-library) {
+        display: none !important;
+      }
+
+      @media (min-width: 768px) and (min-height: 551px) {
+        :root[data-studio-ui][data-myguitar] {
+          --topbar-h: 72px;
+        }
+        :root[data-studio-ui][data-myguitar] .topbar {
+          min-height: 72px;
+          height: 72px;
+          padding: 0 24px;
+          gap: 36px;
+          flex-wrap: nowrap;
+          background: var(--mg-surface);
+          border-bottom: 1px solid var(--mg-rule);
+        }
+        :root[data-studio-ui][data-myguitar] .topbar .brand {
+          flex: 0 0 188px;
+          zoom: 1;
+        }
+        :root[data-studio-ui][data-myguitar] .topbar .brand-art {
+          --logo-w: 188px;
+          width: 188px;
+          height: 56px;
+          filter: none;
+          opacity: 1;
+          display: flex;
+          overflow: visible;
+          gap: 5px;
+          align-items: center;
+        }
+        :root[data-studio-ui][data-myguitar] .topbar .brand-art img {
+          width: 54px;
+          height: 52px;
+          object-fit: contain;
+        }
+        :root[data-studio-ui][data-myguitar] #studio-root {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-options-entry {
+          display: block;
+          order: 3;
+          min-height: 40px;
+          padding: 8px 12px;
+          border: 0;
+          border-radius: 5px;
+          color: var(--mg-secondary);
+          background: none;
+          font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+          cursor: pointer;
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-options-entry:hover {
+          color: var(--mg-blue);
+          background: var(--mg-blue-soft);
+        }
+        :root[data-studio-ui][data-myguitar] #studio-root .studio-selectors {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar] .studio-bar {
+          width: auto;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions {
+          order: 2;
+          flex: 1;
+          gap: 8px;
+          align-self: stretch;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > button {
+          min-height: 44px;
+          padding: 12px 14px;
+          border-radius: 0;
+          background: none;
+          font-size: var(--mg-text-control);
+          position: relative;
+          color: var(--mg-secondary);
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > [aria-current='page'] {
+          color: var(--mg-blue);
+          font-weight: 600;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > [aria-current='page']::after {
+          content: '';
+          position: absolute;
+          height: 3px;
+          background: var(--mg-blue);
+          bottom: -14px;
+          inset-inline: 14px;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > button:hover {
+          background: var(--mg-blue-soft);
+          color: var(--mg-blue);
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > [data-workspace-help] {
+          margin-inline-start: auto;
+          font-size: var(--mg-text-label);
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry {
+          border-radius: 6px;
+          background: var(--mg-blue);
+          color: #fff;
+          padding: 10px 16px;
+          min-height: 40px;
+          font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+          border: 0;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry:hover {
+          background: var(--mg-blue-hover);
+        }
+        :root[data-studio-ui][data-myguitar] #studio-root .main-menu > summary {
+          font-size: var(--mg-text-label);
+          min-height: 40px;
+          padding: 8px;
+        }
+        :root[data-studio-ui][data-myguitar] .play {
+          padding: 0 24px 16px;
+          min-height: calc(100svh - 72px);
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar {
+          min-height: 60px;
+          height: auto;
+          justify-content: start;
+          flex-wrap: nowrap;
+          gap: 16px;
+          border-color: var(--mg-rule);
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .playback-dock {
+          order: 1;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .session-bar {
+          order: 2;
+          width: min(240px, 20vw);
+          margin-inline-start: auto;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools {
+          order: 3;
+          gap: 0;
+          width: auto;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools .guitar-tool {
+          padding-inline: 8px;
+          gap: 6px;
+        }
+        :root[data-studio-ui][data-myguitar] .guitar-toolbar .guitar-tool > span {
+          font-size: var(--mg-text-small);
+        }
+        :root[data-studio-ui][data-myguitar] .session-pick-copy strong {
+          font-size: var(--mg-text-label);
+        }
+        :root[data-studio-ui][data-myguitar] .playback-dock .studio-rec > .btn {
+          border-radius: 5px;
+          min-height: 36px;
+        }
+        :root[data-studio-ui][data-myguitar] .playback-dock .studio-rec > .rb-play {
+          background: var(--mg-blue);
+          color: #fff;
+          width: 76px;
+        }
+        :root[data-studio-ui][data-myguitar] .play .pads-col {
+          padding-top: 8px;
+          gap: 6px;
+          border-top: 2px solid transparent;
+          max-width: 1440px !important;
+        }
+        :root[data-studio-ui][data-myguitar] #practice-tools {
+          padding: 0;
+        }
+        :root[data-studio-ui][data-myguitar] #practice-tools [data-context] {
+          font-size: var(--mg-text-small);
+          line-height: 1.5;
+          margin: 0;
+        }
+        :root[data-studio-ui][data-myguitar] #practice-tools .practice-view > button {
+          font-size: var(--mg-text-small);
+          border-radius: 4px;
+        }
+        :root[data-studio-ui][data-myguitar] #practice-tools .practice-view [data-learn] {
+          color: var(--mg-blue);
+          font-weight: 500;
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col .keyboard-modes > .seg {
+          background: var(--mg-recess);
+          padding: 3px;
+          border-radius: 6px;
+          gap: 2px;
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col .keyboard-modes > .seg button {
+          border-radius: 4px;
+          min-height: 30px;
+          padding: 5px 14px;
+        }
+        :root[data-studio-ui][data-myguitar]
+          .pads-col
+          .keyboard-modes
+          > .seg
+          button[aria-checked='true'] {
+          background: var(--mg-blue);
+          color: #fff;
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad {
+          border-radius: 5px;
+          border: 1px solid var(--mg-rule);
+          border-bottom-width: 3px;
+          background: var(--mg-surface);
+          color: var(--mg-ink);
+          box-shadow: none;
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad:hover {
+          background: var(--mg-blue-soft);
+          border-color: var(--mg-blue);
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad.is-pressed {
+          background: var(--mg-blue);
+          color: #fff;
+          border-color: var(--mg-blue-hover);
+        }
+        :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad--action {
+          background: var(--mg-recess);
+        }
+        :root[data-studio-ui][data-myguitar]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role] {
+          min-height: 70px;
+          gap: 4px;
+          padding: 5px 4px;
+        }
+        :root[data-studio-ui][data-myguitar]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role='chord']
+          .gs-pad-name {
+          font-size: 25px;
+          font-weight: 500;
+        }
+        :root[data-studio-ui][data-myguitar]
+          #ui-layer
+          > :is(
+            #panel-sound,
+            #panel-settings,
+            #panel-songs,
+            #panel-library,
+            #panel-song-editor,
+            #panel-rhythm
+          ) {
+          top: 140px !important;
+          max-height: calc(100dvh - 156px) !important;
+          inset-inline-end: 20px;
+        }
+        :root[data-studio-ui][data-myguitar] #codex-chat {
+          top: 140px;
+          max-height: calc(100dvh - 156px);
+        }
+      }
+
+      :root[data-studio-ui][data-myguitar] .myguitar-instruments {
+        order: 0;
+        position: relative;
+        flex: none;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instruments > summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        list-style: none;
+        min-height: 38px;
+        padding: 8px 12px;
+        color: var(--mg-ink);
+        font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+        border: 1px solid var(--mg-rule);
+        border-radius: 5px;
+        background: var(--mg-surface);
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instruments > summary::-webkit-details-marker {
+        display: none;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instruments > summary > svg {
+        width: 14px;
+        height: 14px;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instruments[open] > summary {
+        color: var(--mg-blue);
+        border-color: var(--mg-blue);
+        background: var(--mg-blue-soft);
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instrument-options {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: absolute;
+        inset-block-start: calc(100% + 8px);
+        inset-inline-start: 0;
+        width: 290px;
+        max-height: calc(100dvh - 128px);
+        overflow-y: auto;
+        z-index: 45;
+        padding: 8px;
+        background: var(--mg-surface);
+        border: 1px solid var(--mg-rule);
+        border-radius: 8px;
+        box-shadow: 0 12px 28px #182c4726;
+        animation: myguitar-menu-in var(--mg-motion-menu) var(--mg-ease);
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instrument-options button {
+        flex-shrink: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 52px;
+        padding: 8px 12px;
+        text-align: start;
+        color: var(--mg-ink);
+        background: none;
+        border: 0;
+        border-radius: 4px;
+        font: 500 var(--mg-text-control)/1.2 var(--mg-font);
+        cursor: pointer;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instrument-options picture {
+        display: block;
+        width: 100px;
+        height: 32px;
+        flex: none;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-instrument-options picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      :root[data-studio-ui][data-myguitar]
+        .myguitar-instrument-options
+        button:is(:hover, [aria-pressed='true']) {
+        background: var(--mg-blue-soft);
+        color: var(--mg-blue);
+      }
+      :root[data-studio-ui][data-myguitar]
+        :is(.sheet, .main-menu-list, .metro-menu, #codex-chat, #codex-control-dialog) {
+        border-radius: 8px;
+        box-shadow: 0 12px 28px #182c471f;
+      }
+      :root[data-studio-ui][data-myguitar] .main-menu-list {
+        min-width: 250px;
+      }
+      :root[data-studio-ui][data-myguitar] .main-menu-list .mm-group--setup {
+        border: 0;
+        padding-block: 4px;
+      }
+      :root[data-studio-ui][data-myguitar] .main-menu-list .mm-head {
+        display: none;
+      }
+      :root[data-studio-ui][data-myguitar] .sheet-head {
+        padding-block: 14px;
+      }
+      :root[data-studio-ui][data-myguitar] .sheet-title {
+        font-size: var(--mg-text-section);
+        font-weight: 600;
+      }
+      :root[data-studio-ui][data-myguitar]
+        .sheet
+        :is(.btn, select, input[type='text'], input[type='number']) {
+        border-radius: 5px;
+      }
+      :root[data-studio-ui][data-myguitar] #codex-control-dialog :is(button, pre) {
+        background: var(--mg-recess);
+        color: var(--mg-ink);
+        border-color: var(--mg-rule);
+      }
+      :root[data-studio-ui][data-myguitar] #codex-control-dialog button[data-connect] {
+        background: var(--mg-blue);
+        color: #fff;
+      }
+      :root[data-studio-ui][data-myguitar] #codex-control-dialog [data-status] {
+        color: var(--mg-success);
+      }
+      :root[data-studio-ui][data-myguitar] .new-site-brand .short-logo-wordmark {
+        display: none;
+      }
+      :root[data-studio-ui][data-myguitar] .myguitar-mobile-wordmark {
+        font:
+          600 18px/1 'IBM Plex Sans',
+          sans-serif;
+        letter-spacing: -0.6px;
+      }
+      :root[data-studio-ui][data-myguitar] .new-site-brand .short-logo-mark {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: none;
+      }
+      @keyframes myguitar-menu-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      :root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+        position: fixed;
+        inset: 80px 24px auto auto;
+        margin: 0;
+        width: 260px;
+        max-width: calc(100vw - 24px);
+        padding: 8px;
+        border: 1px solid var(--mg-rule);
+        background: var(--mg-surface);
+        color: var(--mg-ink);
+        border-radius: 8px;
+        box-shadow: 0 12px 28px #182c4726;
+        animation: myguitar-menu-in var(--mg-motion-menu) var(--mg-ease);
+      }
+      :root[data-studio-ui][data-myguitar] #myguitar-options-popup button {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        text-align: start;
+        padding: 10px 12px;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        border-radius: 4px;
+        color: var(--mg-ink);
+        font: 400 var(--mg-text-control)/1.3 var(--mg-font);
+      }
+      :root[data-studio-ui][data-myguitar] #myguitar-options-popup button:hover {
+        background: var(--mg-blue-soft);
+        color: var(--mg-blue);
+      }
+      :root[data-studio-ui][data-myguitar] #panel-help button[aria-selected='true'] {
+        background: var(--mg-blue);
+        color: #fff;
+      }
+      :root[data-studio-ui][data-myguitar] #panel-help button[aria-pressed='true'] {
+        background: var(--mg-blue);
+        color: #fff;
+      }
+
+      @media (min-width: 768px) and (max-width: 1199px) and (min-height: 551px) {
+        :root[data-studio-ui][data-myguitar] .topbar {
+          gap: 14px;
+          padding-inline: 16px;
+        }
+        :root[data-studio-ui][data-myguitar] .topbar .brand {
+          flex-basis: 166px;
+        }
+        :root[data-studio-ui][data-myguitar] .topbar .brand-art {
+          width: 166px;
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-wordmark {
+          font-size: var(--mg-text-title);
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions {
+          gap: 2px;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > button {
+          padding-inline: 10px;
+          font-size: var(--mg-text-label);
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions > [data-workspace-help] {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry {
+          padding-inline: 12px;
+        }
+        :root[data-studio-ui][data-myguitar] .play {
+          padding-inline: 16px;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar {
+          min-height: 104px;
+          flex-wrap: wrap;
+          gap: 4px 12px;
+          padding-block: 7px;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .session-bar {
+          width: 210px;
+        }
+        :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools {
+          order: 4;
+          width: 100%;
+        }
+        :root[data-studio-ui][data-myguitar]
+          #ui-layer
+          > :is(
+            #panel-sound,
+            #panel-settings,
+            #panel-songs,
+            #panel-library,
+            #panel-song-editor,
+            #panel-rhythm
+          ) {
+          top: 184px !important;
+          max-height: calc(100dvh - 200px) !important;
+        }
+        :root[data-studio-ui][data-myguitar] #codex-chat {
+          top: 184px;
+          max-height: calc(100dvh - 200px);
+        }
+      }
+      @media (min-width: 1000px) and (max-width: 1199px) and (min-height: 551px) {
+        :root[data-studio-ui][data-myguitar]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pads {
+          grid-template-columns: repeat(11, minmax(0, 1fr));
+        }
+        :root[data-studio-ui][data-myguitar]
+          .pads-col[data-practice-view='essential']
+          #pads
+          .gs-pad[data-practice-role='action'] {
+          grid-column: auto;
+          min-height: 70px;
+        }
+      }
+      @media (max-width: 767px), (max-height: 550px) {
+        :root[data-studio-ui][data-myguitar][data-myguitar-boot]
+          :is(
+            .sheet,
+            .mobile-sheet,
+            .new-more-menu,
+            .new-site-menu,
+            .metro-menu,
+            .song-more,
+            .new-utility-layer
+          ) {
+          --accent: var(--mg-blue);
+          --ink: var(--mg-ink);
+          --muted: var(--mg-secondary);
+          --line: var(--mg-rule);
+          --bg: var(--mg-canvas);
+          --surface: var(--mg-surface);
+          --raised: var(--mg-recess);
+          --new-ivory: var(--mg-ink);
+          --new-amber: var(--mg-blue);
+          background: var(--mg-surface);
+          background-image: none;
+          color: var(--mg-ink);
+          border-color: var(--mg-rule);
+          border-radius: 8px;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          box-shadow: 0 12px 28px #182c4726;
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-instruments {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar] .new-toolbar {
+          background: var(--mg-surface);
+          --new-amber: var(--mg-blue);
+          --new-ivory: var(--mg-ink);
+          border-radius: 6px;
+        }
+        :root[data-studio-ui][data-myguitar] .new-toolbar .rb-play {
+          background: var(--mg-blue);
+          border-color: var(--mg-blue);
+          --new-ivory: #fff;
+        }
+        :root[data-studio-ui][data-myguitar] #new-more .new-more-tempo .rb-speed {
+          color: var(--mg-ink);
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-mobile-learn,
+        :root[data-studio-ui][data-myguitar] #practice-mobile-entry,
+        :root[data-studio-ui][data-myguitar] #learning-return {
+          display: block;
+          position: fixed;
+          left: 6px;
+          right: auto;
+          top: 176px;
+          bottom: auto;
+          z-index: 35;
+          width: 116px;
+          min-height: 42px;
+          padding: 8px;
+          border: 1px solid var(--mg-rule);
+          border-radius: 5px;
+          background: var(--mg-surface);
+          color: var(--mg-blue);
+          font: 500 var(--mg-text-small)/1.2 var(--mg-font);
+        }
+        :root[data-studio-ui][data-myguitar] #practice-mobile-entry {
+          top: 222px;
+          color: var(--mg-ink);
+        }
+        :root[data-studio-ui][data-myguitar] #learning-return {
+          top: 176px;
+          z-index: 86;
+        }
+        :root[data-studio-ui][data-myguitar]:has(#learning-return:not([hidden]))
+          .myguitar-mobile-learn {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden]))
+          .myguitar-mobile-learn {
+          display: none;
+        }
+        :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden]))
+          #learning-return {
+          top: auto;
+          bottom: 106px;
+        }
+        :root[data-studio-ui][data-myguitar] #codex-control-entry {
+          min-height: 40px;
+          max-width: 116px;
+          font-weight: 500;
+        }
+        :root[data-studio-ui][data-myguitar] .new-site-menu {
+          background: var(--mg-surface);
+          color: var(--mg-ink);
+          border-color: var(--mg-rule);
+          border-radius: 8px;
+          box-shadow: 0 12px 28px #182c4726;
+        }
+        :root[data-studio-ui][data-myguitar] .new-site-trigger {
+          background: var(--mg-surface);
+          color: var(--mg-ink);
+          border: 1px solid var(--mg-rule);
+          padding: 5px 9px;
+          border-radius: 5px;
+        }
+        :root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+          inset: auto 8px 58px auto;
+        }
+      }
+      @media (max-height: 550px) and (min-width: 551px) {
+        :root[data-studio-ui][data-myguitar] .myguitar-mobile-learn,
+        :root[data-studio-ui][data-myguitar] #learning-return {
+          top: auto;
+          bottom: 6px;
+          left: 254px;
+          right: auto;
+          width: 112px;
+        }
+        :root[data-studio-ui][data-myguitar] #practice-mobile-entry {
+          top: auto;
+          bottom: 6px;
+          left: 372px;
+          width: 112px;
+        }
+        :root[data-studio-ui][data-myguitar] #codex-control-entry {
+          top: auto;
+          bottom: 6px;
+          left: 134px;
+          width: 114px;
+        }
+        :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden]))
+          #learning-return {
+          bottom: 6px;
+        }
+        :root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+          inset: 56px 8px auto auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root[data-studio-ui][data-myguitar] {
+          --mg-motion-press: 0ms;
+          --mg-motion-menu: 0ms;
+          --mg-motion-panel: 0ms;
+        }
+        :root[data-studio-ui][data-myguitar] .myguitar-instrument-options {
+          animation: none;
+        }
+      }
+
+      /* Compact header controls. The native view component remains in its Preact root;
+   its visual position follows a slot immediately before the Options button. */
+      :root[data-myguitar] .instrument-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        order: 3;
+        flex: none;
+      }
+      :root[data-myguitar] .instrument-view-tools {
+        position: static;
+        z-index: 8;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: max-content;
+        max-width: none;
+        pointer-events: none;
+        font: 400 14px/1.25 var(--mg-font);
+        color: var(--mg-ink, #182c47);
+      }
+      :root[data-myguitar] .instrument-view-tools[hidden] {
+        display: none;
+      }
+      :root[data-myguitar-boot]:not([data-myguitar-boot='ready'])
+        :is(.instrument-view-tools, .instrument-view-selector),
+      :root[data-instrument-surface='piano']
+        :is(.instrument-view-tools, .instrument-view-selector) {
+        display: none;
+      }
+      :root[data-myguitar] .instrument-view-slot {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        pointer-events: none;
+      }
+      :root[data-myguitar] .instrument-view-selector {
+        position: absolute;
+        inset: auto;
+        left: var(--instrument-view-x, 8px);
+        top: var(--instrument-view-y, 8px);
+        z-index: 9;
+        transform: none;
+        zoom: 1;
+        width: 40px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--mg-ink, #182c47);
+        font: 400 14px/1.25 var(--mg-font);
+        pointer-events: none;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-heading {
+        position: static;
+        display: none;
+        transform: none;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        font: inherit;
+        letter-spacing: normal;
+        text-transform: none;
+        color: var(--mg-secondary, #53657c);
+      }
+      :root[data-myguitar]
+        :is(.instrument-view-selector .guitar-view-toggle, .instrument-view-tools .gs-zoom-toggle) {
+        position: static;
+        width: 40px;
+        min-width: 0;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        text-shadow: none;
+        transform: none;
+        zoom: 1;
+        font: inherit;
+        white-space: nowrap;
+        pointer-events: auto;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-toggle {
+        min-width: 40px;
+      }
+      :root[data-myguitar] .instrument-view-tools .gs-zoom-toggle {
+        min-width: 40px;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-toggle > span,
+      :root[data-myguitar] .instrument-view-selector .guitar-view-caret,
+      :root[data-myguitar] .instrument-view-tools .instrument-view-label {
+        display: none;
+      }
+      :root[data-myguitar]
+        :is(.instrument-view-selector .guitar-view-toggle, .instrument-view-tools .gs-zoom-toggle)
+        svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-toggle .guitar-view-caret {
+        width: 14px;
+      }
+      :root[data-myguitar]
+        :is(
+          .instrument-view-selector .guitar-view-toggle[aria-expanded='true'],
+          .instrument-view-tools .gs-zoom-toggle[aria-pressed='true']
+        ) {
+        color: var(--mg-blue, #185bc7);
+        background: var(--mg-blue-soft, #eaf1ff);
+        border-color: var(--mg-blue, #185bc7);
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-menu {
+        inset: calc(100% + 6px) 0 auto auto;
+        width: max-content;
+        min-width: 164px;
+        padding: 4px;
+        background: #fff;
+        color: #182c47;
+        border: 1px solid #becbdc;
+        border-radius: 4px;
+        box-shadow: none;
+        pointer-events: auto;
+      }
+      /* The selector keeps its native rendering root. Lift that existing layer only
+   while its menu is open so toolbar controls cannot cover the choices. */
+      :root[data-myguitar]:has(.instrument-view-selector[data-open]) #stage-overlay-root {
+        z-index: 90;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-option {
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 2px;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        box-shadow: none;
+      }
+      :root[data-myguitar] .instrument-view-selector .guitar-view-option[aria-checked='true'] {
+        color: #185bc7;
+        background: #eaf1ff;
+      }
+      @media (hover: hover) {
+        :root[data-myguitar] .instrument-view-tools button:hover,
+        :root[data-myguitar] .instrument-view-selector button:hover,
+        :root[data-myguitar] .instrument-view-mobile button:not(:disabled):hover {
+          background: #e8eef6;
+          box-shadow: none;
+        }
+      }
+      /* Native mobile controls retain the original percentage, bounds, pinch gestures,
+   close handler and focus restoration. The centre button closes; it never resets. */
+      :root[data-myguitar] .new-guitar-zoom.instrument-view-mobile {
+        position: absolute;
+        inset: 128px 4px auto auto;
+        width: 90px;
+        padding: 0;
+        gap: 0;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #becbdc;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: none;
+        backdrop-filter: none;
+        color: #182c47;
+        pointer-events: none;
+        transform: none;
+      }
+      :root[data-myguitar] .instrument-view-mobile button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        padding: 5px 7px;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        font: 400 14px/1.15 var(--mg-font);
+        pointer-events: auto;
+      }
+      :root[data-myguitar] .instrument-view-mobile button::after {
+        content: none;
+      }
+      :root[data-myguitar] .instrument-view-mobile button:disabled {
+        opacity: 0.4;
+      }
+      :root[data-myguitar] .instrument-view-mobile svg {
+        width: 17px;
+        height: 17px;
+        flex: none;
+      }
+      :root[data-myguitar] .instrument-view-mobile .new-zoom-value {
+        border-block: 1px solid #becbdc;
+        border-radius: 0;
+        color: #185bc7;
+        flex-direction: column;
+        gap: 1px;
+      }
+      :root[data-myguitar] .instrument-view-mobile output {
+        font: 600 14px/1.1 var(--mg-numeric, var(--mg-font));
+        font-variant-numeric: tabular-nums;
+        color: #185bc7;
+      }
+      :root[data-myguitar] .instrument-view-mobile .new-zoom-value .instrument-view-label {
+        font-size: 12px;
+      }
+      :root[data-myguitar] .instrument-view-mobile[data-expanded='true'] {
+        display: grid;
+        grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr);
+        grid-template-rows: 44px 44px;
+      }
+      :root[data-myguitar] .instrument-view-mobile[data-expanded='true'] button:first-child {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      :root[data-myguitar] .instrument-view-mobile[data-expanded='true'] button:last-child {
+        grid-column: 1;
+        grid-row: 2;
+        border-top: 1px solid #becbdc;
+      }
+      :root[data-myguitar] .instrument-view-mobile .new-zoom-value {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        height: 88px;
+        border: 0;
+        border-left: 1px solid #becbdc;
+        padding-inline: 2px;
+      }
+      :root[data-myguitar] .instrument-view-mobile button:not(.new-zoom-value) {
+        flex-direction: column;
+        gap: 2px;
+        padding-inline: 2px;
+        font-size: 13px;
+      }
+      :root[data-myguitar] .instrument-view-mobile .new-zoom-toggle {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 14px;
+      }
+      @media (max-width: 767px), (max-height: 550px) {
+        :root[data-myguitar] .instrument-view-tools {
+          display: none;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        :root[data-myguitar] .new-guitar-zoom.instrument-view-mobile {
+          inset: 8px auto auto 132px;
+          width: 112px;
+        }
+      }
+
+      /* Inlined by the page migration: identity and a usable loading state at first paint. */
+      :root[data-myguitar-boot] {
+        color-scheme: light;
+        --bg: #f3f6fb;
+        --surface: #fff;
+        --raised: #e8eef6;
+        --ink: #182c47;
+        --muted: #53657c;
+        --accent: #185bc7;
+        --line: #becbdc;
+        --font-ui: 'Source Sans 3', 'Segoe UI', sans-serif;
+        background: #f3f6fb;
+      }
+      :root[data-myguitar-boot] body {
+        background: #f3f6fb;
+        color: #182c47;
+      }
+      :root[data-myguitar-boot] .myguitar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        color: #182c47;
+        text-decoration: none;
+      }
+      :root[data-myguitar-boot] .myguitar-brand img {
+        width: 56px;
+        height: 53px;
+        object-fit: contain;
+        flex: none;
+      }
+      :root[data-myguitar-boot] .myguitar-wordmark {
+        font:
+          400 25px/1.05 'IBM Plex Sans',
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: -0.8px;
+      }
+      :root[data-myguitar-boot] .myguitar-wordmark strong {
+        font-weight: 600;
+      }
+      :root[data-myguitar-boot] .brand-title {
+        display: none;
+      }
+      :root[data-myguitar-boot] .topbar {
+        min-height: 72px;
+        background: #fff;
+        border-bottom: 1px solid #becbdc;
+      }
+      :root[data-myguitar-boot] .app-loader {
+        display: none;
+      }
+      :root[data-myguitar-boot] #myguitar-boot-status {
+        position: absolute;
+        top: 76px;
+        left: max(24px, env(safe-area-inset-left));
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: calc(100% - 48px);
+        color: #53657c;
+        background: #f3f6fb;
+        font:
+          400 14px/1.4 'Source Sans 3',
+          'Segoe UI',
+          sans-serif;
+      }
+      :root[data-myguitar-boot] #myguitar-boot-status[hidden] {
+        display: none;
+      }
+      :root[data-myguitar-boot] #myguitar-boot-status button {
+        font: inherit;
+        color: #185bc7;
+        border: 1px solid #becbdc;
+        background: white;
+        border-radius: 4px;
+        padding: 6px 10px;
+      }
+      :root[data-myguitar-boot]:not([data-myguitar-boot='ready'])
+        :is(
+          .topbar-root,
+          #studio-root,
+          .identity-actions,
+          .guitar-toolbar,
+          .pads-col,
+          #mobile-short-root,
+          #stage-overlay-root,
+          .start,
+          .start-scrim,
+          #phone-start-root,
+          #music-mobile-entry,
+          #music-mobile-play,
+          #practice-mobile-entry,
+          .new-guitar-zoom,
+          .new-toolbar,
+          .new-site-trigger,
+          .gs-touch-zoom,
+          .gs-touch-zoom-panel,
+          .gs-zoom-toggle
+        ) {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      :root[data-myguitar-boot='loading'] :is(main.play, #mobile-short-root) {
+        pointer-events: none;
+      }
+      :root[data-myguitar-boot='ready'] .app-loader {
+        display: none;
+      }
+      .myguitar-audio-status {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        min-height: 24px;
+        margin: 0;
+        font: 400 var(--mg-text-caption)/1.4 var(--mg-font);
+        color: var(--mg-secondary);
+      }
+      .myguitar-audio-status[hidden] {
+        display: none;
+      }
+      .myguitar-audio-status button {
+        border: 0;
+        background: transparent;
+        color: var(--mg-blue);
+        text-decoration: underline;
+        padding: 3px;
+        font: inherit;
+      }
+      .is-audio-pending {
+        outline: 1px solid var(--mg-blue);
+        outline-offset: 2px;
+      }
+      /* The captured mobile controller writes visibility inline while measuring. */
+      :root[data-myguitar-boot]:not([data-myguitar-boot='ready']) .new-guitar-zoom {
+        visibility: hidden !important;
+        pointer-events: none;
+      }
+      dialog .myguitar-audio-status {
+        position: static;
+        inset: auto;
+        flex-basis: 100%;
+        margin-top: 8px;
+      }
+      @media (max-width: 767px), (max-height: 550px) {
+        :root[data-myguitar-boot]:not([data-myguitar-boot='ready']) :is(main.play, .topbar) {
+          visibility: hidden;
+        }
+        :root[data-myguitar-boot] .myguitar-brand img {
+          width: 33px;
+          height: 33px;
+        }
+        :root[data-myguitar-boot] .myguitar-wordmark {
+          font-size: 18px;
+        }
+        :root[data-myguitar-boot] .topbar {
+          min-height: 48px;
+        }
+        :root[data-myguitar-boot] #myguitar-boot-status {
+          top: 54px;
+          left: 12px;
+          max-width: calc(100% - 24px);
+        }
+        .myguitar-audio-status {
+          position: fixed;
+          left: 8px;
+          right: 8px;
+          bottom: 6px;
+          padding: 8px 12px;
+          border: 1px solid var(--mg-rule);
+          border-radius: 4px;
+          background: var(--mg-surface);
+          z-index: 95;
+        }
+      }</style
+    ><script>
+      // Inlined before paint. No audio calls, dependencies or artificial waiting.
+      (() => {
+        const root = document.documentElement;
+        if (window.__guitoroOriginalComponents) {
+          document.querySelector('style[data-myguitar-presentation]')?.remove();
+          document.addEventListener(
+            'DOMContentLoaded',
+            () => document.querySelector('#myguitar-boot-status')?.remove(),
+            { once: true },
+          );
+          for (const name of ['data-myguitar-boot', 'data-studio-ui', 'data-myguitar'])
+            root.removeAttribute(name);
+          return;
+        }
+        const boot = (window.__myguitarBoot = {
+          fail(message) {
+            if (root.dataset.myguitarBoot === 'ready') return;
+            root.dataset.myguitarBoot = 'error';
+            const status = document.querySelector('#myguitar-boot-status');
+            if (status) {
+              status.hidden = false;
+              status.querySelector('span').textContent =
+                message ||
+                'Não foi possível abrir o instrumento. Confira a conexão e tente novamente.';
+              status.querySelector('button').hidden = false;
+            }
+          },
+        });
+        window.addEventListener(
+          'error',
+          (event) => {
+            if (event.target?.matches?.('script,link[rel=stylesheet]')) boot.fail();
+          },
+          true,
+        );
+        window.addEventListener('unhandledrejection', () => {
+          if (root.dataset.myguitarBoot !== 'ready') boot.fail();
+        });
+        document.addEventListener(
+          'DOMContentLoaded',
+          () => {
+            if (root.dataset.myguitarBoot === 'error') boot.fail();
+            document
+              .querySelector('#myguitar-boot-status button')
+              ?.addEventListener('click', () => location.reload());
+          },
+          { once: true },
+        );
+      })();</script
+    ><meta property="og:site_name" content="MyGuitar" /><meta
+      property="og:title"
+      content="MyGuitar" /><meta
+      property="og:description"
+      content="Toque o violão virtual e reproduza músicas com tablatura sincronizada, loops e velocidade ajustável." /><meta
+      property="og:image"
+      content="/MyGuitar/brand/myguitar-icon-512.png" /><link
+      rel="icon"
+      type="image/png"
+      href="/MyGuitar/brand/myguitar-icon-192.png" /><link
+      rel="apple-touch-icon"
+      href="/MyGuitar/brand/myguitar-icon-512.png" /><link
+      rel="manifest"
+      href="/MyGuitar/myguitar.webmanifest" /><link
+      rel="preload"
+      href="/MyGuitar/fonts/source-sans-3-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin /><link
+      rel="preload"
+      href="/MyGuitar/fonts/ibm-plex-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin /><script>
+      try {
+        if (!window.__guitoroOriginalComponents) {
+          const key = 'vg-first-steps-v1';
+          const previous = JSON.parse(localStorage.getItem(key) || '{}');
+          localStorage.setItem(key, JSON.stringify({ ...previous, paused: true }));
+        }
+      } catch {}</script
+    ><script type="module" src="/MyGuitar/assets/myguitar-start.js"></script
+  ></head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-art myguitar-brand" href="/MyGuitar/pt-BR/" aria-label="MyGuitar — início"
+          ><img
+            src="/MyGuitar/brand/myguitar-icon-192.png"
+            width="56"
+            height="53"
+            alt=""
+            fetchpriority="high"
+          /><span class="myguitar-wordmark">My<strong>Guitar</strong></span></a
+        >
+        <span class="brand-name sr-only" aria-hidden="true">MyGuitar</span>
+        <p class="brand-title">Violão virtual online</p>
+      </div>
+      <div id="topbar-root" class="topbar-root"></div>
+      <div id="studio-root"></div>
+    </header>
+    <div id="ui-layer"></div>
+    <div id="myguitar-boot-status" role="status"
+      ><span>Carregando o instrumento…</span
+      ><button type="button" hidden>Tentar novamente</button></div
+    ><div class="app-loader" role="status">
+      <div class="app-loader-strings" aria-hidden="true"
+        ><i></i><i></i><i></i><i></i><i></i><i></i
+      ></div>
+      <p>Carregando o violão</p>
+    </div>
+    <main class="play">
+      <div class="stage-card">
+        <div id="guitar-toolbar" class="guitar-toolbar" aria-label="Configuração do violão"></div>
+        <div id="stage">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="
+                /MyGuitar/guitar/bass-800.avif   800w,
+                /MyGuitar/guitar/bass-1200.avif 1200w,
+                /MyGuitar/guitar/bass-1600.avif 1600w,
+                /MyGuitar/guitar/bass-2400.avif 2400w
+              "
+              sizes="(max-width: 1024px) 2200px, (pointer: coarse) and (max-width: 1366px) 2200px, (max-height: 550px) 2200px, 119vw"
+            />
+            <img
+              class="guitar-img"
+              src="/MyGuitar/guitar/bass-1600.webp"
+              srcset="
+                /MyGuitar/guitar/bass-800.webp   800w,
+                /MyGuitar/guitar/bass-1200.webp 1200w,
+                /MyGuitar/guitar/bass-1600.webp 1600w,
+                /MyGuitar/guitar/bass-2400.webp 2400w
+              "
+              sizes="(max-width: 1024px) 2200px, (pointer: coarse) and (max-width: 1366px) 2200px, (max-height: 550px) 2200px, 119vw"
+              alt="Baixo de quatro cordas visto de cima"
+              width="2400"
+              height="800"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+        <div id="stage-overlay-root" class="stage-overlay"></div>
+      </div>
+      <div class="pads-col">
+        <div id="pads-head-root" class="section-label"></div>
+        <section id="pads" aria-label="Acordes"></section>
+        <div id="solo-root" class="solo-legend"></div>
+        <div id="practice-root"></div>
+      </div>
+      <div id="drums-root" class="drums-slot"></div>
+      <footer id="footer-root" class="foot">
+        <noscript
+          ><p class="noscript">Este violão precisa de JavaScript para fazer som.</p></noscript
+        >
+      </footer>
+    </main>
+  </body>
+</html>

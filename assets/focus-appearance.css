@@ -1,0 +1,30 @@
+/* Scoped to the MyGuitar shell; captured instrument styles stay untouched. */
+:root[data-studio-ui][data-myguitar][data-focus-mode='keyboard']
+  :is(body, #music-player, #music-import, #music-playback-dock, #music-editor)
+  :focus-visible {
+  outline: 1px solid var(--mg-focus) !important;
+  outline-offset: 1px !important;
+}
+
+/* Text/number inputs can match :focus-visible after a pointer click as well.
+   The explicit modality avoids a large ring while editing with a mouse/touch. */
+:root[data-studio-ui][data-myguitar][data-focus-mode='pointer']
+  :is(body, #music-player, #music-import, #music-playback-dock, #music-editor)
+  :focus {
+  outline: none !important;
+}
+
+/* File inputs paint the indicator on their enclosing label. */
+:root[data-studio-ui][data-myguitar][data-focus-mode='pointer']
+  :is(.score-file-picker, .reference-file):focus-within {
+  outline: none !important;
+}
+
+@media (forced-colors: active) {
+  :root[data-studio-ui][data-myguitar][data-focus-mode='keyboard']
+    :is(body, #music-player, #music-import, #music-playback-dock, #music-editor)
+    :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}

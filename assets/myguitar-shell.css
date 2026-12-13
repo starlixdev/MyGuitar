@@ -1,0 +1,882 @@
+@import url('./myguitar-fonts.css');
+
+:root[data-studio-ui][data-myguitar] {
+  font-family: var(--mg-font);
+  --on-accent: #fff;
+}
+:root[data-studio-ui][data-myguitar] body {
+  font-family: var(--mg-font);
+  font-size: var(--mg-text-body);
+  line-height: var(--mg-leading-body);
+  font-synthesis: none;
+}
+/* Roles shared with the captured sound/settings panels, without changing their mechanics. */
+:root[data-studio-ui][data-myguitar] :is(#panel-sound, #panel-settings, #panel-rhythm) {
+  font-family: var(--mg-font);
+  font-size: var(--mg-text-body);
+  line-height: var(--mg-leading-body);
+}
+:root[data-studio-ui][data-myguitar]
+  :is(#panel-sound, #panel-settings, #panel-rhythm)
+  :is(button, select, input, .vol-label, .vol-value, .seg-btn > span) {
+  font-family: var(--mg-font);
+  font-size: var(--mg-text-small);
+}
+:root[data-studio-ui][data-myguitar]
+  :is(#panel-sound, #panel-settings, #panel-rhythm)
+  :is(.switch-help, small, .muted) {
+  font-size: var(--mg-text-caption);
+  line-height: var(--mg-leading-body);
+}
+:root[data-studio-ui][data-myguitar] #panel-sound .sound-instruments button > span {
+  font: 500 var(--mg-text-small)/1.3 var(--mg-font);
+}
+:root[data-studio-ui][data-myguitar] #panel-sound .sound-instruments small {
+  font: 400 var(--mg-text-caption)/1.3 var(--mg-font);
+}
+:root[data-studio-ui][data-myguitar] #panel-sound .sound-library-title {
+  font: 600 var(--mg-text-small)/1.4 var(--mg-font);
+}
+:root[data-studio-ui][data-myguitar] #panel-sound .sound-library-title > span {
+  font: 400 var(--mg-text-caption)/1.4 var(--mg-font);
+}
+:root[data-studio-ui][data-myguitar] .neck-chord-save {
+  font: 600 var(--mg-text-caption)/1.3 var(--mg-font);
+  min-height: 32px;
+  height: auto;
+  padding: 5px 12px;
+}
+:root[data-studio-ui][data-myguitar] :is(.rb-play-label, .rb-speed-word) {
+  font-size: var(--mg-text-small);
+}
+:root[data-studio-ui][data-myguitar] .rb-speed :is(b, strong) {
+  font-family: var(--mg-numeric);
+  font-size: var(--mg-text-body);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-studio-ui][data-myguitar] .rb-speed small {
+  font-size: var(--mg-text-caption);
+}
+:root[data-studio-ui][data-myguitar] .guitar-view-heading {
+  font: 500 var(--mg-text-caption)/1.3 var(--mg-font);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.myguitar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.myguitar-brand img {
+  width: 56px;
+  height: 53px;
+  object-fit: contain;
+  flex: none;
+}
+.myguitar-wordmark {
+  font:
+    400 25px/1 'IBM Plex Sans',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.8px;
+  color: #182c47;
+}
+.myguitar-wordmark strong {
+  font-weight: 600;
+}
+.myguitar-mobile-learn {
+  display: none;
+}
+:root[data-studio-ui][data-myguitar] :is(.feedback-hint, .install-modal, .consent-bar) {
+  display: none !important;
+}
+.myguitar-options-entry {
+  display: none;
+}
+:root[data-studio-ui][data-myguitar] :is(button, summary, input, textarea, select) {
+  font-family: var(--mg-font);
+}
+/* Expandable settings keep their native keyboard and accessibility semantics.
+   Menus with their own icon (instrument, navigation, note monitor) stay intact. */
+:root[data-myguitar]
+  :where(
+    #music-player,
+    #music-import,
+    #music-editor,
+    #guitoro-learning,
+    #codex-control-dialog,
+    .help-topics,
+    .practice-tools
+  )
+  details:not(.score-note-monitor)
+  > summary,
+:root[data-myguitar] .practice-chord-guide > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  cursor: pointer;
+  list-style: none;
+}
+
+:root[data-myguitar] summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-myguitar]
+  :is(
+    #music-player,
+    #music-import,
+    #music-editor,
+    #guitoro-learning,
+    #codex-control-dialog,
+    .help-topics,
+    .practice-tools
+  )
+  details:not(.score-note-monitor)
+  > summary,
+:root[data-myguitar] .practice-chord-guide > summary {
+  color: var(--mg-blue);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+:root[data-myguitar]
+  :is(
+    #music-player,
+    #music-import,
+    #music-editor,
+    #guitoro-learning,
+    #codex-control-dialog,
+    .help-topics,
+    .practice-tools
+  )
+  details[open]:not(.score-note-monitor, .score-tab-size),
+:root[data-myguitar] .practice-chord-guide[open] {
+  padding: 8px 16px 16px;
+  background: var(--mg-canvas);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+:root[data-myguitar]
+  :is(
+    #music-player,
+    #music-import,
+    #music-editor,
+    #guitoro-learning,
+    #codex-control-dialog,
+    .help-topics,
+    .practice-tools
+  )
+  details[open]:not(.score-note-monitor, .score-tab-size)
+  > summary,
+:root[data-myguitar] .practice-chord-guide[open] > summary {
+  width: 100%;
+  text-decoration: none;
+  color: var(--mg-ink);
+  font-weight: 600;
+}
+:root[data-myguitar]
+  :is(
+    #music-player,
+    #music-import,
+    #music-editor,
+    #guitoro-learning,
+    #codex-control-dialog,
+    .help-topics,
+    .practice-tools
+  )
+  details[open]:not(.score-note-monitor, .score-tab-size)
+  > summary::after,
+:root[data-myguitar] .practice-chord-guide[open] > summary::after {
+  content: 'Recolher' / '';
+  color: var(--mg-blue);
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+:root[data-myguitar] .help-topics details {
+  border: 0;
+  padding: 0;
+}
+:root[data-studio-ui][data-myguitar] :is(button, summary):active {
+  transition-duration: 0ms;
+}
+:root[data-studio-ui][data-myguitar] :is(button, summary):focus-visible {
+  outline: 3px solid var(--mg-focus);
+  outline-offset: 3px;
+}
+:root[data-studio-ui][data-myguitar] [hidden] {
+  display: none !important;
+}
+:root[data-studio-ui][data-myguitar]
+  :is(.mm-group--account, .mm-group--pages, .mm-group--lang, .mm-group--play, .new-feedback) {
+  display: none !important;
+}
+:root[data-studio-ui][data-myguitar] :is(.songs-request-link, .song-new) {
+  display: none !important;
+}
+:root[data-studio-ui][data-myguitar]
+  :is(.set-group:has(.set-account), .library-save, .account-library) {
+  display: none !important;
+}
+
+@media (min-width: 768px) and (min-height: 551px) {
+  :root[data-studio-ui][data-myguitar] {
+    --topbar-h: 72px;
+  }
+  :root[data-studio-ui][data-myguitar] .topbar {
+    min-height: 72px;
+    height: 72px;
+    padding: 0 24px;
+    gap: 36px;
+    flex-wrap: nowrap;
+    background: var(--mg-surface);
+    border-bottom: 1px solid var(--mg-rule);
+  }
+  :root[data-studio-ui][data-myguitar] .topbar .brand {
+    flex: 0 0 188px;
+    zoom: 1;
+  }
+  :root[data-studio-ui][data-myguitar] .topbar .brand-art {
+    --logo-w: 188px;
+    width: 188px;
+    height: 56px;
+    filter: none;
+    opacity: 1;
+    display: flex;
+    overflow: visible;
+    gap: 5px;
+    align-items: center;
+  }
+  :root[data-studio-ui][data-myguitar] .topbar .brand-art img {
+    width: 54px;
+    height: 52px;
+    object-fit: contain;
+  }
+  :root[data-studio-ui][data-myguitar] #studio-root {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-options-entry {
+    display: block;
+    order: 3;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    color: var(--mg-secondary);
+    background: none;
+    font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+    cursor: pointer;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-options-entry:hover {
+    color: var(--mg-blue);
+    background: var(--mg-blue-soft);
+  }
+  :root[data-studio-ui][data-myguitar] #studio-root .studio-selectors {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar] .studio-bar {
+    width: auto;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions {
+    order: 2;
+    flex: 1;
+    gap: 8px;
+    align-self: stretch;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > button {
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: 0;
+    background: none;
+    font-size: var(--mg-text-control);
+    position: relative;
+    color: var(--mg-secondary);
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > [aria-current='page'] {
+    color: var(--mg-blue);
+    font-weight: 600;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > [aria-current='page']::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    background: var(--mg-blue);
+    bottom: -14px;
+    inset-inline: 14px;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > button:hover {
+    background: var(--mg-blue-soft);
+    color: var(--mg-blue);
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > [data-workspace-help] {
+    margin-inline-start: auto;
+    font-size: var(--mg-text-label);
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry {
+    border-radius: 6px;
+    background: var(--mg-blue);
+    color: #fff;
+    padding: 10px 16px;
+    min-height: 40px;
+    font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+    border: 0;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry:hover {
+    background: var(--mg-blue-hover);
+  }
+  :root[data-studio-ui][data-myguitar] #studio-root .main-menu > summary {
+    font-size: var(--mg-text-label);
+    min-height: 40px;
+    padding: 8px;
+  }
+  :root[data-studio-ui][data-myguitar] .play {
+    padding: 0 24px 16px;
+    min-height: calc(100svh - 72px);
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar {
+    min-height: 60px;
+    height: auto;
+    justify-content: start;
+    flex-wrap: nowrap;
+    gap: 16px;
+    border-color: var(--mg-rule);
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .playback-dock {
+    order: 1;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .session-bar {
+    order: 2;
+    width: min(240px, 20vw);
+    margin-inline-start: auto;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools {
+    order: 3;
+    gap: 0;
+    width: auto;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools .guitar-tool {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  :root[data-studio-ui][data-myguitar] .guitar-toolbar .guitar-tool > span {
+    font-size: var(--mg-text-small);
+  }
+  :root[data-studio-ui][data-myguitar] .session-pick-copy strong {
+    font-size: var(--mg-text-label);
+  }
+  :root[data-studio-ui][data-myguitar] .playback-dock .studio-rec > .btn {
+    border-radius: 5px;
+    min-height: 36px;
+  }
+  :root[data-studio-ui][data-myguitar] .playback-dock .studio-rec > .rb-play {
+    background: var(--mg-blue);
+    color: #fff;
+    width: 76px;
+  }
+  :root[data-studio-ui][data-myguitar] .play .pads-col {
+    padding-top: 8px;
+    gap: 6px;
+    border-top: 2px solid transparent;
+    max-width: 1440px !important;
+  }
+  :root[data-studio-ui][data-myguitar] #practice-tools {
+    padding: 0;
+  }
+  :root[data-studio-ui][data-myguitar] #practice-tools [data-context] {
+    font-size: var(--mg-text-small);
+    line-height: 1.5;
+    margin: 0;
+  }
+  :root[data-studio-ui][data-myguitar] #practice-tools .practice-view > button {
+    font-size: var(--mg-text-small);
+    border-radius: 4px;
+  }
+  :root[data-studio-ui][data-myguitar] #practice-tools .practice-view [data-learn] {
+    color: var(--mg-blue);
+    font-weight: 500;
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col .keyboard-modes > .seg {
+    background: var(--mg-recess);
+    padding: 3px;
+    border-radius: 6px;
+    gap: 2px;
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col .keyboard-modes > .seg button {
+    border-radius: 4px;
+    min-height: 30px;
+    padding: 5px 14px;
+  }
+  :root[data-studio-ui][data-myguitar]
+    .pads-col
+    .keyboard-modes
+    > .seg
+    button[aria-checked='true'] {
+    background: var(--mg-blue);
+    color: #fff;
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad {
+    border-radius: 5px;
+    border: 1px solid var(--mg-rule);
+    border-bottom-width: 3px;
+    background: var(--mg-surface);
+    color: var(--mg-ink);
+    box-shadow: none;
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad:hover {
+    background: var(--mg-blue-soft);
+    border-color: var(--mg-blue);
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad.is-pressed {
+    background: var(--mg-blue);
+    color: #fff;
+    border-color: var(--mg-blue-hover);
+  }
+  :root[data-studio-ui][data-myguitar] .pads-col #pads .gs-pad--action {
+    background: var(--mg-recess);
+  }
+  :root[data-studio-ui][data-myguitar]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role] {
+    min-height: 70px;
+    gap: 4px;
+    padding: 5px 4px;
+  }
+  :root[data-studio-ui][data-myguitar]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role='chord']
+    .gs-pad-name {
+    font-size: 25px;
+    font-weight: 500;
+  }
+  :root[data-studio-ui][data-myguitar]
+    #ui-layer
+    > :is(
+      #panel-sound,
+      #panel-settings,
+      #panel-songs,
+      #panel-library,
+      #panel-song-editor,
+      #panel-rhythm
+    ) {
+    top: 140px !important;
+    max-height: calc(100dvh - 156px) !important;
+    inset-inline-end: 20px;
+  }
+  :root[data-studio-ui][data-myguitar] #codex-chat {
+    top: 140px;
+    max-height: calc(100dvh - 156px);
+  }
+}
+
+:root[data-studio-ui][data-myguitar] .myguitar-instruments {
+  order: 0;
+  position: relative;
+  flex: none;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instruments > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: var(--mg-ink);
+  font: 500 var(--mg-text-label)/1.2 var(--mg-font);
+  border: 1px solid var(--mg-rule);
+  border-radius: 5px;
+  background: var(--mg-surface);
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instruments > summary::-webkit-details-marker {
+  display: none;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instruments > summary > svg {
+  width: 14px;
+  height: 14px;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instruments[open] > summary {
+  color: var(--mg-blue);
+  border-color: var(--mg-blue);
+  background: var(--mg-blue-soft);
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instrument-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  width: 290px;
+  max-height: calc(100dvh - 128px);
+  overflow-y: auto;
+  z-index: 45;
+  padding: 8px;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px #182c4726;
+  animation: myguitar-menu-in var(--mg-motion-menu) var(--mg-ease);
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instrument-options button {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 12px;
+  text-align: start;
+  color: var(--mg-ink);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  font: 500 var(--mg-text-control)/1.2 var(--mg-font);
+  cursor: pointer;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instrument-options picture {
+  display: block;
+  width: 100px;
+  height: 32px;
+  flex: none;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-instrument-options picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+:root[data-studio-ui][data-myguitar]
+  .myguitar-instrument-options
+  button:is(:hover, [aria-pressed='true']) {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+:root[data-studio-ui][data-myguitar]
+  :is(.sheet, .main-menu-list, .metro-menu, #codex-chat, #codex-control-dialog) {
+  border-radius: 8px;
+  box-shadow: 0 12px 28px #182c471f;
+}
+:root[data-studio-ui][data-myguitar] .main-menu-list {
+  min-width: 250px;
+}
+:root[data-studio-ui][data-myguitar] .main-menu-list .mm-group--setup {
+  border: 0;
+  padding-block: 4px;
+}
+:root[data-studio-ui][data-myguitar] .main-menu-list .mm-head {
+  display: none;
+}
+:root[data-studio-ui][data-myguitar] .sheet-head {
+  padding-block: 14px;
+}
+:root[data-studio-ui][data-myguitar] .sheet-title {
+  font-size: var(--mg-text-section);
+  font-weight: 600;
+}
+:root[data-studio-ui][data-myguitar]
+  .sheet
+  :is(.btn, select, input[type='text'], input[type='number']) {
+  border-radius: 5px;
+}
+:root[data-studio-ui][data-myguitar] #codex-control-dialog :is(button, pre) {
+  background: var(--mg-recess);
+  color: var(--mg-ink);
+  border-color: var(--mg-rule);
+}
+:root[data-studio-ui][data-myguitar] #codex-control-dialog button[data-connect] {
+  background: var(--mg-blue);
+  color: #fff;
+}
+:root[data-studio-ui][data-myguitar] #codex-control-dialog [data-status] {
+  color: var(--mg-success);
+}
+:root[data-studio-ui][data-myguitar] .new-site-brand .short-logo-wordmark {
+  display: none;
+}
+:root[data-studio-ui][data-myguitar] .myguitar-mobile-wordmark {
+  font:
+    600 18px/1 'IBM Plex Sans',
+    sans-serif;
+  letter-spacing: -0.6px;
+}
+:root[data-studio-ui][data-myguitar] .new-site-brand .short-logo-mark {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: none;
+}
+@keyframes myguitar-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+:root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+  position: fixed;
+  inset: 80px 24px auto auto;
+  margin: 0;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--mg-rule);
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px #182c4726;
+  animation: myguitar-menu-in var(--mg-motion-menu) var(--mg-ease);
+}
+:root[data-studio-ui][data-myguitar] #myguitar-options-popup button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  text-align: start;
+  padding: 10px 12px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  border-radius: 4px;
+  color: var(--mg-ink);
+  font: 400 var(--mg-text-control)/1.3 var(--mg-font);
+}
+:root[data-studio-ui][data-myguitar] #myguitar-options-popup button:hover {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+:root[data-studio-ui][data-myguitar] #panel-help button[aria-selected='true'] {
+  background: var(--mg-blue);
+  color: #fff;
+}
+:root[data-studio-ui][data-myguitar] #panel-help button[aria-pressed='true'] {
+  background: var(--mg-blue);
+  color: #fff;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) and (min-height: 551px) {
+  :root[data-studio-ui][data-myguitar] .topbar {
+    gap: 14px;
+    padding-inline: 16px;
+  }
+  :root[data-studio-ui][data-myguitar] .topbar .brand {
+    flex-basis: 166px;
+  }
+  :root[data-studio-ui][data-myguitar] .topbar .brand-art {
+    width: 166px;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-wordmark {
+    font-size: var(--mg-text-title);
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions {
+    gap: 2px;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > button {
+    padding-inline: 10px;
+    font-size: var(--mg-text-label);
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions > [data-workspace-help] {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar] .identity-actions #codex-control-entry {
+    padding-inline: 12px;
+  }
+  :root[data-studio-ui][data-myguitar] .play {
+    padding-inline: 16px;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar {
+    min-height: 104px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 7px;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .session-bar {
+    width: 210px;
+  }
+  :root[data-studio-ui][data-myguitar] .play .guitar-toolbar .guitar-tools {
+    order: 4;
+    width: 100%;
+  }
+  :root[data-studio-ui][data-myguitar]
+    #ui-layer
+    > :is(
+      #panel-sound,
+      #panel-settings,
+      #panel-songs,
+      #panel-library,
+      #panel-song-editor,
+      #panel-rhythm
+    ) {
+    top: 184px !important;
+    max-height: calc(100dvh - 200px) !important;
+  }
+  :root[data-studio-ui][data-myguitar] #codex-chat {
+    top: 184px;
+    max-height: calc(100dvh - 200px);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1199px) and (min-height: 551px) {
+  :root[data-studio-ui][data-myguitar] .pads-col[data-practice-view='essential'] #pads .gs-pads {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+  :root[data-studio-ui][data-myguitar]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role='action'] {
+    grid-column: auto;
+    min-height: 70px;
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui][data-myguitar][data-myguitar-boot]
+    :is(
+      .sheet,
+      .mobile-sheet,
+      .new-more-menu,
+      .new-site-menu,
+      .metro-menu,
+      .song-more,
+      .new-utility-layer
+    ) {
+    --accent: var(--mg-blue);
+    --ink: var(--mg-ink);
+    --muted: var(--mg-secondary);
+    --line: var(--mg-rule);
+    --bg: var(--mg-canvas);
+    --surface: var(--mg-surface);
+    --raised: var(--mg-recess);
+    --new-ivory: var(--mg-ink);
+    --new-amber: var(--mg-blue);
+    background: var(--mg-surface);
+    background-image: none;
+    color: var(--mg-ink);
+    border-color: var(--mg-rule);
+    border-radius: 8px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 12px 28px #182c4726;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-instruments {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar] .new-toolbar {
+    background: var(--mg-surface);
+    --new-amber: var(--mg-blue);
+    --new-ivory: var(--mg-ink);
+    border-radius: 6px;
+  }
+  :root[data-studio-ui][data-myguitar] .new-toolbar .rb-play {
+    background: var(--mg-blue);
+    border-color: var(--mg-blue);
+    --new-ivory: #fff;
+  }
+  :root[data-studio-ui][data-myguitar] #new-more .new-more-tempo .rb-speed {
+    color: var(--mg-ink);
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-mobile-learn,
+  :root[data-studio-ui][data-myguitar] #practice-mobile-entry,
+  :root[data-studio-ui][data-myguitar] #learning-return {
+    display: block;
+    position: fixed;
+    left: 6px;
+    right: auto;
+    top: 176px;
+    bottom: auto;
+    z-index: 35;
+    width: 116px;
+    min-height: 42px;
+    padding: 8px;
+    border: 1px solid var(--mg-rule);
+    border-radius: 5px;
+    background: var(--mg-surface);
+    color: var(--mg-blue);
+    font: 500 var(--mg-text-small)/1.2 var(--mg-font);
+  }
+  :root[data-studio-ui][data-myguitar] #practice-mobile-entry {
+    top: 222px;
+    color: var(--mg-ink);
+  }
+  :root[data-studio-ui][data-myguitar] #learning-return {
+    top: 176px;
+    z-index: 86;
+  }
+  :root[data-studio-ui][data-myguitar]:has(#learning-return:not([hidden])) .myguitar-mobile-learn {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden]))
+    .myguitar-mobile-learn {
+    display: none;
+  }
+  :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden])) #learning-return {
+    top: auto;
+    bottom: 106px;
+  }
+  :root[data-studio-ui][data-myguitar] #codex-control-entry {
+    min-height: 40px;
+    max-width: 116px;
+    font-weight: 500;
+  }
+  :root[data-studio-ui][data-myguitar] .new-site-menu {
+    background: var(--mg-surface);
+    color: var(--mg-ink);
+    border-color: var(--mg-rule);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px #182c4726;
+  }
+  :root[data-studio-ui][data-myguitar] .new-site-trigger {
+    background: var(--mg-surface);
+    color: var(--mg-ink);
+    border: 1px solid var(--mg-rule);
+    padding: 5px 9px;
+    border-radius: 5px;
+  }
+  :root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+    inset: auto 8px 58px auto;
+  }
+}
+@media (max-height: 550px) and (min-width: 551px) {
+  :root[data-studio-ui][data-myguitar] .myguitar-mobile-learn,
+  :root[data-studio-ui][data-myguitar] #learning-return {
+    top: auto;
+    bottom: 6px;
+    left: 254px;
+    right: auto;
+    width: 112px;
+  }
+  :root[data-studio-ui][data-myguitar] #practice-mobile-entry {
+    top: auto;
+    bottom: 6px;
+    left: 372px;
+    width: 112px;
+  }
+  :root[data-studio-ui][data-myguitar] #codex-control-entry {
+    top: auto;
+    bottom: 6px;
+    left: 134px;
+    width: 114px;
+  }
+  :root[data-studio-ui][data-myguitar]:has(#pads:not([data-short-chords-hidden])) #learning-return {
+    bottom: 6px;
+  }
+  :root[data-studio-ui][data-myguitar] #myguitar-options-popup {
+    inset: 56px 8px auto auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-studio-ui][data-myguitar] {
+    --mg-motion-press: 0ms;
+    --mg-motion-menu: 0ms;
+    --mg-motion-panel: 0ms;
+  }
+  :root[data-studio-ui][data-myguitar] .myguitar-instrument-options {
+    animation: none;
+  }
+}

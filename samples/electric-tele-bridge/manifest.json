@@ -1,0 +1,2917 @@
+{
+  "instrument": "electric-tele-bridge",
+  "version": "2026-10-28.c41ef3",
+  "sampleRate": 48000,
+  "codecs": {
+    "opus": {
+      "ext": ".ogg",
+      "primingSamples": 0
+    },
+    "aac": {
+      "ext": ".m4a",
+      "primingSamples": 1024
+    }
+  },
+  "zones": [
+    {
+      "midi": 40,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n40-p.0c85c0"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.06
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n40-mf.fe3960"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "glideCents": [
+            11
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n40-f.271bb7"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "glideCents": [
+            11.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 41,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n41-p.e57004"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.9
+          ],
+          "glideCents": [
+            7
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n41-mf.8c38a7"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.5
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n41-f.250d6e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.06
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 42,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n42-p.3f7751"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.8
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n42-mf.9cdd47"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n42-f.509376"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 43,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n43-p.38b584"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.8
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n43-mf.3d1a06"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n43-f.65c835"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 44,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n44-p.ad9154"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            2
+          ],
+          "glideCents": [
+            4
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n44-mf.93c2ec"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.8
+          ],
+          "glideCents": [
+            8.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n44-f.29243f"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 45,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n45-p.fe808b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n45-mf.454e72"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            7.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n45-f.c9a09e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 46,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n46-p.cbb76a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n46-mf.471966"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            6
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n46-f.3982bc"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 47,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n47-p.c0ee79"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "glideCents": [
+            4
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n47-mf.08a416"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.5
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n47-f.a13bac"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 48,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n48-p.11f355"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n48-mf.17de91"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n48-f.6d4101"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            9.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 49,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n49-p.d0ef3a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.5
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n49-mf.cf6c3c"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n49-f.f410b9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            9.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 50,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n50-p.47d92b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n50-mf.293322"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n50-f.ce650b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 51,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n51-p.33a86b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n51-mf.ff5274"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            3
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n51-f.c2a162"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.04
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 52,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n52-p.d59c1b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n52-mf.b93a49"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.1
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n52-f.8a058c"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            6.5
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 53,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n53-p.953c85"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n53-mf.06c521"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            4.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n53-f.2a9dea"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.5
+          ],
+          "glideCents": [
+            12
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 54,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n54-p.f0321a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n54-mf.db79b3"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n54-f.f5cce6"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 55,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n55-p.957ad9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n55-mf.24b23e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "glideCents": [
+            4.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n55-f.acab87"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.3
+          ],
+          "glideCents": [
+            9
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 56,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n56-p.dc50df"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n56-mf.94933a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n56-f.598ba3"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            9.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 57,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n57-p.e44d2b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n57-mf.37736b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            6
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n57-f.9fddfe"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "glideCents": [
+            10.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 58,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n58-p.b1fe41"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n58-mf.bbc849"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            6.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n58-f.002915"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            7.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 59,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n59-p.6b67e2"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.1
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n59-mf.27f4d9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.6
+          ],
+          "glideCents": [
+            7.5
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n59-f.5d1610"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            8
+          ],
+          "glideSec": [
+            0.1
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 60,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n60-p.e04a8e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n60-mf.999a2d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            11
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n60-f.f08f90"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            7
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 61,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n61-p.ce0157"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n61-mf.36fa1d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0
+          ],
+          "glideCents": [
+            4
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n61-f.a7b6b4"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            7.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 62,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n62-p.def00b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n62-mf.071068"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n62-f.397b5b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            8
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 63,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n63-p.d8668b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n63-mf.70fcd9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.1
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n63-f.14ca16"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 64,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n64-p.fe0850"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.1
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n64-mf.076f22"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.1
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n64-f.e804c9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            7.5
+          ],
+          "glideSec": [
+            0.1
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 65,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n65-p.71e5df"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n65-mf.da7d75"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n65-f.5299cc"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 7.03
+    },
+    {
+      "midi": 66,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n66-p.01cde4"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n66-mf.9e2d96"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n66-f.e5effd"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.04
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 7.46
+    },
+    {
+      "midi": 67,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n67-p.c0b74a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n67-mf.facb07"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n67-f.9ceb7d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.4
+          ],
+          "glideCents": [
+            8.5
+          ],
+          "glideSec": [
+            0.04
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 7.03
+    },
+    {
+      "midi": 68,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n68-p.4731c1"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n68-mf.f4be01"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.4
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n68-f.caa663"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0
+          ],
+          "glideCents": [
+            9
+          ],
+          "glideSec": [
+            0.04
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 69,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n69-p.d5ce0e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n69-mf.51103d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n69-f.289af9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.3
+          ],
+          "glideCents": [
+            3
+          ],
+          "glideSec": [
+            0.4
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 70,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n70-p.a13dc8"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n70-mf.d88c9b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n70-f.cbec57"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            -0.2
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 5.85
+    },
+    {
+      "midi": 71,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n71-p.4a630f"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n71-mf.419797"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n71-f.bfc69d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 72,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n72-p.496ce0"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n72-mf.602b9b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.6
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n72-f.6e191e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.3
+          ],
+          "glideCents": [
+            4.5
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.55
+    },
+    {
+      "midi": 73,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n73-p.b32089"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n73-mf.6021b5"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n73-f.c13bf4"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.2
+          ],
+          "glideCents": [
+            4.5
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.97
+    },
+    {
+      "midi": 74,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n74-p.9d7d5a"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.2
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n74-mf.b2a7a9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n74-f.6d7eb0"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.06
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 75,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n75-p.24c4a6"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n75-mf.2aa0d7"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "glideCents": [
+            3
+          ],
+          "glideSec": [
+            0.32
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n75-f.c162e9"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.41
+    },
+    {
+      "midi": 76,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n76-p.07e16f"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n76-mf.c58fa1"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "glideCents": [
+            3
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n76-f.3f2427"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 77,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n77-p.6f369b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n77-mf.ab9b21"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n77-f.c15a2b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.9
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 5.55
+    },
+    {
+      "midi": 78,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n78-p.e74851"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n78-mf.7aba11"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n78-f.a14c26"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.8
+          ],
+          "glideCents": [
+            4
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.05
+    },
+    {
+      "midi": 79,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n79-p.0aac44"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n79-mf.0dfb63"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.2
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n79-f.fc67dc"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            2.5
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.74
+    },
+    {
+      "midi": 80,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n80-p.fc9255"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n80-mf.0deae3"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.2
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n80-f.8413c5"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            0.7
+          ],
+          "glideCents": [
+            4.5
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 81,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n81-p.fde5b2"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n81-mf.1863bf"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n81-f.dc80d4"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 7.24
+    },
+    {
+      "midi": 82,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n82-p.7b7bd4"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.7
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n82-mf.e5d257"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "glideCents": [
+            4
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n82-f.96f1bd"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            1.5
+          ],
+          "glideSec": [
+            0.08
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 6.58
+    },
+    {
+      "midi": 83,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n83-p.dd6256"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.7
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n83-mf.0947db"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.7
+          ],
+          "glideCents": [
+            7
+          ],
+          "glideSec": [
+            0.16
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n83-f.821295"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "glideCents": [
+            2
+          ],
+          "glideSec": [
+            0.25
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 4.93
+    },
+    {
+      "midi": 84,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "n84-p.d5d898"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.8
+          ],
+          "tier": 1
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.75,
+          "files": [
+            "n84-mf.5e5008"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.7
+          ],
+          "glideCents": [
+            5.5
+          ],
+          "glideSec": [
+            0.2
+          ],
+          "tier": 2
+        },
+        {
+          "velLo": 0.75,
+          "velHi": 1,
+          "files": [
+            "n84-f.653053"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.1
+          ],
+          "glideCents": [
+            3.5
+          ],
+          "glideSec": [
+            0.13
+          ],
+          "tier": 3
+        }
+      ],
+      "lengthSec": 5.88
+    }
+  ],
+  "noises": {
+    "pick": [
+      {
+        "file": "pick-1.b3b554",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-2.2ebc58",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-3.b6f085",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-4.8edf51",
+        "gainDb": -20,
+        "tier": 1
+      }
+    ],
+    "dead": [
+      {
+        "file": "dead-1.31b537",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-2.8a8709",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-3.b64048",
+        "gainDb": -12,
+        "tier": 1
+      }
+    ],
+    "release": [
+      {
+        "file": "release-1.84b29a",
+        "gainDb": -28,
+        "tier": 1
+      },
+      {
+        "file": "release-2.9b9ebb",
+        "gainDb": -28,
+        "tier": 1
+      }
+    ],
+    "squeak": [
+      {
+        "file": "squeak-1.2d809c",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-2.97923a",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-3.8b109b",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-4.7dc2cd",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-5.899f33",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-6.783d67",
+        "gainDb": -26,
+        "tier": 1
+      },
+      {
+        "file": "squeak-7.a10a5e",
+        "gainDb": -26,
+        "tier": 1
+      }
+    ],
+    "palm": [
+      {
+        "file": "palm-n40.e55cc7",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 40
+      },
+      {
+        "file": "palm-n41.034572",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 41
+      },
+      {
+        "file": "palm-n42.db4885",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 42
+      },
+      {
+        "file": "palm-n43.d59b25",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 43
+      },
+      {
+        "file": "palm-n44.a13730",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 44
+      },
+      {
+        "file": "palm-n45.812a80",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 45
+      },
+      {
+        "file": "palm-n46.b70c68",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 46
+      },
+      {
+        "file": "palm-n47.036942",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 47
+      },
+      {
+        "file": "palm-n48.b94940",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 48
+      },
+      {
+        "file": "palm-n49.f497ec",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 49
+      },
+      {
+        "file": "palm-n50.d812a7",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 50
+      },
+      {
+        "file": "palm-n51.4185ea",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 51
+      },
+      {
+        "file": "palm-n52.79f4d1",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 52
+      },
+      {
+        "file": "palm-n53.b3b652",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 53
+      },
+      {
+        "file": "palm-n54.b9e9cb",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 54
+      },
+      {
+        "file": "palm-n55.393496",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 55
+      },
+      {
+        "file": "palm-n56.8eeee5",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 56
+      },
+      {
+        "file": "palm-n57.e20fa5",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 57
+      },
+      {
+        "file": "palm-n58.ba7307",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 58
+      },
+      {
+        "file": "palm-n59.ce843f",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 59
+      },
+      {
+        "file": "palm-n60.2b5d6d",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 60
+      },
+      {
+        "file": "palm-n61.6d7cfd",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 61
+      },
+      {
+        "file": "palm-n62.93174a",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 62
+      },
+      {
+        "file": "palm-n63.82eb83",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 63
+      },
+      {
+        "file": "palm-n64.102520",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 64
+      },
+      {
+        "file": "palm-n65.079753",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 65
+      },
+      {
+        "file": "palm-n66.07dfa9",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 66
+      },
+      {
+        "file": "palm-n67.e44825",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 67
+      },
+      {
+        "file": "palm-n68.4b65e4",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 68
+      },
+      {
+        "file": "palm-n69.930f1e",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 69
+      },
+      {
+        "file": "palm-n70.bb161d",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 70
+      },
+      {
+        "file": "palm-n71.9aed3b",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 71
+      },
+      {
+        "file": "palm-n72.377f36",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 72
+      },
+      {
+        "file": "palm-n73.c6a5ce",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 73
+      },
+      {
+        "file": "palm-n74.af414f",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 74
+      },
+      {
+        "file": "palm-n75.6e7b9d",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 75
+      },
+      {
+        "file": "palm-n76.69712d",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 76
+      },
+      {
+        "file": "palm-n77.8945b4",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 77
+      },
+      {
+        "file": "palm-n78.081bac",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 78
+      },
+      {
+        "file": "palm-n79.e20acd",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 79
+      },
+      {
+        "file": "palm-n80.6f2b59",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 80
+      },
+      {
+        "file": "palm-n81.e4ecd9",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 81
+      },
+      {
+        "file": "palm-n82.27d648",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 82
+      },
+      {
+        "file": "palm-n83.7a03ca",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 83
+      },
+      {
+        "file": "palm-n84.499dfe",
+        "gainDb": 0,
+        "tier": 2,
+        "midi": 84
+      }
+    ],
+    "fretmute": [
+      {
+        "file": "fretmute-3-2.376fef",
+        "gainDb": 20,
+        "tier": 2
+      },
+      {
+        "file": "fretmute-3-3.d0a55c",
+        "gainDb": 20,
+        "tier": 2
+      },
+      {
+        "file": "fretmute-3-4.043219",
+        "gainDb": 20,
+        "tier": 2
+      },
+      {
+        "file": "fretmute-3-5.59e599",
+        "gainDb": 20,
+        "tier": 2
+      }
+    ]
+  },
+  "credits": [
+    {
+      "source": "FS Fender Telecaster Electric Guitar Bridge Pickup Direct In (FlameStudios, 2008), dry notes",
+      "author": "Gary Campion (FlameStudios)",
+      "license": "GPL-3.0-or-later (see LICENSE.txt)",
+      "url": "https://web.archive.org/web/2015/http://www.flamestudios.org/free/GigaSamples"
+    },
+    {
+      "source": "Emily (Epiphone Emily the Strange guitar, D. Smolken, 2014), muted strums",
+      "author": "Karoryfer Lecolds",
+      "license": "CC0-1.0",
+      "url": "https://www.kvraudio.com/product/emilyguitar-by-karoryfer"
+    },
+    {
+      "source": "GuitarSet (Taylor steel-string acoustic, mic recordings, 2018), finger squeaks",
+      "author": "Q. Xi, R. Bittner, J. Pauwels, X. Ye, J. P. Bello",
+      "license": "CC-BY-4.0",
+      "url": "https://guitarset.weebly.com/"
+    }
+  ]
+}

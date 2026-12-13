@@ -1,0 +1,286 @@
+{
+  "instrument": "nylon-sf-tyros",
+  "version": "2026-10-28.d132ee",
+  "sampleRate": 48000,
+  "codecs": {
+    "opus": {
+      "ext": ".ogg",
+      "primingSamples": 0
+    },
+    "aac": {
+      "ext": ".m4a",
+      "primingSamples": 1024
+    }
+  },
+  "zones": [
+    {
+      "midi": 40,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n40-f.fc1350"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6
+    },
+    {
+      "midi": 44,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n44-f.9d3c3a"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6
+    },
+    {
+      "midi": 47,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n47-f.2c6d6c"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6
+    },
+    {
+      "midi": 51,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n51-f.8749c7"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6
+    },
+    {
+      "midi": 55,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n55-f.5b7557"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 5.82
+    },
+    {
+      "midi": 58,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n58-f.2d0da3"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6
+    },
+    {
+      "midi": 64,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n64-f.5e0742"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 4.39
+    },
+    {
+      "midi": 66,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n66-f.7eae3f"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 4
+    },
+    {
+      "midi": 69,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n69-f.85aa9d"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 2.95
+    },
+    {
+      "midi": 72,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n72-f.fa18cb"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 3.05
+    },
+    {
+      "midi": 79,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n79-f.a06c90"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "lengthSec": 2
+    }
+  ],
+  "noises": {
+    "pick": [
+      {
+        "file": "pick-1.7e1bb2",
+        "gainDb": -30,
+        "tier": 1
+      },
+      {
+        "file": "pick-2.1984f1",
+        "gainDb": -30,
+        "tier": 1
+      },
+      {
+        "file": "pick-3.17e924",
+        "gainDb": -30,
+        "tier": 1
+      },
+      {
+        "file": "pick-4.a0a14c",
+        "gainDb": -30,
+        "tier": 1
+      }
+    ],
+    "dead": [
+      {
+        "file": "dead-1.df0c65",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-2.23afe9",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-3.9bb757",
+        "gainDb": -12,
+        "tier": 1
+      }
+    ],
+    "release": [
+      {
+        "file": "release-1.f8804d",
+        "gainDb": -30,
+        "tier": 1
+      },
+      {
+        "file": "release-2.e4256c",
+        "gainDb": -30,
+        "tier": 1
+      }
+    ],
+    "squeak": [
+      {
+        "file": "squeak-1.7ea7a8",
+        "gainDb": -22.71,
+        "tier": 1
+      },
+      {
+        "file": "squeak-2.8b97af",
+        "gainDb": -22.84,
+        "tier": 1
+      },
+      {
+        "file": "squeak-3.e73fcf",
+        "gainDb": -22.85,
+        "tier": 1
+      },
+      {
+        "file": "squeak-4.6bf9a0",
+        "gainDb": -22.74,
+        "tier": 1
+      },
+      {
+        "file": "squeak-5.fa0305",
+        "gainDb": -22.82,
+        "tier": 1
+      },
+      {
+        "file": "squeak-6.18a6ec",
+        "gainDb": -22.79,
+        "tier": 1
+      },
+      {
+        "file": "squeak-7.81f54a",
+        "gainDb": -22.79,
+        "tier": 1
+      }
+    ]
+  },
+  "credits": [
+    {
+      "source": "SoundFont \"Acoustic Guitars JNv2.4.sf2\", instrument \"TyrosNylon0\" (evaluation copy)",
+      "author": "Presets by JN; main samples by Keith Smith (SampleSmith)",
+      "license": "Not stated in the font. Not cleared for release: in-app listening tests only.",
+      "url": "https://www.keithsmith.ca/"
+    },
+    {
+      "source": "GuitarSet (Taylor steel-string acoustic, mic recordings, 2018), finger squeaks",
+      "author": "Q. Xi, R. Bittner, J. Pauwels, X. Ye, J. P. Bello",
+      "license": "CC-BY-4.0",
+      "url": "https://guitarset.weebly.com/"
+    }
+  ]
+}

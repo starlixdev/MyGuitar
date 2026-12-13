@@ -1,0 +1,375 @@
+.practice-tools,
+.practice-chord-guide {
+  display: none;
+}
+.practice-shortcut,
+.practice-chord-meaning {
+  display: none;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  :root[data-studio-ui] {
+    scrollbar-gutter: stable;
+  }
+  :root[data-studio-ui] .pads-col #solo-root {
+    width: 100%;
+    min-width: 0;
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo {
+    height: auto;
+    max-width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-row {
+    display: grid;
+    grid-template-columns: 58px repeat(10, minmax(0, 1fr));
+    gap: 4px;
+    height: auto;
+    min-height: 44px;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-row--head {
+    display: grid;
+    min-height: 24px;
+    align-items: center;
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-cap {
+    min-height: 48px;
+    height: auto;
+    padding: 6px 3px;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--gt-rule);
+    border-bottom-width: 2px;
+    border-radius: var(--gt-radius);
+    background: var(--gt-panel);
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-cap .solo-key {
+    position: static;
+    color: var(--gt-muted);
+    font: 400 var(--mg-text-caption)/1 var(--gt-numeric);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-cap .solo-note {
+    color: var(--gt-ink);
+    font: 500 var(--mg-text-body)/1.2 var(--gt-font);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-cap[data-down] {
+    background: var(--gt-accent);
+    border-color: var(--gt-accent-hover);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-cap[data-down] :is(.solo-note, .solo-key) {
+    color: var(--on-accent);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-tips {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    background: var(--gt-panel);
+    border: 1px solid var(--gt-rule);
+    border-radius: var(--gt-radius);
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-tips .app-tip-inner {
+    flex-direction: row;
+    align-items: start;
+  }
+  :root[data-studio-ui] .pads-col #solo-root .solo-tips .app-tip-heading {
+    color: var(--gt-ink);
+  }
+}
+#practice-mobile-entry {
+  display: none;
+}
+:root[data-studio-ui] .workspace-hint:not(.workspace-solo-hint) {
+  display: none;
+}
+:root[data-studio-ui] .practice-tools {
+  display: block;
+  color: var(--studio-ink);
+}
+:root[data-studio-ui] .practice-tools [hidden],
+:root[data-studio-ui] .practice-chord-guide[hidden] {
+  display: none;
+}
+:root[data-studio-ui] .practice-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+:root[data-studio-ui] .practice-view strong {
+  margin-inline-end: auto;
+  font-size: var(--mg-text-control);
+}
+:root[data-studio-ui] .practice-tools :is(button, select, input) {
+  font: inherit;
+  font-size: var(--mg-text-label);
+  color: var(--studio-ink);
+  background: var(--studio-panel);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--gt-radius, 5px);
+  min-height: 40px;
+  padding: 7px 10px;
+}
+:root[data-studio-ui] .practice-tools button {
+  cursor: pointer;
+}
+:root[data-studio-ui] .practice-tools button:hover {
+  background: var(--studio-raised);
+}
+:root[data-studio-ui] .practice-tools p {
+  font-size: var(--mg-text-label);
+  line-height: 1.5;
+  margin: 8px 0;
+  color: var(--studio-muted);
+}
+:root[data-studio-ui] .practice-tools summary {
+  cursor: pointer;
+  min-height: 36px;
+  padding-block: 8px;
+  font-size: var(--mg-text-label);
+}
+:root[data-studio-ui] .practice-tools form {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+:root[data-studio-ui] .practice-tools label {
+  display: grid;
+  gap: 5px;
+  font-size: var(--mg-text-label);
+}
+:root[data-studio-ui] .practice-tools input {
+  width: 80px;
+}
+:root[data-studio-ui] .practice-tools output {
+  font-size: var(--mg-text-control);
+  flex-basis: 100%;
+}
+:root[data-studio-ui] .practice-chord-guide {
+  display: block;
+  max-width: 560px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 12px;
+  font-size: var(--mg-text-label);
+}
+:root[data-studio-ui] .practice-chord-guide summary {
+  cursor: pointer;
+  padding-block: 6px;
+  font-weight: 600;
+}
+:root[data-studio-ui] .practice-chord-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+:root[data-studio-ui] .practice-chord-guide caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root[data-studio-ui] .practice-chord-guide :is(th, td) {
+  text-align: start;
+  padding: 5px 2px;
+}
+:root[data-studio-ui] .practice-chord-guide :is(th, p) {
+  font-size: var(--mg-text-small);
+  line-height: 1.5;
+  color: var(--studio-muted);
+}
+:root[data-studio-ui] .solo-row:not(.solo-row--head)::before {
+  content: attr(data-string-label);
+  font-size: var(--mg-text-small);
+  align-self: center;
+  color: var(--studio-ink);
+}
+:root[data-studio-ui] .solo-row {
+  grid-template-columns: 58px repeat(10, minmax(0, 1fr));
+}
+:root[data-studio-ui] .solo-row--head > span {
+  color: var(--studio-ink);
+  font-size: var(--mg-text-label);
+}
+:root[data-studio-ui] .solo-row--head > span:first-child::before {
+  content: 'Casa';
+}
+:root[data-studio-ui] .solo-cap {
+  min-height: 42px;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  gap: 8px;
+  height: auto;
+  max-height: none;
+  padding: 12px;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-key-row {
+  display: contents;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pads::before {
+  content: 'Escolha um acorde';
+  grid-column: 1 / -1;
+  order: -1;
+  font-size: var(--mg-text-label);
+  padding-bottom: 3px;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pads::after {
+  content: 'Batidas manuais';
+  grid-column: 1 / -1;
+  order: 20;
+  font-size: var(--mg-text-label);
+  padding-top: 6px;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad {
+  display: none;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad[data-practice-role='chord'],
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad[data-practice-role='action'] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 56px;
+  gap: 4px;
+  padding: 8px 4px;
+  order: var(--practice-order, 8);
+  grid-area: auto;
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad[data-practice-role='action'] {
+  order: 21;
+  min-height: 52px;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='C'] {
+  --practice-order: 0;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='D'] {
+  --practice-order: 1;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='E'] {
+  --practice-order: 2;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='G'] {
+  --practice-order: 3;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='A'] {
+  --practice-order: 4;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='Am'] {
+  --practice-order: 5;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='Dm'] {
+  --practice-order: 6;
+}
+:root[data-studio-ui] [data-practice-view='essential'] [data-practice-chord='Em'] {
+  --practice-order: 7;
+}
+:root[data-studio-ui]
+  [data-practice-view='essential']
+  #pads
+  .gs-pad[data-practice-role='action']
+  .gs-pad-name {
+  display: none;
+}
+:root[data-studio-ui]
+  [data-practice-view='essential']
+  #pads
+  .gs-pad[data-practice-role='action']::before {
+  content: attr(data-practice-action);
+  font-size: var(--mg-text-label);
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad .practice-shortcut {
+  display: block;
+  font-size: var(--mg-text-caption);
+  color: var(--studio-muted);
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pad.is-pressed .practice-shortcut {
+  color: inherit;
+}
+:root[data-studio-ui]
+  [data-practice-view='essential']
+  #pads
+  .gs-pad
+  .practice-chord-meaning:not([hidden]) {
+  display: block;
+  font: 400 var(--mg-text-small)/1.25 var(--gt-font, var(--font-ui));
+}
+:root[data-studio-ui] [data-practice-view='essential'] #pads :is(.gs-pad-key, .gs-pad-sub) {
+  display: none;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui] #practice-mobile-entry {
+    display: block;
+    position: fixed;
+    top: 180px;
+    left: 6px;
+    max-width: 116px;
+    min-height: 44px;
+    z-index: 70;
+    padding: 7px 10px;
+    border: 1px solid var(--studio-line);
+    border-radius: var(--gt-radius, 5px);
+    color: var(--studio-ink);
+    background: var(--studio-panel);
+    font: 600 var(--mg-text-small)/1.3 var(--font-ui);
+  }
+  :root[data-studio-ui] #practice-mobile-dialog {
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 14px;
+    box-sizing: border-box;
+    overflow: auto;
+    border: 1px solid var(--studio-line);
+    border-radius: 8px;
+    background: var(--studio-panel);
+    color: var(--studio-ink);
+  }
+  :root[data-studio-ui] #practice-mobile-dialog::backdrop {
+    background: #0008;
+  }
+  :root[data-studio-ui] #practice-mobile-dialog > button {
+    min-height: 44px;
+    font: inherit;
+    color: var(--studio-ink);
+    background: var(--studio-raised);
+    border: 1px solid var(--studio-line);
+    border-radius: var(--gt-radius, 5px);
+    padding: 8px 12px;
+  }
+  :root[data-studio-ui] .practice-tools {
+    padding: 8px 12px;
+  }
+  :root[data-studio-ui] .practice-view {
+    gap: 8px;
+  }
+  :root[data-studio-ui] .practice-view button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+  :root[data-studio-ui] .practice-view strong {
+    flex-basis: 100%;
+  }
+  :root[data-studio-ui] [data-practice-view='essential'] #pads .gs-pads {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-studio-ui] .practice-tools :is(select, input) {
+    min-height: 44px;
+  }
+}

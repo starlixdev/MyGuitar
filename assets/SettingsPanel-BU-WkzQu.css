@@ -1,0 +1,341 @@
+#ui-layer > #panel-settings {
+  --set-card: color-mix(in srgb, var(--raised) 42%, var(--surface));
+  --set-divider: color-mix(in srgb, var(--line) 60%, var(--surface));
+  left: auto;
+  right: 20px;
+  top: calc(var(--topbar-h) + 12px);
+  width: min(380px, 100vw - 32px);
+  height: auto;
+  max-height: min(760px, calc(100svh - var(--topbar-h) - 28px));
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 14px;
+  animation: 0.2s ease-out both settings-drawer-in;
+  bottom: auto;
+  translate: none;
+  box-shadow:
+    -18px 0 36px -10px #000000bf,
+    0 20px 64px #0008;
+}
+#ui-layer > #panel-settings[data-side='left'] {
+  left: var(--sheet-left);
+  max-width: calc(100vw - var(--sheet-left) - 16px);
+  animation-name: settings-drawer-in-left;
+  right: auto;
+  box-shadow:
+    18px 0 36px -10px #000000bf,
+    0 20px 64px #0008;
+}
+#ui-layer > #panel-settings[data-side='right'] {
+  right: var(--sheet-right);
+  max-width: calc(100vw - var(--sheet-right) - 16px);
+  left: auto;
+}
+#ui-layer > #panel-settings[data-side] {
+  top: var(--sheet-top, calc(var(--topbar-h) + 12px));
+  max-height: min(760px, calc(100svh - var(--sheet-top, calc(var(--topbar-h) + 12px)) - 16px));
+}
+@keyframes settings-drawer-in-left {
+  0% {
+    opacity: 0;
+    transform: translate(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+#ui-layer > #panel-settings .sheet-head {
+  flex-shrink: 0;
+  min-height: 50px;
+  margin: 0 16px;
+  padding: 4px 0;
+}
+#ui-layer > #panel-settings .sheet-title {
+  font-size: 18px;
+}
+#ui-layer > #panel-settings .sheet-close {
+  width: 34px;
+  min-height: 34px;
+  padding: 4px;
+}
+#ui-layer > #panel-settings .sheet-body {
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+}
+#ui-layer #panel-settings .set-body {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 14px 16px 18px;
+  display: flex;
+  overflow: auto;
+}
+#ui-layer #panel-settings .set-group {
+  border: 0;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+#panel-settings .set-group h3 {
+  letter-spacing: 1.4px;
+  margin: 0 0 8px 15px;
+  font-size: 11px;
+}
+#panel-settings .set-card {
+  background: var(--set-divider);
+  border: 1px solid var(--set-divider);
+  border-radius: 12px;
+  gap: 1px;
+  display: grid;
+  overflow: hidden;
+}
+#panel-settings .set-card > * {
+  background: var(--set-card);
+  min-width: 0;
+  margin: 0;
+}
+#panel-settings .set-card > .set-cplx {
+  display: none;
+}
+#panel-settings .set-row {
+  min-height: 48px;
+  color: var(--ink);
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 6px 12px 6px 14px;
+  font-size: 14px;
+}
+#panel-settings .set-row > span:first-child {
+  flex: none;
+}
+#panel-settings .set-row .sel {
+  background-color: var(--surface);
+  max-width: min(220px, 68%);
+  height: 34px;
+  padding-inline-start: 10px;
+  font-size: 13px;
+}
+#panel-settings .set-row > .sel {
+  min-width: 128px;
+}
+#panel-settings .set-row .seg {
+  background: var(--surface);
+}
+#panel-settings .set-row .btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+#panel-settings .set-row .seg--sm button {
+  min-width: 52px;
+}
+#panel-settings .set-tune {
+  direction: ltr;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding-block: 2px 12px;
+  display: grid;
+}
+#panel-settings .set-tune label {
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  display: grid;
+}
+#panel-settings .set-tune span {
+  color: var(--muted);
+  font-size: 11px;
+}
+#panel-settings .set-tune .sel {
+  text-align: center;
+  text-align-last: center;
+  background-position: right 5px center;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding-inline: 6px 14px;
+}
+#panel-settings .set-note {
+  text-wrap: pretty;
+  padding: 10px 14px;
+  line-height: 1.45;
+}
+#panel-settings .set-account {
+  gap: 12px;
+  padding: 14px;
+  display: grid;
+}
+#panel-settings .set-account-preview {
+  border-block-end: 1px solid var(--set-divider);
+  align-items: center;
+  gap: 12px;
+  padding-block-end: 10px;
+  display: flex;
+}
+#panel-settings .set-account-preview picture {
+  flex: 0 0 min(29%, 92px);
+}
+#panel-settings .set-account-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#panel-settings .set-account-preview > div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#panel-settings .set-account-preview strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+#panel-settings .set-account-details {
+  color: var(--muted);
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: 13px;
+  display: flex;
+}
+#panel-settings .set-account-details span + span {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 8px;
+}
+#panel-settings .set-account p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#panel-settings .set-account-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  display: flex;
+}
+#panel-settings .set-account-actions button {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+}
+#panel-settings .set-account-actions .btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #1c1915);
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+  display: inline-flex;
+}
+#panel-settings .set-account-actions .btn--primary[data-complete] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  cursor: default;
+  filter: none;
+}
+#panel-settings .set-account-actions .btn--primary:disabled {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+#panel-settings .set-account-actions [data-complete] svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex: none;
+}
+#panel-settings .set-account-error {
+  color: var(--danger, #ffafa1);
+  font-size: 13px;
+}
+#panel-settings .set-account-error:empty {
+  display: none;
+}
+#panel-settings .set-card {
+  container: set-card/inline-size;
+}
+@container set-card (width<=300px) {
+  #panel-settings .set-row:has(> .sel) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 10px 12px;
+    display: grid;
+  }
+  #panel-settings .set-row > .sel {
+    width: 100%;
+    max-width: none;
+  }
+  #panel-settings .set-tune {
+    gap: 4px;
+  }
+  #panel-settings .set-tune .sel {
+    background-position: right 3px center;
+    background-size: 8px 5px;
+    padding-inline: 3px 11px;
+  }
+}
+#panel-settings .switch {
+  border-radius: 0;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 12px 10px 14px;
+}
+#panel-settings .switch:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--raised) 70%, var(--surface));
+}
+#panel-settings .switch:focus-visible {
+  outline-offset: -3px;
+}
+#panel-settings .switch-label {
+  color: var(--ink);
+  font-size: 14px;
+}
+#panel-settings .switch-help {
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+#panel-settings .set-cplx > .switch {
+  flex: 1;
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 550px) {
+  #panel-settings .set-card > .set-cplx {
+    display: flex;
+  }
+}
+@keyframes settings-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translate(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+@media (max-width: 700px), (orientation: landscape) and (max-height: 550px) {
+  #ui-layer > #panel-settings {
+    right: 8px;
+    top: calc(env(safe-area-inset-top) + 8px);
+    bottom: calc(var(--sheet-bottom, 0px) + 8px);
+    width: min(380px, 100vw - 16px);
+    height: auto;
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ui-layer > #panel-settings {
+    animation: none;
+  }
+}

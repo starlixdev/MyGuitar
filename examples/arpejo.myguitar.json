@@ -1,0 +1,611 @@
+{
+  "format": "myguitar-score",
+  "version": 1,
+  "title": "Arpejo em Dó",
+  "artist": "MyGuitar · composição de demonstração",
+  "ticksPerQuarter": 480,
+  "duration": 15360,
+  "tuning": [
+    40,
+    45,
+    50,
+    55,
+    59,
+    64
+  ],
+  "capo": 0,
+  "meter": [
+    4,
+    4
+  ],
+  "tempos": [
+    {
+      "tick": 0,
+      "bpm": 80
+    }
+  ],
+  "chords": [
+    {
+      "id": "C",
+      "name": "C",
+      "frets": [
+        null,
+        3,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "Am",
+      "name": "Am",
+      "frets": [
+        null,
+        0,
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "F",
+      "name": "F",
+      "frets": [
+        null,
+        null,
+        3,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "G",
+      "name": "G",
+      "frets": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        3
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Primeira passagem",
+      "start": 0,
+      "end": 7680
+    },
+    {
+      "name": "Segunda passagem",
+      "start": 7680,
+      "end": 15360
+    }
+  ],
+  "events": [
+    {
+      "type": "note",
+      "tick": 0,
+      "duration": 480,
+      "string": 5,
+      "fret": 3,
+      "finger": "p",
+      "label": "C"
+    },
+    {
+      "type": "note",
+      "tick": 240,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 480,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 720,
+      "duration": 480,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 960,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 1200,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 1440,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 1680,
+      "duration": 240,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 1920,
+      "duration": 480,
+      "string": 5,
+      "fret": 0,
+      "finger": "p",
+      "label": "Am"
+    },
+    {
+      "type": "note",
+      "tick": 2160,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 2400,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 2640,
+      "duration": 480,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 2880,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 3120,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 3360,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 3600,
+      "duration": 240,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 3840,
+      "duration": 480,
+      "string": 4,
+      "fret": 3,
+      "finger": "p",
+      "label": "F"
+    },
+    {
+      "type": "note",
+      "tick": 4080,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 4320,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 4560,
+      "duration": 480,
+      "string": 1,
+      "fret": 1,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 4800,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 5040,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 5280,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 5520,
+      "duration": 240,
+      "string": 1,
+      "fret": 1,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 5760,
+      "duration": 480,
+      "string": 6,
+      "fret": 3,
+      "finger": "p",
+      "label": "G"
+    },
+    {
+      "type": "note",
+      "tick": 6000,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 6240,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 6480,
+      "duration": 480,
+      "string": 1,
+      "fret": 3,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 6720,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 6960,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 7200,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 7440,
+      "duration": 240,
+      "string": 1,
+      "fret": 3,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 7680,
+      "duration": 480,
+      "string": 5,
+      "fret": 3,
+      "finger": "p",
+      "label": "C"
+    },
+    {
+      "type": "note",
+      "tick": 7920,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 8160,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 8400,
+      "duration": 480,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 8640,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 8880,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 9120,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 9360,
+      "duration": 240,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 9600,
+      "duration": 480,
+      "string": 5,
+      "fret": 0,
+      "finger": "p",
+      "label": "Am"
+    },
+    {
+      "type": "note",
+      "tick": 9840,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 10080,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 10320,
+      "duration": 480,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 10560,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 10800,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 11040,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 11280,
+      "duration": 240,
+      "string": 1,
+      "fret": 0,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 11520,
+      "duration": 480,
+      "string": 4,
+      "fret": 3,
+      "finger": "p",
+      "label": "F"
+    },
+    {
+      "type": "note",
+      "tick": 11760,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 12000,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 12240,
+      "duration": 480,
+      "string": 1,
+      "fret": 1,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 12480,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 12720,
+      "duration": 480,
+      "string": 3,
+      "fret": 2,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 12960,
+      "duration": 480,
+      "string": 2,
+      "fret": 1,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 13200,
+      "duration": 240,
+      "string": 1,
+      "fret": 1,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 13440,
+      "duration": 480,
+      "string": 6,
+      "fret": 3,
+      "finger": "p",
+      "label": "G"
+    },
+    {
+      "type": "note",
+      "tick": 13680,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 13920,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 14160,
+      "duration": 480,
+      "string": 1,
+      "fret": 3,
+      "finger": "a"
+    },
+    {
+      "type": "note",
+      "tick": 14400,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 14640,
+      "duration": 480,
+      "string": 3,
+      "fret": 0,
+      "finger": "i"
+    },
+    {
+      "type": "note",
+      "tick": 14880,
+      "duration": 480,
+      "string": 2,
+      "fret": 0,
+      "finger": "m"
+    },
+    {
+      "type": "note",
+      "tick": 15120,
+      "duration": 240,
+      "string": 1,
+      "fret": 3,
+      "finger": "a"
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+/* A reading sheet above an independent practice bench. No audio/timing geometry changes. */
+#music-player[data-reading-ui] .score-reading-layout {
+  display: block;
+}
+#music-player[data-reading-ui] .score-sheet {
+  width: 100%;
+  padding: 22px 24px 16px;
+  box-shadow: none;
+  border-bottom: 0;
+}
+#music-player[data-reading-ui] .score-sheet-heading {
+  align-items: center;
+}
+#music-player[data-reading-ui] .score-sheet-heading h3 {
+  font-size: 20px;
+}
+#music-player[data-reading-ui] .score-tab-context {
+  gap: 14px 24px;
+  margin: 16px 0 10px;
+}
+#music-player[data-reading-ui] .score-tab-context label {
+  font-size: 14px;
+}
+#music-player[data-reading-ui] .score-tab-context > label:first-child {
+  font-weight: 500;
+}
+#music-player[data-reading-ui] .score-follow {
+  margin-left: auto;
+}
+#music-player[data-reading-ui] .score-tab-size {
+  margin-left: 0;
+  position: relative;
+}
+#music-player[data-reading-ui] .score-tab-size > summary {
+  padding: 9px 0 9px 8px;
+  font-size: 14px;
+}
+#music-player[data-reading-ui] .score-reading-options {
+  position: fixed;
+  z-index: 20;
+  right: auto;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  width: min(280px, calc(100vw - 48px));
+  padding: 16px;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  box-shadow: 0 5px 16px #172d4314;
+}
+#music-player[data-reading-ui] .score-tab-size[open] .score-reading-options label {
+  position: static;
+  min-inline-size: 0;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+}
+#music-player[data-reading-ui] .score-tab-size[open] .score-reading-options label:first-child {
+  display: grid;
+  gap: 8px;
+}
+#music-player[data-reading-ui] .score-reading-options label:last-child {
+  margin-bottom: 0;
+}
+#music-player[data-reading-ui] .score-reading-options input[type='range'] {
+  width: 100%;
+}
+#music-player[data-reading-ui] .score-tab-head {
+  align-items: center;
+  margin: 0 0 4px;
+  min-height: 38px;
+}
+#music-player[data-reading-ui] [data-tab-page-label] {
+  color: var(--mg-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#music-player[data-reading-ui] .score-tab-pages {
+  gap: 4px;
+}
+#music-player[data-reading-ui] .score-tab-pages button {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-color: transparent;
+  background: transparent;
+  min-height: 34px;
+}
+#music-player[data-reading-ui] .score-tab-pages button:not(:disabled):hover {
+  background: var(--mg-blue-soft);
+}
+#music-player[data-reading-ui] .score-tab thead th {
+  height: 50px;
+  vertical-align: bottom;
+}
+#music-player[data-reading-ui] .score-tab thead button {
+  width: 100%;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--mg-secondary);
+  font-size: 11px;
+}
+#music-player[data-reading-ui] .tab-bar-number {
+  display: block;
+  height: 20px;
+  font: 600 13px/20px var(--mg-font);
+  color: var(--mg-ink);
+  align-self: start;
+  padding-left: 7px;
+}
+#music-player[data-reading-ui] .tab-beat {
+  display: block;
+  height: 23px;
+  line-height: 23px;
+}
+#music-player[data-reading-ui] .tab-beat[data-subdivision] {
+  width: 1px;
+  height: 5px;
+  margin-bottom: 9px;
+  background: var(--mg-rule);
+}
+#music-player[data-reading-ui] .tab-precise {
+  display: none;
+  font-variant-numeric: tabular-nums;
+  height: 23px;
+  line-height: 23px;
+}
+#music-player[data-reading-ui][data-show-precise] .tab-beat {
+  display: none;
+}
+#music-player[data-reading-ui][data-show-precise] .tab-precise {
+  display: block;
+}
+#music-player[data-reading-ui] .tab-ruler-label {
+  font: 500 11px/20px var(--mg-font);
+}
+#music-player[data-reading-ui] .score-tab thead th:first-child {
+  padding-bottom: 3px;
+  vertical-align: top;
+}
+#music-player[data-reading-ui] .score-tab thead th:first-child small {
+  font: 400 11px/23px var(--mg-font);
+  margin-top: 4px;
+}
+#music-player[data-reading-ui] .score-tab tbody td {
+  height: 34px;
+}
+#music-player[data-reading-ui] .score-tab :is(tbody td, thead th)[data-measure-start] {
+  border-left: 1px solid #a4b4c3;
+}
+#music-player[data-reading-ui] .score-tab tbody button {
+  font-size: 14px;
+  min-height: 26px;
+}
+#music-player[data-reading-ui] .score-tab tbody button[data-technique-label]::after {
+  content: attr(data-technique-label);
+  font: 500 11px/1 var(--mg-font);
+  white-space: nowrap;
+}
+#music-player[data-reading-ui]
+  .score-tab
+  tbody
+  button[data-note-state='attack'][data-technique-label]::after {
+  color: inherit;
+}
+#music-player[data-reading-ui] .score-tab tfoot th {
+  font: 400 11px var(--mg-font);
+}
+#music-player[data-reading-ui] .score-tab tfoot td {
+  height: 29px;
+}
+#music-player[data-reading-ui] .score-tab tfoot button.tab-event-detail {
+  color: var(--mg-secondary);
+  text-decoration: none;
+  font: 400 12px/1.3 var(--mg-font);
+  min-height: 28px;
+  padding: 3px 2px;
+}
+#music-player[data-reading-ui] .score-tab tfoot button.tab-event-detail:hover,
+#music-player[data-reading-ui] .score-tab tfoot button.tab-event-detail:focus-visible {
+  color: var(--mg-blue);
+  background: var(--mg-blue-soft);
+}
+#music-player[data-reading-ui]:not([data-show-durations]) [data-tab-annotation='duration'],
+#music-player[data-reading-ui]:not([data-show-indications]) [data-tab-annotation='indication'] {
+  display: none;
+}
+#music-player[data-reading-ui] .score-selection-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border: 0;
+}
+#music-player[data-reading-ui] .score-selection-bar button {
+  min-height: 36px;
+  font-size: 13px;
+}
+#music-player[data-reading-ui] [data-selection-label] {
+  font-size: 13px;
+}
+#music-player[data-reading-ui] .score-workspace {
+  display: block;
+  margin: 30px 0 12px;
+  border: 0;
+}
+#music-player[data-reading-ui] .score-workspace-nav {
+  padding: 0;
+  border-bottom: 0;
+}
+#music-player[data-reading-ui] .score-tools-label {
+  display: none;
+}
+#music-player[data-reading-ui] [role='tablist'] {
+  gap: 20px;
+}
+#music-player[data-reading-ui] [role='tab'] {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--mg-secondary);
+  font-size: 15px;
+  min-height: 44px;
+  padding: 9px 0;
+}
+#music-player[data-reading-ui] [role='tab'][aria-selected='true'] {
+  background: transparent;
+  color: var(--mg-ink);
+  border-bottom-color: var(--mg-blue);
+  font-weight: 600;
+}
+#music-player[data-reading-ui] [role='tab']:hover {
+  color: var(--mg-blue);
+}
+#music-player[data-reading-ui] [role='tab'][data-recording] {
+  color: #a23b31;
+}
+#music-player[data-reading-ui] .score-tool-surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  margin: 0;
+  padding: 16px 0 12px;
+  background: transparent;
+  border: 0;
+  scroll-margin-top: 12px;
+}
+#music-player[data-reading-ui] .score-tool-heading {
+  grid-column: 1;
+  align-items: center;
+  gap: 12px;
+}
+#music-player[data-reading-ui] .score-tool-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+#music-player[data-reading-ui] .score-tool-range-label {
+  font-size: 12px;
+  color: var(--mg-secondary);
+}
+#music-player[data-reading-ui] .score-tool-heading output {
+  font-size: 13px;
+  color: var(--mg-ink);
+}
+#music-player[data-reading-ui] [data-tool-close] {
+  margin-left: auto;
+  max-width: none;
+  font-size: 13px;
+  padding: 5px 8px;
+}
+#music-player[data-reading-ui] .workspace-transport {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#music-player[data-reading-ui] .workspace-transport label {
+  margin: 0;
+}
+#music-player[data-reading-ui] .workspace-transport button {
+  margin: 0;
+}
+#music-player[data-reading-ui] [data-work-loop] {
+  border-color: transparent;
+}
+#music-player[data-reading-ui] [role='tabpanel'] {
+  grid-column: 1/-1;
+  padding: 24px 0 0;
+  outline-offset: 3px;
+}
+#music-player[data-reading-ui] [data-back-to-score] {
+  grid-column: 1/-1;
+  width: fit-content;
+}
+#music-player[data-reading-ui] .score-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px 56px;
+}
+#music-player[data-reading-ui] .score-practice h4 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+#music-player[data-reading-ui] .practice-setup {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(120px, 0.65fr);
+  gap: 18px 24px;
+}
+#music-player[data-reading-ui] .practice-setup > label:first-child {
+  grid-column: 1/-1;
+  max-width: 540px;
+}
+#music-player[data-reading-ui] .practice-rate {
+  margin: 0;
+}
+#music-player[data-reading-ui] .practice-rate input {
+  width: 85px;
+}
+#music-player[data-reading-ui] [data-practice-tempo] {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mg-secondary);
+}
+#music-player[data-reading-ui] .practice-settings {
+  padding-left: 32px;
+  border-left: 1px solid var(--mg-rule);
+}
+#music-player[data-reading-ui] .practice-entry {
+  max-width: 300px;
+  margin-bottom: 20px;
+}
+#music-player[data-reading-ui] [data-speed-summary] {
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+#music-player[data-reading-ui] .practice-actions button {
+  min-height: 40px;
+}
+#music-player[data-reading-ui] .practice-actions [data-repeat-selection] {
+  background: var(--mg-blue);
+  border-color: var(--mg-blue);
+  color: white;
+}
+#music-player[data-reading-ui] .practice-actions [data-play-selection] {
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  border-color: var(--mg-rule);
+}
+#music-player[data-reading-ui] [data-playback-scope] {
+  font-size: 13px;
+}
+#music-player[data-reading-ui] .practice-trainer {
+  margin-top: 22px;
+}
+#music-player[data-reading-ui] .trainer-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#music-player[data-reading-ui] .play-along-setting {
+  display: flex;
+  gap: 12px 20px;
+  align-items: baseline;
+  padding-bottom: 18px;
+  margin-bottom: 0;
+}
+#music-player[data-reading-ui] .play-along-setting p {
+  margin: 0;
+  font-size: 13px;
+}
+#music-player[data-reading-ui] .score-mixer {
+  max-width: 1120px;
+}
+#music-player[data-reading-ui] .score-mixer .track-row {
+  grid-template-columns: minmax(180px, 1fr) minmax(160px, 260px) auto auto;
+  gap: 16px 24px;
+  padding: 16px 0;
+}
+#music-player[data-reading-ui] .track-identity {
+  grid-column: 1;
+}
+#music-player[data-reading-ui] .track-reading {
+  display: inline;
+  margin-left: 10px;
+  color: var(--mg-blue);
+  font-size: 12px;
+  font-weight: 400;
+}
+#music-player[data-reading-ui] .track-volume {
+  grid-column: 2;
+}
+#music-player[data-reading-ui] .track-switches {
+  grid-column: 3;
+}
+#music-player[data-reading-ui] .track-volume output {
+  font-family: var(--mg-font);
+  font-variant-numeric: tabular-nums;
+}
+#music-player[data-reading-ui] .track-switches button {
+  min-height: 36px;
+  border-color: transparent;
+  background: var(--mg-recess);
+}
+#music-player[data-reading-ui] .track-switches button[aria-pressed='true'] {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+#music-player[data-reading-ui] .panel-note {
+  max-width: 85ch;
+  font-size: 13px;
+}
+#music-player[data-reading-ui] .reference-choose {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+#music-player[data-reading-ui] .reference-choose p {
+  margin: 0;
+  font-size: 13px;
+}
+#music-player[data-reading-ui] .reference-file {
+  min-height: 40px;
+  align-items: center;
+}
+#music-player[data-reading-ui] [data-ref-loaded] {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.2fr) minmax(250px, 1fr);
+  column-gap: 36px;
+  margin-top: 20px;
+}
+#music-player[data-reading-ui] .reference-media {
+  grid-column: 1;
+  grid-row: 1/4;
+}
+#music-player[data-reading-ui] .reference-media video {
+  max-height: 300px;
+}
+#music-player[data-reading-ui] .reference-playback {
+  display: block;
+  grid-column: 2;
+  margin: 0;
+}
+#music-player[data-reading-ui] .reference-volume {
+  margin-top: 16px;
+}
+#music-player[data-reading-ui] :is(.reference-sync, .reference-volume) output {
+  font-family: var(--mg-font);
+  font-variant-numeric: tabular-nums;
+}
+#music-player[data-reading-ui] .reference-sync {
+  grid-column: 2;
+  margin: 16px 0;
+  padding: 12px 0;
+}
+#music-player[data-reading-ui] [data-ref-mark] {
+  width: auto;
+  margin: 0;
+}
+#music-player[data-reading-ui] .reference-markers {
+  grid-column: 2;
+  margin: 0;
+}
+#music-player[data-reading-ui] .reference-transcription {
+  grid-column: 1/-1;
+  margin-top: 24px;
+}
+#music-player[data-reading-ui] .transcription-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#music-player[data-reading-ui] .transcription-fields label:nth-child(n + 3) {
+  grid-column: auto;
+}
+#music-player[data-reading-ui] .score-recording {
+  max-width: 760px;
+}
+#music-player[data-reading-ui] .score-recording legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#music-player[data-reading-ui] .score-recording label {
+  max-width: 480px;
+  font-size: 14px;
+}
+#music-player[data-reading-ui] [data-record-start] {
+  background: var(--mg-blue);
+  border-color: var(--mg-blue);
+  color: white;
+}
+#music-player[data-reading-ui] [data-record-status] {
+  font-size: 13px;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  #music-player[data-reading-ui] .score-practice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #music-player[data-reading-ui] .practice-settings {
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--mg-rule);
+  }
+  #music-player[data-reading-ui] .score-mixer .track-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+  }
+  #music-player[data-reading-ui] .track-identity {
+    grid-column: 1/-1;
+  }
+  #music-player[data-reading-ui] .track-volume {
+    grid-column: 1;
+  }
+  #music-player[data-reading-ui] .track-switches {
+    grid-column: 2;
+  }
+  #music-player[data-reading-ui] [data-ref-loaded] {
+    display: block;
+  }
+  #music-player[data-reading-ui] .reference-playback {
+    margin-top: 16px;
+  }
+  #music-player[data-reading-ui] .transcription-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  #music-player[data-reading-ui] .score-sheet {
+    padding: 16px 10px 12px;
+  }
+  #music-player[data-reading-ui] .score-sheet-heading {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #music-player[data-reading-ui] .score-note-legend {
+    font-size: 11px;
+    gap: 10px;
+  }
+  #music-player[data-reading-ui] .score-tab-context {
+    gap: 6px 14px;
+  }
+  #music-player[data-reading-ui] .score-tab-context > label:first-child {
+    width: 100%;
+  }
+  #music-player[data-reading-ui] .score-follow {
+    margin-left: 0;
+  }
+  #music-player[data-reading-ui] .score-tab-size {
+    margin-left: auto;
+  }
+  #music-player[data-reading-ui] .score-tab-head {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  #music-player[data-reading-ui] [data-tab-page-label] {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  #music-player[data-reading-ui] .score-tab-pages {
+    width: auto;
+    margin-left: auto;
+  }
+  #music-player[data-reading-ui] .score-tab-pages button {
+    padding: 6px 5px !important;
+    font-size: 11px !important;
+  }
+  #music-player[data-reading-ui] .score-workspace {
+    margin-top: 22px;
+  }
+  #music-player[data-reading-ui] [role='tablist'] {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.1fr 1.2fr 0.8fr;
+    gap: 4px;
+  }
+  #music-player[data-reading-ui] [role='tab'] {
+    font-size: 13px;
+    padding: 10px 2px;
+  }
+  #music-player[data-reading-ui] .score-tool-surface {
+    display: block;
+    padding-top: 12px;
+  }
+  #music-player[data-reading-ui] .workspace-transport {
+    margin-top: 12px;
+    display: flex;
+  }
+  #music-player[data-reading-ui] .workspace-transport label {
+    font-size: 12px;
+  }
+  #music-player[data-reading-ui] .score-tool-range-label {
+    display: none;
+  }
+  #music-player[data-reading-ui] [role='tabpanel'] {
+    padding-top: 20px;
+  }
+  #music-player[data-reading-ui] .practice-setup {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 0.75fr);
+    gap: 14px;
+  }
+  #music-player[data-reading-ui] .score-tab tbody td {
+    height: 36px;
+  }
+  #music-player[data-reading-ui] .score-selection-bar {
+    gap: 6px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #music-player[data-reading-ui] .score-workspace {
+    scroll-behavior: auto;
+  }
+}

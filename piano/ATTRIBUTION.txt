@@ -1,0 +1,12 @@
+Salamander Grand Piano — Yamaha C5, Alexander Holm.
+Sample source: https://github.com/Tonejs/audio/tree/master/salamander
+Distribution: https://tonejs.github.io/audio/salamander/
+Original README: SALAMANDER-README.txt (included unchanged).
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+MyGuitar redistributes 21 MP3 note samples, C2–C7 in minor thirds, unchanged.
+Playback transposes neighbouring samples by up to one semitone and adds an
+attack/release envelope and gain control. One recorded dynamic layer is used;
+this is not a complete reproduction of the original multi-layer library.
+No Tone.js, smplr, Qwerty Hancock or Musicca code is included in this feature.

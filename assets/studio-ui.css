@@ -1,0 +1,1034 @@
+@import url('./design-tokens.css');
+:root[data-studio-ui] {
+  --bg: var(--gt-paper);
+  --surface: var(--gt-panel);
+  --raised: var(--gt-well);
+  --ink: var(--gt-ink);
+  --muted: var(--gt-muted);
+  --line: var(--gt-rule);
+  --accent: var(--gt-accent);
+  --on-accent: #fff9ee;
+  --font-ui: var(--gt-font);
+  --studio-panel: var(--gt-panel);
+  --studio-raised: var(--gt-well);
+  --studio-ink: var(--gt-ink);
+  --studio-muted: var(--gt-muted);
+  --studio-line: var(--gt-rule);
+  --studio-accent: var(--gt-accent);
+  color-scheme: light;
+}
+:root[data-studio-ui] body {
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+}
+:root[data-studio-ui] :is(button, a, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--gt-focus);
+  outline-offset: 3px;
+}
+:root[data-studio-ui] :is(button, summary) {
+  transition:
+    background-color var(--gt-control-motion) ease,
+    color var(--gt-control-motion) ease,
+    border-color var(--gt-control-motion) ease;
+}
+.identity-actions,
+.performance-caption,
+.workspace-summary {
+  display: none;
+}
+:root[data-studio-ui] [hidden] {
+  display: none !important;
+}
+.workspace-menu-label {
+  font: 500 var(--mg-text-label)/1.2 var(--gt-font);
+}
+
+@media (min-width: 768px) and (min-height: 551px) {
+  :root[data-studio-ui] {
+    --topbar-h: 64px;
+  }
+  :root[data-studio-ui] .topbar {
+    height: 64px;
+    min-height: 64px;
+    padding: 0 24px;
+    gap: 28px;
+    background: var(--gt-panel);
+    border-bottom: 1px solid var(--gt-rule);
+    display: flex;
+    align-items: center;
+  }
+  :root[data-studio-ui] .topbar .brand {
+    zoom: 1;
+    flex: 0 0 148px;
+  }
+  :root[data-studio-ui] .topbar .brand-art {
+    --logo-w: 148px;
+    filter: brightness(0);
+    opacity: 0.85;
+  }
+  :root[data-studio-ui] .brand-title,
+  :root[data-studio-ui] #topbar-root {
+    display: none;
+  }
+  :root[data-studio-ui] #studio-root {
+    zoom: 1;
+    flex: 1;
+    min-width: 0;
+  }
+  :root[data-studio-ui] .studio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
+  :root[data-studio-ui] .studio-selectors {
+    display: flex;
+    justify-content: start;
+    max-width: 650px;
+    flex: 1;
+    min-width: 0;
+  }
+  :root[data-studio-ui] .studio-instruments {
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 620px;
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards {
+    background: none;
+    border: 0;
+    display: flex;
+    gap: 3px;
+    width: 100%;
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards button {
+    height: 58px;
+    min-height: 58px;
+    padding: 6px 9px;
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--gt-muted);
+    grid-template-rows: 20px 21px;
+    font: 500 var(--mg-text-label)/1.1 var(--gt-font);
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards picture {
+    width: 80px;
+    max-width: 100%;
+    height: 21px;
+    opacity: 0.8;
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards button:hover {
+    color: var(--gt-ink);
+    background: var(--gt-paper);
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards button[aria-checked='true'] {
+    color: var(--gt-accent);
+    background: var(--gt-accent-soft);
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards button[aria-checked='true']::after {
+    background: var(--gt-accent);
+    width: 100%;
+    left: 0;
+    height: 2px;
+    bottom: 0;
+  }
+  :root[data-studio-ui] .studio-selectors .studio-mode {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  :root[data-studio-ui] #studio-root .main-menu > summary {
+    min-height: 40px;
+    width: auto;
+    padding: 8px 10px;
+    gap: 6px;
+    background: none;
+    color: var(--gt-ink);
+    border: 0;
+    border-radius: var(--gt-radius);
+  }
+  :root[data-studio-ui] .main-menu > summary svg {
+    width: 15px;
+  }
+  :root[data-studio-ui] .identity-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  :root[data-studio-ui] .identity-actions button,
+  :root[data-studio-ui] .identity-actions #codex-control-entry {
+    position: static;
+    inset: auto;
+    padding: 10px 12px;
+    min-height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--gt-ink);
+    border-radius: var(--gt-radius);
+    box-shadow: none;
+    font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+    cursor: pointer;
+  }
+  :root[data-studio-ui] .identity-actions button:hover {
+    background: var(--gt-well);
+  }
+  :root[data-studio-ui] .identity-actions [data-identity-learn] {
+    color: var(--gt-accent);
+  }
+  :root[data-studio-ui] .identity-actions #codex-control-entry[data-connected='true'] {
+    color: var(--gt-confirm);
+  }
+  :root[data-studio-ui] .play {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 24px 18px;
+    height: auto;
+    min-height: calc(100svh - 64px);
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: var(--gt-paper);
+  }
+  :root[data-studio-ui] .play .stage-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    border-radius: 0;
+    position: relative;
+  }
+  :root[data-studio-ui] .play .stage-card #stage {
+    position: relative !important;
+    inset: auto !important;
+    aspect-ratio: var(--stage-ar) !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    margin: 5px 0 0;
+    flex: none;
+    transform: none;
+    background: transparent;
+    border-radius: 0;
+  }
+  :root[data-studio-ui] .play .guitar-toolbar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 54px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 0;
+    padding: 0;
+  }
+  :root[data-studio-ui] .play .guitar-toolbar .playback-dock {
+    position: static;
+    inset: auto;
+    order: 0;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    zoom: 1;
+  }
+  :root[data-studio-ui] .playback-dock .studio-rec {
+    gap: 7px;
+  }
+  :root[data-studio-ui] .playback-dock .studio-rec > .btn {
+    height: 36px;
+    min-height: 36px;
+    border-radius: var(--gt-radius);
+    padding: 7px 12px;
+    border: 1px solid var(--gt-rule);
+    background: var(--gt-panel);
+    color: var(--gt-ink);
+    font-size: var(--mg-text-label);
+  }
+  :root[data-studio-ui] .playback-dock .studio-rec > .rb-play {
+    width: 80px;
+    background: var(--gt-accent);
+    border-color: var(--gt-accent);
+    color: #fff9ee;
+  }
+  :root[data-studio-ui] .playback-dock .studio-rec > .rb-play:hover {
+    background: var(--gt-accent-hover);
+  }
+  :root[data-studio-ui] .playback-dock :is(.rb-speed-word, .rb-band-label) {
+    display: inline;
+  }
+  :root[data-studio-ui] .playback-dock .rb-speed {
+    box-shadow: none;
+    font-variant-numeric: tabular-nums;
+  }
+  :root[data-studio-ui] .playback-dock .rb-speed b {
+    font-family: var(--gt-numeric);
+  }
+  :root[data-studio-ui] .playback-dock .rb-band {
+    display: none !important;
+  }
+  :root[data-studio-ui] .play .guitar-toolbar .session-bar {
+    position: static;
+    inset: auto;
+    order: 1;
+    width: min(290px, 25vw);
+    max-width: none;
+    transform: none;
+    margin-left: auto;
+    display: flex;
+  }
+  :root[data-studio-ui] .guitar-toolbar .session-card {
+    width: 100%;
+    height: 36px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  :root[data-studio-ui] .session-picker .session-pick {
+    padding: 4px 8px;
+    min-height: 36px;
+    gap: 9px;
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .session-pick .session-art {
+    --art-size: 24px;
+    background: none;
+  }
+  :root[data-studio-ui] .session-pick-copy strong {
+    font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+  }
+  :root[data-studio-ui] .play .guitar-toolbar .guitar-tools {
+    position: static;
+    inset: auto;
+    order: 2;
+    transform: none;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 3px;
+  }
+  :root[data-studio-ui] .guitar-toolbar .guitar-tool {
+    height: 36px;
+    min-height: 36px;
+    min-width: 36px;
+    width: auto;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: var(--gt-radius);
+    display: flex;
+    gap: 6px;
+    background: none;
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .guitar-toolbar .guitar-tool > span {
+    display: inline;
+    position: static;
+    clip: auto;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    font: 500 var(--mg-text-label)/1.2 var(--gt-font);
+  }
+  :root[data-studio-ui] .guitar-toolbar .guitar-tool:hover {
+    background: var(--gt-well);
+  }
+  :root[data-studio-ui] .guitar-toolbar .guitar-tool[aria-expanded='true'] {
+    background: var(--gt-accent-soft);
+    color: var(--gt-accent);
+  }
+  :root[data-studio-ui] .play .pads-col {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+    translate: none !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    --keys: 1;
+    --key-height: 40px;
+    --key-gap: 4px;
+    border-top: 1px solid var(--gt-rule);
+  }
+  :root[data-studio-ui] .song-box-grip {
+    display: none;
+  }
+  :root[data-studio-ui] .performance-caption {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 28px;
+    height: 28px;
+    min-width: 0;
+    font: 400 var(--mg-text-small)/1.3 var(--gt-font);
+    color: var(--gt-muted);
+  }
+  :root[data-studio-ui] .performance-caption output {
+    font: 600 22px/1 var(--gt-font);
+    color: var(--gt-accent);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :root[data-studio-ui] .performance-caption p {
+    margin: 0;
+  }
+  :root[data-studio-ui] .performance-caption kbd {
+    background: none;
+    border: 0;
+    padding: 0 3px;
+    font: 600 var(--mg-text-caption)/1 var(--gt-numeric);
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .workspace-summary {
+    display: contents;
+  }
+  :root[data-studio-ui] .pads-col .performance-strum-help {
+    display: none;
+  }
+  :root[data-studio-ui] #practice-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0 12px;
+    padding: 4px 0 0;
+  }
+  :root[data-studio-ui] #practice-tools .practice-view {
+    gap: 4px 10px;
+  }
+  :root[data-studio-ui] #practice-tools [data-mode-title] {
+    display: none;
+  }
+  :root[data-studio-ui] #practice-tools .practice-view > button {
+    min-height: 30px;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: var(--mg-text-small);
+  }
+  :root[data-studio-ui] #practice-tools .practice-view > button:hover {
+    background: var(--gt-well);
+  }
+  :root[data-studio-ui] #practice-tools [data-context] {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin: 2px 0;
+    font-size: var(--mg-text-small);
+  }
+  :root[data-studio-ui] #practice-tools > details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  :root[data-studio-ui] #practice-tools > details > summary {
+    min-height: 30px;
+    padding-block: 5px;
+    font-size: var(--mg-text-small);
+  }
+  :root[data-studio-ui] #practice-tools > details[open] {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    padding: 0;
+    gap: 5px;
+  }
+  :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads::before,
+  :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads::after {
+    content: none;
+  }
+  :root[data-studio-ui]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role] {
+    min-height: 68px;
+    padding: 8px 4px;
+    gap: 5px;
+  }
+  :root[data-studio-ui]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role='chord']
+    .gs-pad-name {
+    font-size: 24px;
+  }
+  :root[data-studio-ui]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role='action']::before {
+    font-size: var(--mg-text-small);
+  }
+  :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pad::after {
+    color: var(--gt-muted);
+    font: 400 var(--mg-text-micro)/1.3 var(--gt-numeric);
+  }
+  :root[data-studio-ui] .gs-fret-number {
+    background: var(--gt-paper);
+    color: var(--gt-ink);
+    text-shadow: none;
+    box-shadow: none;
+    opacity: 1;
+    font-family: var(--gt-numeric);
+  }
+  :root[data-studio-ui] .pads-col .section-label {
+    height: auto;
+    min-height: 32px;
+    width: 100%;
+    padding: 0;
+  }
+  :root[data-studio-ui] .pads-col .keyboard-modes {
+    justify-content: start;
+    min-height: 32px;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+  }
+  :root[data-studio-ui] .pads-col .keyboard-modes > .seg {
+    display: inline-flex;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  :root[data-studio-ui] .pads-col .keyboard-modes > .seg button {
+    min-height: 30px;
+    border-radius: 0;
+    padding: 6px 12px;
+    color: var(--gt-muted);
+    font: 500 var(--mg-text-control)/1.2 var(--gt-font);
+  }
+  :root[data-studio-ui] .pads-col .keyboard-modes > .seg button[aria-checked='true'] {
+    background: var(--gt-accent);
+    color: #fff9ee;
+  }
+  :root[data-studio-ui] .pads-col .strum-controls {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  :root[data-studio-ui] .pads-col .strum-controls > button {
+    height: 30px;
+    min-height: 30px;
+    font-size: var(--mg-text-small);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .pads-col .keyboard-style b {
+    max-width: 145px;
+  }
+  :root[data-studio-ui] .pads-col .keyboard-key {
+    margin-left: auto;
+  }
+  :root[data-studio-ui] .pads-col #pads {
+    height: auto !important;
+    max-height: none;
+    overflow: visible;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pads {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    gap: 4px;
+    grid-auto-rows: minmax(40px, auto);
+    grid-template-rows: none;
+    overflow: visible;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad {
+    min-height: 40px;
+    border-radius: 2px;
+    border: 1px solid #bbb4a5;
+    border-bottom: 2px solid #a39b8c;
+    background: var(--gt-panel);
+    color: var(--gt-ink);
+    box-shadow: none;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad:hover {
+    background: #fffdf7;
+    border-color: var(--gt-accent);
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad--action {
+    background: #d8d2c5;
+    border-color: #beb6a6;
+    color: #494c47;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad--mod {
+    background: #e4dece;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad.is-pressed,
+  :root[data-studio-ui] .pads-col #pads .gs-pad[aria-pressed='true'] {
+    background: var(--gt-accent);
+    border-color: var(--gt-accent-hover);
+    color: #fff9ee;
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad .gs-pad-name {
+    font: 500 17px/1.1 var(--gt-font);
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad--action .gs-pad-name {
+    font: 500 var(--mg-text-caption)/1.1 var(--gt-font);
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad .gs-pad-key {
+    font: 400 var(--mg-text-micro)/1 var(--gt-numeric);
+    color: var(--gt-muted);
+  }
+  :root[data-studio-ui] .pads-col #pads .gs-pad.is-pressed .gs-pad-key {
+    color: #fff9ee;
+  }
+  :root[data-studio-ui] #ui-layer > :is(#panel-sound, #panel-settings) {
+    position: fixed;
+    inset: 126px 20px 16px auto !important;
+    width: min(440px, calc(100vw - 40px));
+    height: auto !important;
+    max-height: calc(100dvh - 142px) !important;
+    max-width: calc(100vw - 40px);
+  }
+  :root[data-studio-ui]
+    #ui-layer
+    > :is(#panel-songs, #panel-library, #panel-song-editor, #panel-rhythm) {
+    position: fixed;
+    inset: 126px 20px 16px auto !important;
+    transform: none !important;
+    translate: none !important;
+    margin: 0 !important;
+    width: min(1040px, calc(100vw - 40px));
+    height: auto !important;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 142px) !important;
+  }
+  :root[data-studio-ui] :is(.guitar-tools, .playback-dock) .metro-menu {
+    top: 118px !important;
+  }
+  :root[data-studio-ui] #codex-chat {
+    top: 126px;
+    right: 20px;
+    bottom: 16px;
+    max-height: calc(100dvh - 142px);
+    border-radius: 4px;
+  }
+}
+:root[data-studio-ui]
+  :is(.sheet, .main-menu-list, .metro-menu, #codex-control-dialog, #codex-chat) {
+  background: var(--gt-panel);
+  color: var(--gt-ink);
+  border: 1px solid var(--gt-rule);
+  border-radius: 4px;
+  box-shadow: 0 8px 25px #272a2820;
+  backdrop-filter: none;
+}
+:root[data-studio-ui] .sheet {
+  contain: layout style;
+}
+:root[data-studio-ui] #ui-layer > #panel-songs {
+  background: var(--gt-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-studio-ui] .sheet-head {
+  padding-block: 12px;
+  margin-inline: 20px;
+  border-color: var(--gt-rule);
+}
+:root[data-studio-ui] .sheet-title {
+  font: 600 var(--mg-text-title)/1.2 var(--gt-font);
+}
+:root[data-studio-ui] .sheet-close {
+  min-height: 40px;
+  width: 40px;
+}
+:root[data-studio-ui] .sheet :is(.set-desc, .switch-help) {
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] .app-tip-heading {
+  color: var(--gt-confirm);
+}
+:root[data-studio-ui] .sheet :is(button, select) {
+  min-height: 36px;
+}
+:root[data-studio-ui] .sheet input[type='range'] {
+  accent-color: var(--gt-accent);
+  min-height: 28px;
+}
+:root[data-studio-ui] .sheet .sound-group {
+  color: var(--gt-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--mg-text-control);
+}
+:root[data-studio-ui]
+  :is(
+    .sound-chip,
+    .sound-instruments button,
+    .rp-tabs button,
+    .main-menu-list button,
+    .main-menu-list a
+  ) {
+  border-radius: var(--gt-radius);
+}
+:root[data-studio-ui] .main-menu-list :is(button, a) {
+  min-height: 40px;
+}
+:root[data-studio-ui] .main-menu-list .mm-ico {
+  background: none;
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] .main-menu-list .mm-head {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] #panel-songs .song-item {
+  border-radius: 4px;
+  background: var(--gt-paper);
+  box-shadow: none;
+}
+:root[data-studio-ui] #codex-chat .codex-chat-header {
+  background: var(--gt-well);
+  border-color: var(--gt-rule);
+}
+:root[data-studio-ui]
+  #codex-chat
+  :is([data-chat-status], .codex-chat-welcome, .codex-chat-message small) {
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] #codex-chat :is(.codex-chat-welcome strong, .codex-chat-text) {
+  color: var(--gt-ink);
+}
+:root[data-studio-ui] #codex-chat :is(button, textarea) {
+  background: var(--gt-panel);
+  color: var(--gt-ink);
+  border-color: var(--gt-rule);
+  border-radius: 3px;
+}
+:root[data-studio-ui] #codex-chat textarea::placeholder {
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] #codex-chat .codex-chat-header button {
+  min-height: 36px;
+  min-width: 36px;
+}
+:root[data-studio-ui] #codex-chat .codex-chat-header [data-chat-close] {
+  width: auto;
+  padding-inline: 10px;
+  font-size: var(--mg-text-small);
+}
+:root[data-studio-ui] #codex-chat .codex-chat-header svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+:root[data-studio-ui] #codex-chat :is([data-chat-send], [data-chat-login]) {
+  color: #fff9ee;
+  background: var(--gt-accent);
+  border-color: var(--gt-accent);
+}
+:root[data-studio-ui] #codex-chat .codex-chat-message {
+  background: var(--gt-paper);
+  border-color: var(--gt-rule);
+}
+:root[data-studio-ui] #codex-chat .codex-chat-message[data-role='user'] {
+  background: var(--gt-accent-soft);
+}
+:root[data-studio-ui] #codex-control-dialog button {
+  color: var(--gt-ink);
+  background: var(--gt-paper);
+  border-color: var(--gt-rule);
+  border-radius: 3px;
+}
+:root[data-studio-ui] #codex-control-dialog [data-status] {
+  color: var(--gt-confirm);
+}
+:root[data-studio-ui] #codex-control-dialog [data-connect] {
+  background: var(--gt-accent);
+  color: #fff9ee;
+  border-color: var(--gt-accent);
+}
+:root[data-studio-ui] #guitoro-learning {
+  background: var(--gt-panel);
+  color: var(--gt-ink);
+  border-color: var(--gt-accent);
+  font-family: var(--gt-body);
+}
+:root[data-studio-ui] #guitoro-learning :is(button, input, select, textarea) {
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  border-color: var(--gt-rule);
+  border-radius: 3px;
+}
+:root[data-studio-ui] #guitoro-learning button:hover {
+  background: var(--gt-well);
+}
+:root[data-studio-ui] #guitoro-learning [data-arm] {
+  background: var(--gt-accent);
+  color: #fff9ee;
+  border-color: var(--gt-accent);
+}
+:root[data-studio-ui] #guitoro-learning :is(h2, h3) {
+  font-family: var(--gt-font);
+}
+:root[data-studio-ui] #guitoro-learning .learning-limit {
+  color: var(--gt-muted);
+}
+:root[data-studio-ui] #guitoro-learning details {
+  border-color: var(--gt-rule);
+}
+@media (min-width: 768px) and (max-width: 1099px) and (min-height: 551px) {
+  :root[data-studio-ui] .pads-col[data-practice-view='essential'] #pads .gs-pads {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  :root[data-studio-ui]
+    .pads-col[data-practice-view='essential']
+    #pads
+    .gs-pad[data-practice-role='action'] {
+    grid-column: span 2;
+    min-height: 44px;
+  }
+  :root[data-studio-ui] {
+    --topbar-h: 106px;
+  }
+  :root[data-studio-ui] .topbar {
+    flex-wrap: wrap;
+    height: 106px;
+    min-height: 106px;
+    gap: 0 12px;
+    padding: 0 16px;
+  }
+  :root[data-studio-ui] .topbar .brand {
+    flex-basis: 130px;
+  }
+  :root[data-studio-ui] .topbar .brand-art {
+    --logo-w: 130px;
+  }
+  :root[data-studio-ui] #studio-root {
+    order: 3;
+    flex-basis: 100%;
+  }
+  :root[data-studio-ui] .studio-selectors .instrument-cards button {
+    min-height: 50px;
+    height: 50px;
+  }
+  :root[data-studio-ui] .identity-actions {
+    margin-left: auto;
+  }
+  :root[data-studio-ui] .play {
+    padding-inline: 16px;
+    min-height: calc(100svh - 106px);
+  }
+  :root[data-studio-ui] .play .guitar-toolbar {
+    flex-wrap: wrap;
+    height: 94px;
+    min-height: 94px;
+    justify-content: start;
+    gap: 0 10px;
+  }
+  :root[data-studio-ui] .play .guitar-toolbar .guitar-tools {
+    order: 3;
+    width: 100%;
+  }
+  :root[data-studio-ui] .play .guitar-toolbar .session-bar {
+    width: 230px;
+  }
+  :root[data-studio-ui] .pads-col .keyboard-key {
+    margin-left: 0;
+  }
+  :root[data-studio-ui]
+    #ui-layer
+    > :is(
+      #panel-sound,
+      #panel-settings,
+      #panel-songs,
+      #panel-library,
+      #panel-song-editor,
+      #panel-rhythm
+    ) {
+    top: 208px !important;
+    max-height: calc(100dvh - 224px) !important;
+  }
+  :root[data-studio-ui] #codex-chat {
+    top: 208px;
+    max-height: calc(100dvh - 224px);
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-studio-ui] .new-toolbar {
+    --new-ivory: var(--gt-ink);
+    --new-amber: var(--gt-accent);
+    background: var(--gt-panel);
+    border-radius: 3px;
+    box-shadow: none;
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] :is(.new-key-row > button, .new-more-trigger, .new-toolbar .rb-speed) {
+    background: var(--gt-panel);
+    color: var(--gt-ink);
+    border: 1px solid var(--gt-rule);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  :root[data-studio-ui] .new-key-row > button {
+    min-height: 52px;
+  }
+  :root[data-studio-ui] .new-toolbar-meta > button {
+    min-height: 40px;
+  }
+  :root[data-studio-ui] .new-toolbar button span {
+    font-size: var(--mg-text-caption);
+    line-height: 1.2;
+    color: inherit;
+    text-shadow: none;
+  }
+  :root[data-studio-ui] .new-toolbar svg {
+    color: inherit;
+  }
+  :root[data-studio-ui] .new-toolbar .new-key-row {
+    background: var(--gt-panel);
+    border: 0;
+    box-shadow: none;
+    border-radius: 3px;
+  }
+  :root[data-studio-ui] .new-toolbar .rb-play {
+    --new-ivory: #fff9ee;
+    background: var(--gt-accent);
+    color: #fff9ee;
+    border-color: var(--gt-accent);
+  }
+  :root[data-studio-ui] .new-toolbar button[aria-expanded='true'] {
+    background: var(--gt-accent-soft);
+    color: var(--gt-accent);
+  }
+  :root[data-studio-ui] .new-more-menu {
+    background: var(--gt-panel);
+    border-color: var(--gt-rule);
+    border-radius: 4px;
+    color: var(--gt-ink);
+  }
+  :root[data-studio-ui] .new-more-menu .new-more-group > button {
+    color: var(--gt-ink);
+    min-height: 44px;
+    font-size: var(--mg-text-control);
+  }
+  :root[data-studio-ui] .new-more-label {
+    color: var(--gt-muted);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  :root[data-studio-ui] #codex-control-entry {
+    color: var(--gt-ink);
+    background: var(--gt-panel);
+    border-color: var(--gt-rule);
+    border-radius: 3px;
+    min-height: 40px;
+  }
+  :root[data-studio-ui] .new-chord-types button {
+    background: var(--gt-panel);
+    color: var(--gt-ink);
+    border: 1px solid var(--gt-rule);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  :root[data-studio-ui] .new-chord-types button[aria-pressed='true'] {
+    background: var(--gt-accent);
+    color: #fff9ee;
+    border-color: var(--gt-accent);
+    box-shadow: none;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']
+    #pads
+    .short-pad-list
+    .gs-pad:not(.is-pressed):not(.is-sticky):not(.is-ringing):not(.is-cue):not(
+      [aria-pressed='true']
+    ):not(.short-pad-current):not(.is-cue-soon) {
+    background: var(--gt-panel) !important;
+    color: var(--gt-ink);
+    border: 1px solid var(--gt-rule);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']
+    #pads
+    .short-pad-list
+    .gs-pad.short-pad-current:not(.is-pressed):not(.is-sticky):not(.is-ringing):not(.is-cue):not(
+      [aria-pressed='true']
+    ) {
+    background: var(--gt-accent) !important;
+    color: #fff9ee;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']
+    #pads
+    .short-pad-list
+    .gs-pad
+    :is(.gs-pad-name, .gs-pad-key) {
+    color: inherit;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']
+    #pads
+    .short-pad-list
+    :is(.mobile-chord-edit, .short-chords-toggle) {
+    background: var(--gt-well) !important;
+    color: var(--gt-ink);
+    border: 1px solid var(--gt-rule) !important;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  :root[data-studio-ui] .sheet {
+    border-radius: 6px 6px 0 0;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']:has(#pads:not([data-short-chords-hidden]))
+    #practice-mobile-entry {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  :root[data-studio-ui][data-mobile-layout='new']:has(#pads:not([data-short-chords-hidden]))
+    #codex-control-entry {
+    top: auto;
+    bottom: 58px;
+  }
+}
+:root[data-studio-ui] :is(#pads .gs-pad, .solo-cap) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-studio-ui] {
+    --gt-control-motion: 0ms;
+    --gt-panel-motion: 0ms;
+  }
+  :root[data-studio-ui] :is(.sheet, .main-menu-list, .metro-menu, #codex-chat, .guitar-view-menu) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}

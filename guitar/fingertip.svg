@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="32" viewBox="0 0 44 32">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c89579"/><stop offset=".24" stop-color="#e8bba0"/><stop offset=".46" stop-color="#edc7ad"/><stop offset=".76" stop-color="#d5a082"/><stop offset="1" stop-color="#b37c60"/>
+    </linearGradient>
+    <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d6a394"/><stop offset=".35" stop-color="#ecc5b8"/><stop offset=".72" stop-color="#e4b6a7"/><stop offset="1" stop-color="#c79484"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M44 4C34 4.5 27 3 19 3.6 10 4.2 4 9 4 16c0 6.8 6 11.2 14 12 9 .9 17-.6 26 0" fill="url(#skin)" stroke="#b17e65" stroke-width=".45"/>
+    <path d="M12.5 8.5c4-1.7 10.7-1.4 13.7 .9 2 1.9 2.1 8.4 0 11.1-2.9 2.5-9.8 3-13.7 1-2.7-1.5-3.5-11.2 0-13Z" fill="url(#nail)" stroke="#bc8d7b" stroke-width=".45"/>
+    <ellipse cx="18.4" cy="10.5" rx="5.5" ry="1.1" fill="#fff2e9" opacity=".16"/>
+    <path d="M27.6 10c1.5 2.7 1.5 6.8-.2 9.5M34.5 9.5c1.1 1.6 1.5 3.5 1.4 5.3" fill="none" stroke="#a8735c" stroke-width=".5" stroke-linecap="round" opacity=".2"/>
+  </g>
+</svg>

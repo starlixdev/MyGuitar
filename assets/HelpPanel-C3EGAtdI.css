@@ -1,0 +1,152 @@
+#panel-help .sheet-head {
+  flex-shrink: 0;
+}
+.help-switch {
+  gap: 8px;
+  display: flex;
+}
+.help-switch .btn {
+  flex: 1;
+  min-height: 44px;
+}
+.help-switch [aria-pressed='true'] {
+  background: var(--ringing-surface);
+  color: var(--ringing);
+  border-color: var(--ringing);
+}
+.tour-progress {
+  gap: 6px;
+  margin: 18px 0 8px;
+  display: flex;
+}
+.tour-progress button {
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 10px 0;
+}
+.tour-progress span {
+  background: var(--line);
+  border-radius: 4px;
+  height: 4px;
+  display: block;
+}
+.tour-progress [aria-current='step'] span {
+  background: var(--accent);
+}
+.tour-copy h3,
+.help-heading {
+  letter-spacing: -0.5px;
+  margin: 12px 0 16px;
+  font-size: 25px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.tour-copy > p:not(.eyebrow),
+.help-topics p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.help-tip {
+  background: var(--raised);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  margin: 20px 0;
+  padding: 14px;
+}
+.tour-actions {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 8px;
+  display: flex;
+}
+.tour-actions .btn {
+  min-width: 90px;
+  min-height: 44px;
+}
+.help-link {
+  min-height: 44px;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 10px 0;
+  font-size: 13px;
+  display: inline-block;
+}
+.help-return {
+  color: var(--muted);
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.help-heading {
+  margin-top: 24px;
+  font-size: 22px;
+}
+.help-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0;
+  display: grid;
+}
+.help-links .btn {
+  white-space: normal;
+  min-height: 44px;
+  font-size: 12px;
+}
+.help-topics details {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+.help-topics summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 550;
+}
+.help-topics p {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.tour-highlight {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+#panel-help h3:focus {
+  outline: none;
+}
+#panel-help h3:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  #ui-layer > #panel-help {
+    left: auto;
+    right: var(--pad-r);
+    top: calc(env(safe-area-inset-top) + var(--topbar-h) + 12px);
+    width: 380px;
+    height: auto;
+    max-height: calc(100svh - var(--topbar-h) - 36px);
+    bottom: 24px;
+    transform: none;
+  }
+  #panel-help .tour-actions {
+    z-index: 1;
+    background: var(--surface);
+    margin: 16px 0 0;
+    padding: 8px 0;
+    position: sticky;
+    bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #panel-help {
+    animation: none;
+  }
+}

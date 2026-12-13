@@ -1,0 +1,265 @@
+.gs-knob {
+  z-index: 2;
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.gs-knob:focus-visible {
+  outline: 2px solid var(--accent, #edb777);
+  outline-offset: 2px;
+}
+.gs-knob-ptr {
+  transform-origin: 50% 100%;
+  width: 3px;
+  height: 40%;
+  transform: rotate(var(--angle, 0deg));
+  pointer-events: none;
+  background: #3a2f22;
+  border-radius: 2px;
+  position: absolute;
+  top: 10%;
+  left: calc(50% - 1.5px);
+  box-shadow: 0 0 0 1px #ffffff8c;
+}
+.gs-knob-tip {
+  transform: translateX(calc(-50% + var(--tip-dx, 0px)));
+  border: 1px solid var(--edge, #46514a);
+  background: var(--surface, #202623);
+  color: var(--ink, #f4f1e8);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font:
+    600 11px/1.2 system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  transition: opacity 0.15s;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+}
+.gs-knob-tip--below {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.gs-knob:hover .gs-knob-tip,
+.gs-knob:focus-visible .gs-knob-tip,
+.gs-knob:active .gs-knob-tip {
+  opacity: 1;
+}
+.gs-knob--acoustic {
+  border-radius: 50%;
+}
+.gs-knob--acoustic .gs-knob-shadow,
+.gs-knob--acoustic .gs-knob-cap {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  display: block;
+  position: absolute;
+}
+.gs-knob--acoustic .gs-knob-shadow {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.gs-knob--acoustic .gs-knob-cap {
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  transform: rotate(var(--angle, 0deg));
+  inset: 4px;
+}
+.gs-knob--acoustic .gs-knob-label {
+  z-index: 1;
+  pointer-events: none;
+  color: #dfaf50;
+  letter-spacing: -0.2px;
+  text-shadow:
+    0 1px 1px #000,
+    0 0 2px #8a5b1a;
+  place-items: center;
+  font:
+    800 8px/1 system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.gs-knob--acoustic .gs-knob-tip {
+  z-index: 3;
+}
+.gs-panel {
+  z-index: 2;
+  box-sizing: border-box;
+  color: #e8e8dd;
+  pointer-events: none;
+  background: 0 0;
+  border: 0;
+  height: 114px;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.gs-panel-row {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.gs-panel-ctl {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  position: absolute;
+}
+.gs-panel-ctl:first-child {
+  top: 66px;
+  left: 0;
+}
+.gs-panel-ctl:nth-child(2) {
+  top: 33px;
+  left: calc(50% - 22px);
+}
+.gs-panel-ctl:nth-child(3) {
+  top: 0;
+  right: 0;
+}
+.gs-rotary {
+  touch-action: none;
+  cursor: ns-resize;
+  outline-offset: 2px;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+.gs-panel .gs-rotary:before {
+  content: '';
+  transform-origin: 1px 19px;
+  width: 2px;
+  height: 7px;
+  transform: rotate(var(--angle, 0deg));
+  z-index: 2;
+  background: #d9b65d;
+  border-radius: 1px;
+  position: absolute;
+  top: 3px;
+  left: 21px;
+}
+.gs-panel .gs-rotary:after {
+  content: '';
+  z-index: 0;
+  background: linear-gradient(90deg, #050604, #303129 45%, #090a08);
+  border-radius: 9px;
+  position: absolute;
+  inset: 7px 6px 2px;
+  box-shadow: 0 4px 5px #2b190b80;
+}
+.gs-rotary:focus-visible {
+  outline: 2px solid var(--accent, #edb777);
+}
+.gs-dial {
+  z-index: 1;
+  clip-path: polygon(23% 0, 77% 0, 100% 23%, 100% 77%, 77% 100%, 23% 100%, 0 77%, 0 23%);
+  background: radial-gradient(circle at 40% 27%, #34342f, #11120f 68%);
+  border: 2px solid #141410;
+  position: absolute;
+  inset: 6px;
+  transform: none;
+  box-shadow:
+    0 0 0 1px #d6b255,
+    0 3px 5px #0009,
+    inset 0 2px 2px #ffffff2c;
+}
+.gs-dial:before {
+  content: '';
+  border: 1px solid #bb8e31;
+  position: absolute;
+  inset: 2px;
+}
+.gs-dial:after {
+  content: attr(data-mark);
+  color: #d0aa4c;
+  text-shadow: 0 1px 1px #000;
+  place-items: center;
+  font:
+    700 7px system-ui,
+    sans-serif;
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.gs-panel-tip {
+  white-space: nowrap;
+  color: #eeeadd;
+  opacity: 0;
+  pointer-events: none;
+  background: #202623;
+  border: 1px solid #59604f;
+  border-radius: 5px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  font:
+    11px system-ui,
+    sans-serif;
+  display: flex;
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%);
+  box-shadow: 0 2px 6px #0005;
+}
+.gs-panel-ctl:hover .gs-panel-tip,
+.gs-panel-ctl:focus-within .gs-panel-tip {
+  opacity: 1;
+}
+.gs-panel-out {
+  color: #edb777;
+  font:
+    10px ui-monospace,
+    Consolas,
+    monospace;
+}
+.gs-panel-btn {
+  z-index: 2;
+  border: 1px solid var(--edge, #46514a);
+  background: var(--surface, #202623);
+  min-height: 44px;
+  color: var(--ink, #f4f1e8);
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0 14px;
+  font:
+    600 13px/1 system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+@media (max-width: 1100px) {
+  .gs-panel,
+  .gs-knob--acoustic {
+    display: none;
+  }
+  .gs-panel-btn {
+    display: block;
+  }
+}

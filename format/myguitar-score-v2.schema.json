@@ -1,0 +1,762 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "myguitar-score"
+    },
+    "version": {
+      "const": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "artist": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ticksPerQuarter": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 9600
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 288000000
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instrument"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "tempos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tempo"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 288000000
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 288000000
+          },
+          "meter": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32
+              },
+              {
+                "enum": [
+                  1,
+                  2,
+                  4,
+                  8,
+                  16,
+                  32
+                ]
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "pickup": {
+            "type": "boolean"
+          },
+          "free": {
+            "type": "boolean"
+          },
+          "repeatStart": {
+            "type": "boolean"
+          },
+          "repeatEnd": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16
+          },
+          "ending": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "marker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "jump": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "condition": {
+                "enum": [
+                  "always",
+                  "afterJump"
+                ]
+              },
+              "times": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "al": {
+                "enum": [
+                  "none",
+                  "fine",
+                  "coda",
+                  "doubleCoda"
+                ]
+              },
+              "requires": {
+                "enum": [
+                  "fine",
+                  "coda",
+                  "doubleCoda"
+                ]
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "fine": {
+            "enum": [
+              "always",
+              "afterJump"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "duration",
+          "meter"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 20000
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 288000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 288000000
+          }
+        },
+        "required": [
+          "name",
+          "start",
+          "end"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "swing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 288000000
+          },
+          "unit": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 76800
+          },
+          "ratio": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 0.8
+          }
+        },
+        "required": [
+          "tick",
+          "unit",
+          "ratio"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "fermatas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 288000000
+          },
+          "extraTicks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 307200
+          }
+        },
+        "required": [
+          "tick",
+          "extraTicks"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "reference": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "title",
+    "ticksPerQuarter",
+    "duration",
+    "instruments",
+    "tracks",
+    "tempos"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyGuitar Score 2",
+  "description": "Restrições semânticas adicionais: FORMATO-MYGUITAR-V2.md e parser score-v2.js. O schema não certifica fidelidade musical.",
+  "$defs": {
+    "techniques": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tieFrom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "legato": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "kind": {
+              "enum": [
+                "hammer-on",
+                "pull-off",
+                "tapping",
+                "slide"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "kind"
+          ]
+        },
+        "slide": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "toFret": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 36
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 288000000
+            },
+            "duration": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 288000000
+            }
+          },
+          "required": [
+            "toFret",
+            "duration"
+          ]
+        },
+        "bend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 288000000
+              },
+              "semitones": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 24
+              }
+            },
+            "required": [
+              "offset",
+              "semitones"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "vibrato": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rate": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 288000000
+            }
+          },
+          "required": [
+            "rate",
+            "depth"
+          ]
+        },
+        "harmonic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "natural",
+                "artificial"
+              ]
+            },
+            "partial": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "touchFret": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 36
+            }
+          },
+          "required": [
+            "kind",
+            "partial"
+          ]
+        },
+        "palmMute": {
+          "type": "boolean"
+        },
+        "dead": {
+          "type": "boolean"
+        },
+        "letRing": {
+          "type": "boolean"
+        },
+        "tap": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "type": {
+          "enum": [
+            "note",
+            "rest",
+            "percussion"
+          ]
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 288000000
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 288000000
+        },
+        "string": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "fret": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "velocity": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "finger": {
+          "enum": [
+            "p",
+            "i",
+            "m",
+            "a",
+            "c",
+            "t"
+          ]
+        },
+        "leftFinger": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "techniques": {
+          "$ref": "#/$defs/techniques"
+        },
+        "stroke": {
+          "enum": [
+            "body",
+            "thumb",
+            "slap",
+            "muted-strum",
+            "kick",
+            "snare",
+            "hat"
+          ]
+        },
+        "muteStrings": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "positionSuggested": {
+          "type": "boolean"
+        },
+        "unplayable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "tick",
+        "duration"
+      ]
+    },
+    "tempo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 288000000
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 300
+        },
+        "endTick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 288000000
+        },
+        "endBpm": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 300
+        }
+      },
+      "required": [
+        "tick",
+        "bpm"
+      ]
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "type": {
+          "enum": [
+            "acoustic",
+            "nylon",
+            "electric",
+            "bass",
+            "percussion"
+          ]
+        },
+        "tuning": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 100
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "capo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "frets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36
+        },
+        "courses": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "tuning"
+      ]
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "instrumentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "enum": [
+            "melody",
+            "accompaniment",
+            "bass",
+            "percussion",
+            "other"
+          ]
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "solo": {
+          "type": "boolean"
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/event"
+                },
+                "minItems": 0,
+                "maxItems": 30000
+              }
+            },
+            "required": [
+              "id",
+              "events"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "instrumentId",
+        "voices"
+      ]
+    }
+  }
+}

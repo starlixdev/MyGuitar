@@ -1,0 +1,66 @@
+/* Playback uses the toolbar's free space; nothing covers strings or frets. */
+@media (min-width: 768px) and (min-height: 551px) {
+  :root[data-studio-ui][data-myguitar][data-score-loaded] .play .guitar-toolbar {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 150px;
+    gap: 12px;
+    height: auto;
+    min-height: 0;
+    padding: 8px 0;
+    align-items: start;
+  }
+  :root[data-score-loaded] .guitar-toolbar .myguitar-instruments {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 2px;
+    min-width: 0;
+    width: 100%;
+  }
+  :root[data-score-loaded] .myguitar-instruments summary {
+    white-space: nowrap;
+  }
+  :root[data-studio-ui][data-myguitar][data-score-loaded] .play .guitar-toolbar .guitar-tools {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 2px;
+    justify-content: end;
+  }
+  :root[data-score-loaded] .guitar-toolbar .session-bar {
+    display: none !important;
+  }
+  :root[data-myguitar] #music-playback-dock {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 400 12px/1.35 var(--mg-font);
+  }
+  :root[data-studio-ui][data-myguitar][data-score-loaded] .play .stage-card #stage {
+    width: min(
+      100%,
+      max(78%, calc((100dvh - var(--music-toolbar-height, 100px) - 100px) * var(--stage-ar)))
+    ) !important;
+    margin-top: 5px;
+    margin-inline: auto !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) and (min-height: 551px) {
+  :root[data-studio-ui][data-myguitar][data-score-loaded] .play .guitar-toolbar {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 6px 0;
+  }
+  :root[data-studio-ui][data-myguitar][data-score-loaded] .play .guitar-toolbar .guitar-tools {
+    grid-column: 2;
+  }
+  :root[data-myguitar] #music-playback-dock {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}

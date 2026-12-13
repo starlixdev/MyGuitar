@@ -1,0 +1,171 @@
+.app-tip.app-tip {
+  --tip-accent: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--tip-accent) 24%, var(--line));
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--tip-accent) 9%, var(--surface)),
+    var(--surface)
+  );
+  color: var(--ink);
+  text-align: start;
+  white-space: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 10px;
+  margin: 10px 0 0;
+  padding: 11px 13px;
+}
+.app-tip[data-icon='music'] {
+  --tip-accent: var(--lightningcss-light, #327460) var(--lightningcss-dark, #9ad6b8);
+}
+.app-tip[data-icon='info'] {
+  --tip-accent: var(--lightningcss-light, #346e99) var(--lightningcss-dark, #9cc3e8);
+}
+.app-tip-inner {
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  display: flex;
+}
+.app-tip-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--tip-accent);
+  background: color-mix(in srgb, var(--tip-accent) 14%, transparent);
+  border-radius: 10px;
+  flex: 0 0 32px;
+  place-items: center;
+  display: grid;
+}
+.app-tip-icon svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  display: block;
+  overflow: visible;
+}
+.app-tip-copy {
+  gap: 3px;
+  min-width: 0;
+  display: grid;
+}
+.app-tip-heading {
+  color: var(--tip-accent);
+  font: 650 13px/1.3 var(--font-ui);
+}
+.app-tip-text {
+  color: var(--ink);
+  font: 400 12.5px/1.5 var(--font-ui);
+  text-wrap: pretty;
+}
+.app-tip-text kbd {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 11px;
+}
+.app-tip.app-tip--compact {
+  padding: 7px 9px;
+}
+.app-tip--compact .app-tip-icon {
+  border-radius: 7px;
+  flex-basis: 24px;
+  width: 24px;
+  height: 24px;
+}
+.app-tip--compact .app-tip-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.app-tip--compact .app-tip-copy {
+  display: block;
+}
+.app-tip--compact .app-tip-heading {
+  margin-inline-end: 6px;
+  font-size: 12px;
+}
+.app-tip--compact .app-tip-text {
+  font-size: 12px;
+}
+.style-pop .app-tip.sp-note {
+  margin: auto 0 0;
+  padding: 10px 12px;
+}
+.app-tip.solo-tips {
+  width: var(--solo-tip-width, 190px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  top: 50%;
+  left: calc(100% + 24px);
+  right: auto;
+  transform: translateY(-50%);
+}
+.solo-legend[data-tip-side='left'] .solo-tips {
+  left: auto;
+  right: calc(100% + 24px);
+}
+.solo-tips .app-tip-inner {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.solo-tips .app-tip-copy {
+  gap: 7px;
+  display: grid;
+}
+.solo-tips .app-tip-heading {
+  margin: 0;
+  font-size: 13px;
+}
+.solo-tips .app-tip-text {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.solo-tips .app-tip-text kbd {
+  box-sizing: border-box;
+  min-width: 23px;
+  height: 24px;
+  color: var(--ink);
+  font: 600 16px/1 var(--font-mono);
+  vertical-align: middle;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  place-items: center;
+  margin: 2px;
+  padding: 0 4px;
+  display: inline-grid;
+}
+.app-tip-dismiss {
+  top: 5px;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  font: 20px/1 var(--font-ui);
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 6px;
+  place-items: center;
+  padding: 0;
+  display: grid;
+  position: absolute;
+  inset-inline-end: 5px;
+}
+.app-tip-dismiss:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.app-tip-dismiss:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width: 600px) {
+  .app-tip.app-tip {
+    padding: 9px 10px;
+  }
+  .app-tip-inner {
+    gap: 9px;
+  }
+}

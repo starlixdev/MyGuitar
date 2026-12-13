@@ -1,0 +1,786 @@
+/* A compact score desk below the full-size instrument. Shared MyGuitar tokens. */
+:root[data-myguitar] :is(#music-player, #music-playback-dock) {
+  --tab-width: 48px;
+  margin: 18px 0 28px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--mg-rule);
+  color: var(--mg-ink);
+  font: 400 var(--mg-text-control)/1.45 var(--mg-font);
+}
+:is(#music-player, #music-playback-dock) [hidden] {
+  display: none !important;
+}
+:is(#music-player, #music-playback-dock) button,
+#music-import button {
+  font: 500 var(--mg-text-control) var(--mg-font);
+  border: 1px solid var(--mg-rule);
+  border-radius: 5px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  min-height: 38px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition:
+    background-color var(--mg-motion-press),
+    border-color var(--mg-motion-press);
+}
+:is(#music-player, #music-playback-dock) button:hover,
+#music-import button:hover {
+  background: var(--mg-blue-soft);
+  border-color: var(--mg-blue);
+}
+:is(#music-player, #music-playback-dock) button:active,
+#music-import button:active {
+  background: var(--mg-recess);
+}
+:is(#music-player, #music-playback-dock) button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:is(#music-player, #music-playback-dock) :is(button, input, select, a, summary):focus-visible,
+#music-import :is(button, input, textarea, select, a, summary):focus-visible {
+  outline: 2px solid var(--mg-focus) !important;
+  outline-offset: 3px;
+}
+:is(#music-player, #music-playback-dock) :is(input, select),
+#music-import :is(input, select, textarea) {
+  font: 400 var(--mg-text-control) var(--mg-font);
+  color: var(--mg-ink);
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 6px 8px;
+  accent-color: var(--mg-blue);
+}
+:is(#music-player, #music-playback-dock) input[type='checkbox'] {
+  min-height: 16px;
+  width: 16px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+}
+:is(#music-player, #music-playback-dock) input[type='range'] {
+  padding: 0;
+  accent-color: var(--mg-blue);
+  cursor: pointer;
+}
+:is(#music-player, #music-playback-dock) a,
+#music-import a {
+  color: var(--mg-blue);
+  text-underline-offset: 3px;
+}
+:is(#music-player, #music-playback-dock) h2 {
+  margin: 0;
+  font-size: var(--mg-text-title);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
+}
+.music-empty {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.music-empty p {
+  margin: 0 auto 0 0;
+  color: var(--mg-secondary);
+}
+.score-heading,
+.score-tab-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.score-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.score-heading p {
+  margin: 3px 0 0;
+  color: var(--mg-secondary);
+  font-size: var(--mg-text-label);
+}
+.score-heading > div:last-child {
+  display: flex;
+  gap: 8px;
+}
+:is(#music-player, #music-playback-dock) [data-play],
+#music-import [data-paste] {
+  background: var(--mg-blue);
+  border-color: var(--mg-blue);
+  color: #fff;
+}
+:is(#music-player, #music-playback-dock) [data-play]:hover,
+#music-import [data-paste]:hover {
+  background: var(--mg-blue-hover);
+}
+.score-tab-head {
+  margin: 16px 0 8px;
+  font-size: var(--mg-text-label);
+}
+.score-tab-head strong {
+  margin-right: auto;
+  font-weight: 600;
+  font-size: var(--mg-text-body);
+}
+.score-tab-head button {
+  font-size: var(--mg-text-small) !important;
+  min-height: 32px !important;
+}
+.score-note-legend {
+  display: flex;
+  gap: 8px;
+  margin-top: 3px;
+  font: 400 var(--mg-text-caption)/1.2 var(--mg-font);
+}
+.legend-attack {
+  color: var(--mg-blue);
+}
+.legend-sustain {
+  color: #82500b;
+}
+.score-tab:focus-visible {
+  outline: 2px solid var(--mg-focus) !important;
+  outline-offset: 3px;
+}
+.score-tab td {
+  cursor: pointer;
+}
+.score-tab-pages {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.score-tab-string-column {
+  width: var(--tab-label-width);
+}
+.score-tab-time-column {
+  width: var(--tab-width);
+}
+.score-tab {
+  --tab-label-width: 80px;
+  overflow: auto;
+  max-width: 100%;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 5px;
+  scrollbar-color: var(--mg-rule) var(--mg-surface);
+  scrollbar-width: thin;
+  position: relative;
+}
+@supports selector(::-webkit-scrollbar) {
+  .score-tab {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .score-tab::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+  }
+  .score-tab::-webkit-scrollbar-track {
+    background: var(--mg-recess);
+  }
+  .score-tab::-webkit-scrollbar-thumb {
+    background: var(--mg-secondary);
+    border-radius: 3px;
+  }
+  .score-tab::-webkit-scrollbar-thumb:hover {
+    background: var(--mg-blue);
+  }
+  .score-tab::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+.score-playhead,
+.tab-range-layer {
+  position: absolute;
+  top: var(--strings-top);
+  height: var(--strings-height);
+  left: 0;
+  pointer-events: none;
+}
+.score-playhead {
+  width: 2px;
+  background: var(--mg-blue);
+  opacity: 0.85;
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
+}
+.score-tab tbody td {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+#music-player .score-tab[data-grabbable]:not([data-picking]) tbody :is(td, button, small) {
+  cursor: grab;
+}
+#music-player .score-tab[data-scrubbing],
+#music-player .score-tab[data-scrubbing] :is(tbody, thead, tfoot, td, th, button, small) {
+  cursor: grabbing;
+}
+.score-tab:is([data-grabbable], [data-scrubbing]):not([data-picking]) .score-playhead {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgb(24 91 199 / 18%);
+}
+.score-tab table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 0;
+  font: var(--mg-text-label) var(--mg-mono);
+}
+.score-tab th,
+.score-tab td {
+  width: var(--tab-width);
+  min-width: var(--tab-width);
+  max-width: var(--tab-width);
+  text-align: center;
+  padding: 0;
+  height: 27px;
+  position: relative;
+}
+.score-tab th:first-child {
+  box-sizing: border-box;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--mg-surface);
+  width: var(--tab-label-width);
+  min-width: var(--tab-label-width);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 10px;
+  font: var(--mg-text-small) var(--mg-mono);
+}
+.score-tab thead {
+  color: var(--mg-secondary);
+}
+.score-tab tbody td {
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    var(--mg-rule) calc(50% - 0.5px),
+    var(--mg-rule) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+:is(#music-player, #music-playback-dock) .score-tab button {
+  transition: none;
+  position: relative;
+  z-index: 2;
+  min-height: 24px;
+  min-width: 25px;
+  padding: 1px 4px;
+  border-color: transparent;
+  font: 500 var(--mg-text-label) var(--mg-mono);
+  background: var(--mg-surface);
+  border-radius: 3px;
+}
+:is(#music-player, #music-playback-dock) .score-tab thead button {
+  font-size: var(--mg-text-caption);
+  font-weight: 400;
+}
+:is(#music-player, #music-playback-dock) .score-tab button[data-note-state='attack'] {
+  color: #fff;
+  background: var(--mg-blue);
+  border-color: var(--mg-blue);
+}
+:is(#music-player, #music-playback-dock) .score-tab button[data-note-state='attack'] small {
+  color: #fff;
+}
+:is(#music-player, #music-playback-dock) .score-tab button[data-note-state='sustain'] {
+  color: #82500b;
+  background: #fff3d6;
+  border-color: #ad761c;
+}
+:is(#music-player, #music-playback-dock) .score-tab button[data-note-state='sustain'] small {
+  color: #82500b;
+}
+.score-tab td:has(button):hover {
+  background-color: var(--mg-blue-soft);
+}
+.score-tab small {
+  display: block;
+  font-size: var(--mg-text-caption);
+  color: var(--mg-secondary);
+}
+:is(#music-player, #music-playback-dock) .score-tab tbody button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+.score-tab tfoot td {
+  font-size: var(--mg-text-caption);
+  height: 24px;
+  color: var(--mg-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-top: 1px solid var(--mg-recess);
+}
+.score-practice {
+  margin-top: 14px;
+  border-top: 1px solid var(--mg-rule);
+  padding-top: 12px;
+}
+.score-practice summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+  padding: 5px 0;
+}
+.score-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+.score-practice fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.score-practice legend {
+  font-size: var(--mg-text-label);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.score-practice label {
+  display: block;
+  font-size: var(--mg-text-small);
+  margin: 0 0 9px;
+}
+.score-practice :is(input:not([type='checkbox']), select) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.score-practice .score-fields {
+  display: flex;
+  gap: 8px;
+}
+.score-fields label {
+  min-width: 0;
+  flex: 1;
+}
+.score-practice p {
+  font-size: var(--mg-text-small);
+  color: var(--mg-secondary);
+  margin: 8px 0;
+}
+.score-practice button {
+  font-size: var(--mg-text-small);
+  padding: 5px 8px;
+  margin: 0 4px 6px 0;
+}
+.score-practice a {
+  display: block;
+  font-size: var(--mg-text-small);
+  margin-top: 5px;
+}
+/* Import is a short file task; advanced text input stays secondary. */
+#music-import {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--mg-rule);
+  border-radius: 8px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  font: 400 var(--mg-text-body)/1.5 var(--mg-font);
+  box-shadow: 0 16px 60px #182c4733;
+}
+#music-import::backdrop {
+  background: #182c4766;
+}
+#music-import [hidden] {
+  display: none !important;
+}
+.music-import-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 24px;
+}
+.music-import-heading h2 {
+  font-size: var(--mg-text-title);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+}
+#music-import button {
+  min-height: 40px;
+}
+#music-import button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#music-import .score-file-selection {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+#music-import .score-file-picker {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: var(--mg-blue);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--mg-motion-press);
+}
+#music-import .score-file-picker:hover {
+  background: var(--mg-blue-hover);
+}
+#music-import .score-file-picker:active {
+  background: var(--mg-blue-hover);
+}
+#music-import .score-file-picker:has(input:focus-visible) {
+  outline: 2px solid var(--mg-focus);
+  outline-offset: 3px;
+}
+#music-import .score-file-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+#music-import [data-file-name] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  font-size: var(--mg-text-control);
+}
+#music-import #music-import-formats {
+  margin: 10px 0 22px;
+  color: var(--mg-secondary);
+  font-size: var(--mg-text-small);
+  line-height: 1.4;
+}
+#music-import .score-paste {
+  padding: 0;
+}
+#music-import summary {
+  cursor: pointer;
+  width: fit-content;
+}
+#music-import .score-paste label {
+  display: block;
+  margin-top: 16px;
+  font-size: var(--mg-text-label);
+}
+#music-import textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 6px 0 12px;
+  font: 400 var(--mg-text-small)/1.5 var(--mg-mono);
+  resize: vertical;
+  min-height: 120px;
+}
+#music-import .score-format-help {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--mg-secondary);
+  font-size: var(--mg-text-small);
+}
+#music-import .score-format-help:hover {
+  color: var(--mg-blue);
+}
+#music-import :is([data-error], [data-import-status]) {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--mg-text-control);
+}
+#music-import [data-error] {
+  color: #a52e28;
+}
+#music-import :is([data-error], [data-import-status]):empty {
+  display: none;
+}
+#music-import [data-cancel-import] {
+  margin-bottom: 18px;
+}
+@media (max-width: 550px) {
+  #music-import {
+    width: calc(100vw - 24px);
+    padding: 20px 16px;
+  }
+  #music-import .score-file-selection {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #music-import .score-file-picker {
+    width: 100%;
+  }
+  #music-import textarea {
+    font-size: 16px;
+  }
+}
+.is-dragging {
+  outline: 3px dashed var(--mg-blue) !important;
+  outline-offset: -5px;
+}
+#music-mobile-entry,
+#music-mobile-play,
+.score-mobile-return {
+  display: none;
+}
+:root[data-score-loaded]
+  :is(.new-play-control, .new-speed-more .rb-speed, #new-more .new-more-tempo) {
+  display: none !important;
+}
+#music-mobile-controls {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+#music-mobile-controls::backdrop {
+  background: #182c4740;
+}
+:root[data-myguitar] .new-toolbar--left .new-key-row,
+:root[data-score-loaded] .new-toolbar--right .new-key-row,
+:root[data-score-loaded] .new-speed-more {
+  grid-template-columns: 1fr;
+}
+:root[data-score-loaded] .new-speed-more {
+  background: var(--mg-surface);
+  border-color: var(--mg-rule);
+}
+:root[data-score-loaded] .new-speed-more > .new-more-trigger {
+  width: 100%;
+}
+:root[data-score-loaded] .workspace-summary {
+  display: none !important;
+}
+:root[data-score-active] :is(.current, .short-chord-status) {
+  display: none !important;
+}
+:root[data-score-loaded] .guitar-toolbar :is(.playback-dock, .guitar-metronome) {
+  display: none !important;
+}
+:root[data-myguitar]
+  :is(
+    .new-songs-button,
+    .learning-slot,
+    .learning-card,
+    .learning-toggle,
+    .short-first-strum,
+    #keyboard-game-root
+  ) {
+  display: none !important;
+}
+:root[data-myguitar]
+  :is(
+    .session-pick,
+    .songs-request-link,
+    .song-new,
+    .myguitar-mobile-learn,
+    #learning-return,
+    #codex-control-entry
+  ) {
+  display: none !important;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  :root[data-myguitar] main.play {
+    padding-bottom: 0;
+  }
+  :root[data-myguitar] :is(#music-player, #music-playback-dock) {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 1100px) {
+  .score-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px), (max-height: 550px) {
+  :root[data-myguitar] :is(#music-player, #music-playback-dock) {
+    display: none;
+    position: fixed;
+    inset: 8px;
+    z-index: 85;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    background: var(--mg-canvas);
+    border: 1px solid var(--mg-rule);
+    border-radius: 6px;
+  }
+  :root[data-myguitar] :is(#music-player, #music-playback-dock).is-open {
+    display: block;
+  }
+  :is(#music-player, #music-playback-dock) .score-mobile-return {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 14px;
+  }
+  #music-mobile-entry {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    left: 10px;
+    top: 128px;
+    width: 112px;
+    min-height: 40px;
+    border: 1px solid var(--mg-blue);
+    border-radius: 5px;
+    background: var(--mg-blue);
+    color: white;
+    font: 500 var(--mg-text-label) var(--mg-font);
+    padding: 8px;
+  }
+  #music-mobile-play {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    right: 10px;
+    top: 128px;
+    width: 112px;
+    min-height: 40px;
+    border: 1px solid var(--mg-blue);
+    border-radius: 5px;
+    background: var(--mg-surface);
+    color: var(--mg-blue);
+    font: 500 var(--mg-text-label) var(--mg-font);
+    padding: 8px;
+  }
+  :root[data-myguitar] #practice-mobile-entry {
+    top: 176px;
+    left: 10px;
+    min-height: 40px;
+  }
+  .score-heading {
+    align-items: start;
+  }
+  .score-heading h2 {
+    font-size: var(--mg-text-section);
+  }
+  .score-heading > div:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .score-practice-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .score-tab-head {
+    gap: 8px;
+  }
+  .score-tab-head strong {
+    width: auto;
+  }
+  .score-tab-pages {
+    width: 100%;
+    gap: 6px;
+  }
+  .score-tab-pages button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 4px !important;
+    white-space: normal;
+  }
+  .score-tab th:first-child {
+    min-width: var(--tab-label-width);
+    width: var(--tab-label-width);
+    padding-left: 6px;
+  }
+  .score-tab {
+    --tab-label-width: 62px;
+  }
+}
+@media (max-height: 550px) and (min-width: 551px) {
+  #music-mobile-entry {
+    top: auto;
+    bottom: 6px;
+    left: 134px;
+    width: 124px;
+  }
+  #music-mobile-play {
+    top: auto;
+    bottom: 6px;
+    right: 8px;
+    width: 120px;
+  }
+  :root[data-myguitar] #practice-mobile-entry {
+    top: auto;
+    bottom: 6px;
+    left: 266px;
+    width: 112px;
+  }
+  .score-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#music-player, #music-playback-dock) *,
+  #music-import * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+#music-instrument-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  color: var(--mg-secondary);
+  font: 400 14px/1.4 var(--mg-font);
+}
+#music-instrument-unavailable[hidden] {
+  display: none;
+}
+#music-instrument-unavailable p {
+  margin: 0;
+  flex: 1;
+}
+#music-instrument-unavailable button,
+#myguitar-piano #music-instrument-unavailable button {
+  flex: none;
+  font: inherit;
+  color: var(--mg-blue);
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-rule);
+  border-radius: 4px;
+  padding: 9px 12px;
+  min-height: 40px;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  #music-instrument-unavailable {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

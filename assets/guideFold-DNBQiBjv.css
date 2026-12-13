@@ -1,0 +1,65 @@
+.guide-q {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: auto;
+  background: 0 0;
+  border: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.guide-more {
+  display: none;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  .guide-fold-hide {
+    display: none !important;
+  }
+  .guide-more {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    width: 100%;
+    min-height: 44px;
+    color: var(--ink);
+    font: 650 14px/1.2 var(--font-ui);
+    cursor: pointer;
+    touch-action: manipulation;
+    border-radius: 999px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 10px 18px;
+    display: flex;
+  }
+  .guide-q {
+    cursor: pointer;
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+  .guide-more:after,
+  .guide-q:after {
+    content: '';
+    border: solid var(--hue, var(--accent));
+    border-width: 0 2px 2px 0;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
+  .guide-q:after {
+    margin-inline: auto 4px;
+  }
+  :is(.guide-more, .guide-q)[aria-expanded='true']:after {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+  .guide-steps[data-guide-fold] > li:has(+ .guide-fold-hide):after {
+    display: none;
+  }
+}

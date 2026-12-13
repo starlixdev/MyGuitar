@@ -1,0 +1,282 @@
+.chord-box {
+  color: var(--ink);
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  display: flex;
+}
+.chord-box svg {
+  width: 76px;
+  height: auto;
+  display: block;
+}
+.chord-box figcaption {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.chord-strip {
+  scrollbar-width: none;
+  cursor: auto;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  display: flex;
+  overflow: auto hidden;
+}
+.chord-strip::-webkit-scrollbar {
+  display: none;
+}
+.chord-strip-item {
+  color: var(--muted);
+  border: 1px solid #0000;
+  border-radius: 8px;
+  flex: none;
+  padding: 1px 4px 1px 6px;
+  display: flex;
+  position: relative;
+}
+.chord-strip .chord-box {
+  color: inherit;
+  flex-direction: row-reverse;
+  gap: 3px;
+}
+.chord-strip .chord-box svg {
+  width: 46px;
+  height: 48px;
+}
+.chord-strip .chord-box figcaption {
+  min-width: 22px;
+  color: var(--ink);
+  text-align: end;
+}
+.chord-strip-item[data-now] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--ink);
+}
+.chord-strip-item[data-next] {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--ink);
+  border-style: dashed;
+}
+.chord-strip-seek {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 6px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.chord-strip-seek:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chord-strip-item[data-seek]:not([data-now]):hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  color: var(--ink);
+}
+.chord-strip-tag {
+  color: var(--accent);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 10px;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+}
+.chord-strip-root {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 44px;
+  padding: 12px 6px 4px;
+  line-height: 1.1;
+  display: flex;
+}
+.chord-strip-root b {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+.chord-strip-root span {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.song-panel-foot {
+  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+  padding-top: 4px;
+  display: flex;
+}
+.song-panel-foot .chord-strip {
+  flex: 0 auto;
+}
+.stage-chord-strip {
+  display: none;
+}
+@media (max-width: 767px), (max-height: 550px) {
+  .stage-chord-strip {
+    z-index: 2;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    pointer-events: auto;
+    border: 1px solid #ffffff24;
+    border-radius: 10px;
+    max-width: calc(100% - 12px);
+    padding: 2px;
+    display: block;
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    box-shadow: 0 2px 8px #0005;
+  }
+  .stage-chord-strip .chord-strip {
+    gap: 2px;
+  }
+  .stage-chord-strip .chord-strip-item {
+    padding: 0 3px 0 5px;
+  }
+  .stage-chord-strip .chord-box svg {
+    width: 36px;
+    height: 38px;
+  }
+  .stage-chord-strip .chord-box figcaption {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .stage-chord-strip .chord-strip-tag {
+    font-size: 7px;
+    top: 2px;
+    left: 5px;
+  }
+}
+.neck-chord {
+  display: none;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  .neck-chord {
+    display: var(--neck-chord-display, block);
+    left: var(--neck-chord-x, 30%);
+    top: var(--neck-chord-y, 40%);
+    z-index: 2;
+    border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    transform: translate(calc(-50% + var(--neck-chord-shift, 0px)), -100%)
+      scale(calc(var(--neck-chord-scale, 1) * var(--stage-ui, 1)));
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    border-radius: 10px;
+    padding: 6px 10px 4px;
+    transition: opacity 0.25s;
+    position: absolute;
+    box-shadow: 0 6px 18px #0005;
+  }
+  .neck-chord .chord-box svg {
+    width: 84px;
+  }
+  .neck-chord .chord-box figcaption {
+    font-size: 15px;
+  }
+  .neck-chord[data-idle] .chord-box {
+    opacity: 0.5;
+  }
+  .neck-chord[data-below] {
+    top: var(--neck-chord-below, 60%);
+    transform: translate(-50%, 0) scale(var(--stage-ui, 1));
+    transform-origin: 50% 0;
+  }
+}
+.neck-chord-col {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 120px;
+  min-width: min-content;
+  display: flex;
+}
+.neck-chord-sounds {
+  font: 500 12px/1.2 var(--font-ui);
+  color: var(--muted);
+  margin: -4px 0 2px;
+}
+@media (min-width: 768px) and (min-height: 551px) {
+  .stage-overlay:has(.neck-chord) .guitar-neck-label {
+    display: none;
+  }
+}
+.neck-chord[data-empty] {
+  box-shadow: none;
+  background: 0 0;
+  border-color: #0000;
+}
+.neck-chord[data-empty] .neck-chord-col {
+  height: 143px;
+}
+.neck-pattern {
+  left: calc(100% + 10px);
+  top: calc(-1px - var(--neck-pattern-lift, 0px));
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-radius: 10px;
+  gap: 8px;
+  width: 280px;
+  padding: 10px 12px 12px;
+  display: grid;
+  position: absolute;
+  box-shadow: 0 6px 18px #0005;
+}
+:root[data-neck='right'] .neck-pattern {
+  left: auto;
+  right: calc(100% + 10px);
+}
+.neck-pattern-name {
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+}
+.neck-pattern .steps-wrap {
+  min-width: 0;
+  display: block;
+}
+.neck-pattern .steps {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  display: grid;
+}
+.neck-pattern .step {
+  height: 28px;
+  box-shadow: none;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 28px;
+}
+.neck-pattern .steps .step[data-beat] {
+  box-shadow: none;
+}
+.neck-pattern .step[data-beat]:not(:first-child):not(:nth-child(8n + 1)) {
+  margin-left: 5px;
+}
+.neck-pattern .step[data-rest] {
+  background: color-mix(in srgb, var(--raised) 40%, transparent);
+  box-shadow: none;
+}
+.neck-pattern .step[data-lit] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

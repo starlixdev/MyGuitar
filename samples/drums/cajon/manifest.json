@@ -1,0 +1,167 @@
+{
+  "kit": "cajon",
+  "version": "2026-09-25.771d21",
+  "sampleRate": 48000,
+  "codecs": {
+    "opus": {
+      "ext": ".ogg",
+      "primingSamples": 0
+    },
+    "aac": {
+      "ext": ".m4a",
+      "primingSamples": 1024
+    }
+  },
+  "voices": {
+    "cajonBass": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "cajonBass-l1-1.89161c",
+            "cajonBass-l1-2.09e822"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.8,
+          "files": [
+            "cajonBass-l2-1.e2e6e7",
+            "cajonBass-l2-2.170982"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        },
+        {
+          "velLo": 0.8,
+          "velHi": 1,
+          "files": [
+            "cajonBass-l3-1.bb6946",
+            "cajonBass-l3-2.82237d"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "tier": 1
+    },
+    "cajonSlap": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.4,
+          "files": [
+            "cajonSlap-l1-1.e38e39",
+            "cajonSlap-l1-2.c83c51"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        },
+        {
+          "velLo": 0.4,
+          "velHi": 0.8,
+          "files": [
+            "cajonSlap-l2-1.377559",
+            "cajonSlap-l2-2.b8b62b"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        },
+        {
+          "velLo": 0.8,
+          "velHi": 1,
+          "files": [
+            "cajonSlap-l3-1.23feda",
+            "cajonSlap-l3-2.70025c"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "tier": 1
+    },
+    "shaker": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "shaker-l1-1.4c9f3b",
+            "shaker-l1-2.48a123",
+            "shaker-l1-3.3e393b",
+            "shaker-l1-4.660a72"
+          ],
+          "gainDb": 0,
+          "tier": 1
+        }
+      ],
+      "tier": 1
+    },
+    "hatClosed": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 0.6,
+          "files": [
+            "hatClosed-l1-1.6ce9d0",
+            "hatClosed-l1-2.5477f7"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        },
+        {
+          "velLo": 0.6,
+          "velHi": 1,
+          "files": [
+            "hatClosed-l2-1.78c299",
+            "hatClosed-l2-2.453484"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        }
+      ],
+      "tier": 2
+    },
+    "hatOpen": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "hatOpen-l1-1.ad251b",
+            "hatOpen-l1-2.17d5ad"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        }
+      ],
+      "tier": 2
+    },
+    "hatPedal": {
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "hatPedal-l1-1.d18816",
+            "hatPedal-l1-2.f02553"
+          ],
+          "gainDb": 0,
+          "tier": 2
+        }
+      ],
+      "tier": 2
+    }
+  },
+  "credits": [
+    {
+      "source": "Versilian Community Sample Library (VCSL): Cajon, Shaker (Small), Hi-Hat Cymbal",
+      "author": "Versilian Studios LLC",
+      "license": "CC0-1.0",
+      "url": "https://github.com/sgossner/VCSL"
+    }
+  ]
+}

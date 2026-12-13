@@ -1,0 +1,337 @@
+{
+  "instrument": "acoustic-sf",
+  "version": "2026-10-28.45668b",
+  "sampleRate": 48000,
+  "codecs": {
+    "opus": {
+      "ext": ".ogg",
+      "primingSamples": 0
+    },
+    "aac": {
+      "ext": ".m4a",
+      "primingSamples": 1024
+    }
+  },
+  "zones": [
+    {
+      "midi": 40,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n40-f.777b2e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.5
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6.4
+    },
+    {
+      "midi": 43,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n43-f.3cab62"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 6.62
+    },
+    {
+      "midi": 45,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n45-f.c4909f"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.6
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 48,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n48-f.1c9c8e"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 50,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n50-f.e1b94c"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 52,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n52-f.b234f8"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.8
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 55,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n55-f.d2b5b1"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.7
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 57,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n57-f.97260d"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.4
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 59,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n59-f.ca78df"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            1.3
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 64,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n64-f.f295dd"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            2.7
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 69,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n69-f.e8638b"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            3
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 8
+    },
+    {
+      "midi": 72,
+      "layers": [
+        {
+          "velLo": 0,
+          "velHi": 1,
+          "files": [
+            "n72-f.5f0ff8"
+          ],
+          "gainDb": 0,
+          "voiceDb": [
+            3.3
+          ],
+          "tier": 1
+        }
+      ],
+      "lengthSec": 7.31
+    }
+  ],
+  "noises": {
+    "pick": [
+      {
+        "file": "pick-1.b3b554",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-2.2ebc58",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-3.b6f085",
+        "gainDb": -20,
+        "tier": 1
+      },
+      {
+        "file": "pick-4.8edf51",
+        "gainDb": -20,
+        "tier": 1
+      }
+    ],
+    "dead": [
+      {
+        "file": "dead-1.31b537",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-2.8a8709",
+        "gainDb": -12,
+        "tier": 1
+      },
+      {
+        "file": "dead-3.b64048",
+        "gainDb": -12,
+        "tier": 1
+      }
+    ],
+    "release": [
+      {
+        "file": "release-1.84b29a",
+        "gainDb": -28,
+        "tier": 1
+      },
+      {
+        "file": "release-2.9b9ebb",
+        "gainDb": -28,
+        "tier": 1
+      }
+    ],
+    "squeak": [
+      {
+        "file": "squeak-1.f5db12",
+        "gainDb": -25.02,
+        "tier": 1
+      },
+      {
+        "file": "squeak-2.b6a120",
+        "gainDb": -25.15,
+        "tier": 1
+      },
+      {
+        "file": "squeak-3.dff391",
+        "gainDb": -25.16,
+        "tier": 1
+      },
+      {
+        "file": "squeak-4.359505",
+        "gainDb": -25.05,
+        "tier": 1
+      },
+      {
+        "file": "squeak-5.a000d5",
+        "gainDb": -25.13,
+        "tier": 1
+      },
+      {
+        "file": "squeak-6.28c39b",
+        "gainDb": -25.1,
+        "tier": 1
+      },
+      {
+        "file": "squeak-7.c471c1",
+        "gainDb": -25.11,
+        "tier": 1
+      }
+    ]
+  },
+  "credits": [
+    {
+      "source": "SoundFont \"Acoustic Guitars JNv2.4.sf2\", instrument \"Open Long Rings\" (evaluation copy)",
+      "author": "Presets by JN; main samples by Keith Smith (SampleSmith)",
+      "license": "Not stated in the font. Not cleared for release: in-app listening tests only.",
+      "url": "https://www.keithsmith.ca/"
+    },
+    {
+      "source": "GuitarSet (Taylor steel-string acoustic, mic recordings, 2018), finger squeaks",
+      "author": "Q. Xi, R. Bittner, J. Pauwels, X. Ye, J. P. Bello",
+      "license": "CC-BY-4.0",
+      "url": "https://guitarset.weebly.com/"
+    }
+  ]
+}

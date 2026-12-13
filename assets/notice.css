@@ -1,0 +1,72 @@
+/* A fixed, non-modal status. Only the close button receives pointer input. */
+#myguitar-notice {
+  position: fixed;
+  inset: max(12px, env(safe-area-inset-top)) 0 auto;
+  z-index: 1000;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: min(430px, calc(100vw - 24px));
+  padding: 10px 8px 10px 14px;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+  border: 1px solid var(--mg-rule);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #182c471a;
+  font: 500 var(--mg-text-control)/1.35 var(--mg-font);
+  text-align: left;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+#myguitar-notice > svg {
+  flex: none;
+  color: var(--mg-blue);
+}
+#myguitar-notice[data-tone='warning'] > svg {
+  color: #a45300;
+}
+#myguitar-notice button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mg-secondary);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#myguitar-notice button:is(:hover, :focus-visible) {
+  background: var(--mg-blue-soft);
+  color: var(--mg-blue);
+}
+@media (max-width: 767px), (max-height: 550px) {
+  #myguitar-notice {
+    top: max(5px, env(safe-area-inset-top));
+    gap: 7px;
+    padding: 5px 5px 5px 10px;
+    font-size: var(--mg-text-small);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #myguitar-notice {
+    transition: opacity 150ms, transform 150ms var(--mg-ease);
+  }
+  @starting-style {
+    #myguitar-notice {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  #myguitar-notice[data-leaving] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+

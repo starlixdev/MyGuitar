@@ -1,0 +1,48 @@
+/* Shared identity, scoped to the optional presentation layer. */
+:root[data-studio-ui] {
+  --mg-blue: #185bc7;
+  --mg-blue-hover: #12489f;
+  --mg-blue-soft: #e5efff;
+  --mg-canvas: #f3f6fb;
+  --mg-surface: #ffffff;
+  --mg-recess: #e8eef6;
+  --mg-ink: #182c47;
+  --mg-secondary: #53657c;
+  --mg-rule: #becbdc;
+  --mg-success: #17614c;
+  --mg-focus: #607da7;
+  --mg-font: 'Source Sans 3', 'MyGuitar Music Symbols', 'Segoe UI', sans-serif;
+  --mg-mono: 'IBM Plex Mono', 'MyGuitar Music Symbols', Consolas, monospace;
+  --mg-numeric: var(--mg-font);
+  --mg-text-micro: 0.75rem;
+  --mg-text-caption: 0.8125rem;
+  --mg-text-small: 0.875rem;
+  --mg-text-label: 0.875rem;
+  --mg-text-control: 0.9375rem;
+  --mg-text-body: 1rem;
+  --mg-text-section: 1.25rem;
+  --mg-text-title: 1.625rem;
+  --mg-leading-body: 1.5;
+  --mg-leading-control: 1.25;
+  --mg-motion-press: 120ms;
+  --mg-motion-menu: 180ms;
+  --mg-motion-panel: 220ms;
+  --mg-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gt-paper: var(--mg-canvas);
+  --gt-panel: var(--mg-surface);
+  --gt-well: var(--mg-recess);
+  --gt-ink: var(--mg-ink);
+  --gt-muted: var(--mg-secondary);
+  --gt-rule: var(--mg-rule);
+  --gt-accent: var(--mg-blue);
+  --gt-accent-hover: var(--mg-blue-hover);
+  --gt-accent-soft: var(--mg-blue-soft);
+  --gt-confirm: var(--mg-success);
+  --gt-focus: var(--mg-focus);
+  --gt-font: var(--mg-font);
+  --gt-body: var(--mg-font);
+  --gt-numeric: var(--mg-numeric);
+  --gt-radius: 5px;
+  --gt-control-motion: 120ms;
+  --gt-panel-motion: 180ms;
+}
